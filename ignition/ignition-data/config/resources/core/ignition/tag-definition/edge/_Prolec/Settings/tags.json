@@ -1,0 +1,16 @@
+[
+  {
+    "valueSource": "memory",
+    "dataType": "String",
+    "name": "PopupRole",
+    "defaultValue": "Authenticated/Roles/Prolec_Ignition_Boiler_Administrator",
+    "tagType": "AtomicTag"
+  },
+  {
+    "valueSource": "memory",
+    "dataType": "String",
+    "name": "AppBarRole",
+    "defaultValue": "Authenticated/Roles/Prolec_Ignition_Boiler_Administrator",
+    "tagType": "AtomicTag"
+  }
+]

@@ -1,0 +1,352 @@
+{
+  "custom": {
+    "unit": ""
+  },
+  "params": {
+    "enable": true,
+    "tagPath": "[edge]Batching/BlendSelections/Group2/PAYLOAD-ENTRY-WEIGHT"
+  },
+  "propConfig": {
+    "custom.unit": {
+      "binding": {
+        "config": {
+          "expression": "tag(concat({view.params.tagPath},\".EngUnit\"))"
+        },
+        "type": "expr"
+      },
+      "persistent": true
+    },
+    "params.enable": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.tagPath": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 40,
+      "width": 200
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "custom": {
+                  "keypad": {
+                    "centerScreen": true,
+                    "decimals": -1,
+                    "ownerId": "1750988589221",
+                    "title": "Keypad Entry"
+                  }
+                },
+                "events": {
+                  "dom": {
+                    "onMouseDown": {
+                      "config": {
+                        "script": "\t# Replace with the allowed hostname(s)\n\tallowed_hostname \u003d \"STXHEC-3KPK1OCB\"\n\n\t# Get the hostname from the session props\n\tcurrent_hostname \u003d \"STXHEC-3KPK1OCB\"\n\n\t# Check if it matches\n\tif current_hostname \u003d\u003d allowed_hostname:\n\t\t# Generate a unique popup owner ID\n\t\tself.custom.keypad.ownerId \u003d str(system.date.toMillis(system.date.now()))\n\t\towner \u003d self.custom.keypad.ownerId\n\n\t\t# Define popup parameters\n\t\tpopParams \u003d {\n\t\t\t\u0027owner\u0027: owner,\n\t\t\t\u0027min\u0027: self.props.inputBounds.minimum,\n\t\t\t\u0027max\u0027: self.props.inputBounds.maximum,\n\t\t\t\u0027oldValue\u0027: self.props.value,\n\t\t\t\u0027units\u0027: self.custom.keypad.units,\n\t\t\t\u0027decimals\u0027: self.custom.keypad.decimals\n\t\t}\n\n\t\t# Determine popup position\n\t\tposit \u003d None if self.custom.keypad.centerScreen else {\n\t\t\t\u0027left\u0027: event.clientX,\n\t\t\t\u0027top\u0027: event.clientY\n\t\t}\n\n\t\t# Open the popup\n\t\tsystem.perspective.openPopup(\n\t\t\t\u0027keypadPopup-\u0027 + owner,\n\t\t\t\u0027prolec-global-v1/Keypad/Numeric Popup\u0027,\n\t\t\ttitle\u003dself.custom.keypad.title,\n\t\t\tparams\u003dpopParams,\n\t\t\tposition\u003dposit,\n\t\t\tshowCloseIcon\u003dTrue,\n\t\t\tdraggable\u003dTrue,\n\t\t\tresizable\u003dTrue,\n\t\t\tviewportBound\u003dTrue,\n\t\t\tmodal\u003dTrue,\n\t\t\toverlayDismiss\u003dTrue\n\t\t)"
+                      },
+                      "scope": "G",
+                      "type": "script"
+                    }
+                  }
+                },
+                "meta": {
+                  "name": "Value"
+                },
+                "position": {
+                  "basis": "65%",
+                  "grow": 1
+                },
+                "propConfig": {
+                  "custom.keypad.units": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.unit"
+                      },
+                      "type": "property"
+                    }
+                  },
+                  "props.enabled": {
+                    "binding": {
+                      "config": {
+                        "expression": "{view.params.enable}"
+                      },
+                      "type": "expr"
+                    }
+                  },
+                  "props.format": {
+                    "binding": {
+                      "config": {
+                        "expression": "tag(concat({view.params.tagPath},\".FormatString\"))"
+                      },
+                      "type": "expr"
+                    }
+                  },
+                  "props.inputBounds.invalidStyle.classes": {
+                    "binding": {
+                      "config": {
+                        "expression": "now(5000)"
+                      },
+                      "transforms": [
+                        {
+                          "expression": "\u0027prolec-styles-v1/Analogues/entry-invalid\u0027",
+                          "type": "expression"
+                        }
+                      ],
+                      "type": "expr"
+                    }
+                  },
+                  "props.inputBounds.maximum": {
+                    "binding": {
+                      "config": {
+                        "expression": "tag(concat({view.params.tagPath},\".EngHigh\"))"
+                      },
+                      "type": "expr"
+                    }
+                  },
+                  "props.inputBounds.minimum": {
+                    "binding": {
+                      "config": {
+                        "expression": "tag(concat({view.params.tagPath},\".EngLow\"))"
+                      },
+                      "type": "expr"
+                    }
+                  },
+                  "props.style.classes": {
+                    "binding": {
+                      "config": {
+                        "expression": "{view.params.enable}\u0026\u0026tag(concat({view.params.tagPath},\".CanWrite\"))"
+                      },
+                      "transforms": [
+                        {
+                          "fallback": "prolec-styles-v1/Analogues/entry-disable",
+                          "inputType": "scalar",
+                          "mappings": [
+                            {
+                              "input": false,
+                              "output": "prolec-styles-v1/Analogues/entry-disable"
+                            },
+                            {
+                              "input": true,
+                              "output": "prolec-styles-v1/Analogues/entry-enable"
+                            }
+                          ],
+                          "outputType": "style-list",
+                          "type": "map"
+                        }
+                      ],
+                      "type": "expr"
+                    }
+                  },
+                  "props.value": {
+                    "binding": {
+                      "config": {
+                        "bidirectional": true,
+                        "fallbackDelay": 2.5,
+                        "mode": "indirect",
+                        "references": {
+                          "tagPath": "{view.params.tagPath}"
+                        },
+                        "tagPath": "{tagPath}"
+                      },
+                      "type": "tag"
+                    }
+                  }
+                },
+                "props": {
+                  "inputBounds": {
+                    "invalidStyle": {}
+                  },
+                  "mode": "protected",
+                  "style": {
+                    "borderBottomLeftRadius": 0,
+                    "borderBottomRightRadius": 0,
+                    "borderStyle": "none",
+                    "borderTopLeftRadius": 0,
+                    "borderTopRightRadius": 0
+                  }
+                },
+                "scripts": {
+                  "customMethods": [],
+                  "extensionFunctions": null,
+                  "messageHandlers": [
+                    {
+                      "messageType": "keypadReturn",
+                      "pageScope": true,
+                      "script": "\tif self.custom.keypad.ownerId \u003d\u003d payload[\u0027owner\u0027]:\n\t\tself.props.value \u003d float(payload[\u0027value\u0027])",
+                      "sessionScope": false,
+                      "viewScope": false
+                    }
+                  ]
+                },
+                "type": "ia.input.numeric-entry-field"
+              },
+              {
+                "meta": {
+                  "name": "Unit"
+                },
+                "position": {
+                  "grow": 1
+                },
+                "propConfig": {
+                  "props.style.classes": {
+                    "binding": {
+                      "config": {
+                        "expression": "{view.params.enable}\u0026\u0026tag(concat({view.params.tagPath},\".CanWrite\"))"
+                      },
+                      "transforms": [
+                        {
+                          "fallback": "prolec-styles-v1/Analogues/entry-disable",
+                          "inputType": "scalar",
+                          "mappings": [
+                            {
+                              "input": false,
+                              "output": "prolec-styles-v1/Analogues/entry-disable"
+                            },
+                            {
+                              "input": true,
+                              "output": "prolec-styles-v1/Analogues/entry-enable"
+                            }
+                          ],
+                          "outputType": "style-list",
+                          "type": "map"
+                        }
+                      ],
+                      "type": "expr"
+                    }
+                  },
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "fallbackDelay": 2.5,
+                        "mode": "indirect",
+                        "references": {
+                          "tagPath": "{view.params.tagPath}"
+                        },
+                        "tagPath": "{tagPath}"
+                      },
+                      "transforms": [
+                        {
+                          "expression": "tag({view.params.tagPath}+\".EngUnit\")",
+                          "type": "expression"
+                        }
+                      ],
+                      "type": "tag"
+                    }
+                  }
+                },
+                "props": {
+                  "style": {}
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "Spacer"
+                },
+                "position": {
+                  "basis": "5px",
+                  "shrink": 0
+                },
+                "propConfig": {
+                  "props.style.classes": {
+                    "binding": {
+                      "config": {
+                        "expression": "{view.params.enable}\u0026\u0026tag(concat({view.params.tagPath},\".CanWrite\"))"
+                      },
+                      "transforms": [
+                        {
+                          "fallback": "prolec-styles-v1/Analogues/entry-disable",
+                          "inputType": "scalar",
+                          "mappings": [
+                            {
+                              "input": false,
+                              "output": "prolec-styles-v1/Analogues/entry-disable"
+                            },
+                            {
+                              "input": true,
+                              "output": "prolec-styles-v1/Analogues/entry-enable"
+                            }
+                          ],
+                          "outputType": "style-list",
+                          "type": "map"
+                        }
+                      ],
+                      "type": "expr"
+                    }
+                  }
+                },
+                "props": {
+                  "style": {}
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer"
+            },
+            "position": {
+              "height": 1,
+              "width": 1
+            },
+            "props": {
+              "style": {
+                "classes": "prolec-styles-v1/Analogues/entry-border"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "meta": {
+              "name": "Lock"
+            },
+            "position": {
+              "height": 0.5714,
+              "width": 0.2222,
+              "x": 0.0222,
+              "y": 0.0571
+            },
+            "propConfig": {
+              "meta.visible": {
+                "binding": {
+                  "config": {
+                    "expression": "!({view.params.enable}\u0026\u0026tag(concat({view.params.tagPath},\".CanWrite\")))"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "params": {
+                "iconPath": "material/lock"
+              },
+              "path": "prolec-global-v1/Icons/base"
+            },
+            "type": "ia.display.view"
+          }
+        ],
+        "meta": {
+          "name": "CoordinateContainer"
+        },
+        "position": {
+          "basis": "100%"
+        },
+        "props": {
+          "mode": "percent"
+        },
+        "type": "ia.container.coord"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "type": "ia.container.flex"
+  }
+}

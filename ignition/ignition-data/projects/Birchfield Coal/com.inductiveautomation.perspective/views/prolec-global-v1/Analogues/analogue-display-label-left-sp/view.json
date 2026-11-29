@@ -1,0 +1,184 @@
+{
+  "custom": {},
+  "params": {
+    "align": "left",
+    "decimalPlaces": 2,
+    "showText": true,
+    "tagPath": "[edge]Boiler/Setpoints/PressureCapacity/SP12/value",
+    "text": "Label",
+    "transparent": false,
+    "useShowTags": false,
+    "useToolTip": true
+  },
+  "propConfig": {
+    "params.align": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.decimalPlaces": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.showText": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.tagPath": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.text": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.transparent": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.useShowTags": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.useToolTip": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 35,
+      "width": 300
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Label"
+        },
+        "position": {
+          "basis": "55%",
+          "grow": 1
+        },
+        "propConfig": {
+          "meta.visible": {
+            "binding": {
+              "config": {
+                "expression": "if({view.params.useShowTags},\r\n\tif({session.custom.showTags},True,False),\r\n\t\t(if({view.params.showText},True,False)))\r\n\r\n"
+              },
+              "type": "expr"
+            }
+          },
+          "props.params.align": {
+            "binding": {
+              "config": {
+                "path": "view.params.align"
+              },
+              "type": "property"
+            }
+          },
+          "props.params.text": {
+            "binding": {
+              "config": {
+                "path": "view.params.text"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "params": {
+            "style": "prolec-styles-v1/Labels/bold-black-18px"
+          },
+          "path": "prolec-global-v1/Labels/label"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "Analogue"
+        },
+        "position": {
+          "basis": "45%",
+          "grow": 1
+        },
+        "propConfig": {
+          "props.params.decimalPlaces": {
+            "binding": {
+              "config": {
+                "path": "view.params.decimalPlaces"
+              },
+              "type": "property"
+            }
+          },
+          "props.params.tagPath": {
+            "binding": {
+              "config": {
+                "path": "view.params.tagPath"
+              },
+              "type": "property"
+            }
+          },
+          "props.params.textAlign": {
+            "binding": {
+              "config": {
+                "path": "view.params.align"
+              },
+              "type": "property"
+            }
+          },
+          "props.params.transparent": {
+            "binding": {
+              "config": {
+                "path": "view.params.transparent"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "path": "prolec-global-v1/Analogues/analogue-display-base"
+        },
+        "type": "ia.display.view"
+      }
+    ],
+    "meta": {
+      "name": "root",
+      "tooltip": {
+        "style": {
+          "classes": "prolec-styles-v1/ToolTip/toolTip"
+        }
+      }
+    },
+    "propConfig": {
+      "meta.tooltip.enabled": {
+        "binding": {
+          "config": {
+            "path": "view.params.useToolTip"
+          },
+          "type": "property"
+        }
+      },
+      "meta.tooltip.text": {
+        "binding": {
+          "config": {
+            "struct": {
+              "ignTagPath": "{view.params.tagPath}",
+              "plcTagPath": "tag(replace({view.params.tagPath}, \"value\", \"_cfgTagPath\"))\r\n",
+              "tagPath": "replace({view.params.tagPath}, \"/value\", \"\")"
+            },
+            "waitOnAll": true
+          },
+          "transforms": [
+            {
+              "code": "\treturn (value[\"tagPath\"][6:] + \" \" + value[\"plcTagPath\"])\n\t",
+              "type": "script"
+            }
+          ],
+          "type": "expr-struct"
+        }
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

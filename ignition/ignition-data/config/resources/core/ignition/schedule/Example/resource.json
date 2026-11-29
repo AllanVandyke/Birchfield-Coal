@@ -1,0 +1,19 @@
+{
+  "scope": "A",
+  "description": "An example of a M-F 8am-5pm schedule with a lunch break",
+  "version": 1,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "config.json"
+  ],
+  "attributes": {
+    "lastModification": {
+      "actor": "8.3-migration",
+      "timestamp": "2026-03-30T23:45:23Z"
+    },
+    "uuid": "1dc4a634-5555-47f1-a7f9-07df07c6db41",
+    "lastModificationSignature": "7eac7cccd934ae3f52906f58569ff74a44d342a1d537586ba82906a539d7e9e9",
+    "enabled": true
+  }
+}

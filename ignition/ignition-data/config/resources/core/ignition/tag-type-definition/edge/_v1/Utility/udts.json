@@ -1,0 +1,1452 @@
+[
+  {
+    "name": "NetworkTest",
+    "Description": "Home test PLC",
+    "DeviceName": "AB Test",
+    "Location": "Home",
+    "parameters": {
+      "AlertingRosterPath": {
+        "dataType": "String",
+        "value": "_hubService/Default"
+      },
+      "Rate": {
+        "dataType": "Integer",
+        "value": 1000
+      },
+      "Host": {
+        "dataType": "String",
+        "value": "192.168.1.1"
+      },
+      "Timeout": {
+        "dataType": "Integer",
+        "value": 1000
+      }
+    },
+    "DeviceType": "PLC",
+    "tagType": "UdtType",
+    "tags": [
+      {
+        "valueSource": "expr",
+        "eventScripts": [
+          {
+            "eventid": "valueChanged",
+            "script": "\tdef doInBackground():\n\t\ttopTagPath \u003d \"/\".join(tagPath.split(\"/\")[:-1])\n\t\ttagValues \u003d system.tag.readBlocking([\"%s/nrDisconnect\" % topTagPath])\n\t\tnrDisconnect \u003d tagValues[0].value\n\t\ttry:\n\t\t\tif currentValue.value \u003d\u003d bool(0) and previousValue.value \u003c\u003e currentValue.value:\n\t\t\t\tnrDisconnect \u003d nrDisconnect + 1\n\t\t\t\tsystem.tag.writeBlocking([\"%s/nrDisconnect\" % topTagPath],[nrDisconnect])\n\t\texcept:\n\t\t\tsystem.tag.writeBlocking([\"%s/nrDisconnect\" % topTagPath],[nrDisconnect])\t\t\n\tsystem.util.invokeAsynchronous(doInBackground)"
+          }
+        ],
+        "expression": "runScript(\"NetworkAnalysis.ping\",0,{Host},{Timeout})",
+        "dataType": "Boolean",
+        "alarms": [
+          {
+            "name": "Communications Lost Alarm",
+            "priority": "Critical",
+            "label": {
+              "bindType": "Expression",
+              "value": "concat(\"Communication Lost to \",{InstanceName})"
+            },
+            "displayPath": {
+              "bindType": "UDTParameter",
+              "value": "{PathToParentFolder}"
+            }
+          }
+        ],
+        "name": "isConnected",
+        "executionRate": {
+          "bindType": "parameter",
+          "binding": "{Rate}"
+        },
+        "executionMode": "FixedRate",
+        "tagType": "AtomicTag"
+      },
+      {
+        "valueSource": "expr",
+        "expression": "if(!isGood({[.]lastConnection}),now(0),if({[.]isConnected},now(0),{[.]lastConnection}))",
+        "dataType": "DateTime",
+        "name": "lastConnection",
+        "formatString": "yyyy-MM-dd h:mm:ss aa",
+        "tagType": "AtomicTag"
+      },
+      {
+        "valueSource": "expr",
+        "expression": "if(!isGood({[.]lastDisconnection}),now(0),if(!{[.]isConnected},now(0),{[.]lastDisconnection}))\r\n",
+        "dataType": "DateTime",
+        "name": "lastDisconnection",
+        "formatString": "yyyy-MM-dd h:mm:ss aa",
+        "tagType": "AtomicTag"
+      },
+      {
+        "valueSource": "memory",
+        "expression": "if((isError({[.]nrDisconnect})||{[.]nrDisconnect.Reset}),\r\n0,\r\nif(!{[.]isConnected},\r\n{[.]nrDisconnect}+1,\r\n{[.]nrDisconnect}))",
+        "name": "nrDisconnect",
+        "reset": false,
+        "value": 0,
+        "tagType": "AtomicTag"
+      }
+    ]
+  },
+  {
+    "name": "dintToBool",
+    "typeId": "",
+    "parameters": {
+      "cfgTagPath": {
+        "dataType": "String",
+        "value": null
+      },
+      "cfgOPCServer": {
+        "dataType": "String",
+        "value": "Ignition OPC UA Server"
+      },
+      "cfgOPCPath": {
+        "dataType": "String",
+        "value": "ns\u003d1;s\u003d"
+      },
+      "cfgPLC": {
+        "dataType": "String",
+        "value": null
+      }
+    },
+    "tagType": "UdtType",
+    "tags": [
+      {
+        "valueSource": "derived",
+        "expression": "getBit({[.]Tag},{TagName})",
+        "deriveExpressionGetter": "getBit({source},{TagName})",
+        "dataType": "Boolean",
+        "deriveExpressionSetter": "if({value},\r\n\t{source} | (1\u003c\u003c{TagName}),\r\n\t\t{source} \u0026 (~(1\u003c\u003c{TagName})))",
+        "sourceTagPath": {
+          "bindType": "parameter",
+          "binding": "{PathToParentFolder}/Tag"
+        },
+        "name": "00",
+        "tagType": "AtomicTag"
+      },
+      {
+        "valueSource": "derived",
+        "expression": "getBit({[.]Tag},{TagName})",
+        "deriveExpressionGetter": "getBit({source},{TagName})",
+        "dataType": "Boolean",
+        "deriveExpressionSetter": "if({value},\r\n\t{source} | (1\u003c\u003c{TagName}),\r\n\t\t{source} \u0026 (~(1\u003c\u003c{TagName})))",
+        "sourceTagPath": {
+          "bindType": "parameter",
+          "binding": "{PathToParentFolder}/Tag"
+        },
+        "name": "01",
+        "tagType": "AtomicTag"
+      },
+      {
+        "valueSource": "derived",
+        "expression": "getBit({[.]Tag},{TagName})",
+        "deriveExpressionGetter": "getBit({source},{TagName})",
+        "dataType": "Boolean",
+        "deriveExpressionSetter": "if({value},\r\n\t{source} | (1\u003c\u003c{TagName}),\r\n\t\t{source} \u0026 (~(1\u003c\u003c{TagName})))",
+        "sourceTagPath": {
+          "bindType": "parameter",
+          "binding": "{PathToParentFolder}/Tag"
+        },
+        "name": "02",
+        "tagType": "AtomicTag"
+      },
+      {
+        "valueSource": "derived",
+        "expression": "getBit({[.]Tag},{TagName})",
+        "deriveExpressionGetter": "getBit({source},{TagName})",
+        "dataType": "Boolean",
+        "deriveExpressionSetter": "if({value},\r\n\t{source} | (1\u003c\u003c{TagName}),\r\n\t\t{source} \u0026 (~(1\u003c\u003c{TagName})))",
+        "sourceTagPath": {
+          "bindType": "parameter",
+          "binding": "{PathToParentFolder}/Tag"
+        },
+        "name": "03",
+        "tagType": "AtomicTag"
+      },
+      {
+        "valueSource": "derived",
+        "expression": "getBit({[.]Tag},{TagName})",
+        "deriveExpressionGetter": "getBit({source},{TagName})",
+        "dataType": "Boolean",
+        "deriveExpressionSetter": "if({value},\r\n\t{source} | (1\u003c\u003c{TagName}),\r\n\t\t{source} \u0026 (~(1\u003c\u003c{TagName})))",
+        "sourceTagPath": {
+          "bindType": "parameter",
+          "binding": "{PathToParentFolder}/Tag"
+        },
+        "name": "04",
+        "tagType": "AtomicTag"
+      },
+      {
+        "valueSource": "derived",
+        "expression": "getBit({[.]Tag},{TagName})",
+        "deriveExpressionGetter": "getBit({source},{TagName})",
+        "dataType": "Boolean",
+        "deriveExpressionSetter": "if({value},\r\n\t{source} | (1\u003c\u003c{TagName}),\r\n\t\t{source} \u0026 (~(1\u003c\u003c{TagName})))",
+        "sourceTagPath": {
+          "bindType": "parameter",
+          "binding": "{PathToParentFolder}/Tag"
+        },
+        "name": "05",
+        "tagType": "AtomicTag"
+      },
+      {
+        "valueSource": "derived",
+        "expression": "getBit({[.]Tag},{TagName})",
+        "deriveExpressionGetter": "getBit({source},{TagName})",
+        "dataType": "Boolean",
+        "deriveExpressionSetter": "if({value},\r\n\t{source} | (1\u003c\u003c{TagName}),\r\n\t\t{source} \u0026 (~(1\u003c\u003c{TagName})))",
+        "sourceTagPath": {
+          "bindType": "parameter",
+          "binding": "{PathToParentFolder}/Tag"
+        },
+        "name": "06",
+        "tagType": "AtomicTag"
+      },
+      {
+        "valueSource": "derived",
+        "expression": "getBit({[.]Tag},{TagName})",
+        "deriveExpressionGetter": "getBit({source},{TagName})",
+        "dataType": "Boolean",
+        "deriveExpressionSetter": "if({value},\r\n\t{source} | (1\u003c\u003c{TagName}),\r\n\t\t{source} \u0026 (~(1\u003c\u003c{TagName})))",
+        "sourceTagPath": {
+          "bindType": "parameter",
+          "binding": "{PathToParentFolder}/Tag"
+        },
+        "name": "07",
+        "tagType": "AtomicTag"
+      },
+      {
+        "valueSource": "derived",
+        "expression": "getBit({[.]Tag},{TagName})",
+        "deriveExpressionGetter": "getBit({source},{TagName})",
+        "dataType": "Boolean",
+        "deriveExpressionSetter": "if({value},\r\n\t{source} | (1\u003c\u003c{TagName}),\r\n\t\t{source} \u0026 (~(1\u003c\u003c{TagName})))",
+        "sourceTagPath": {
+          "bindType": "parameter",
+          "binding": "{PathToParentFolder}/Tag"
+        },
+        "name": "08",
+        "tagType": "AtomicTag"
+      },
+      {
+        "valueSource": "derived",
+        "expression": "getBit({[.]Tag},{TagName})",
+        "deriveExpressionGetter": "getBit({source},{TagName})",
+        "dataType": "Boolean",
+        "deriveExpressionSetter": "if({value},\r\n\t{source} | (1\u003c\u003c{TagName}),\r\n\t\t{source} \u0026 (~(1\u003c\u003c{TagName})))",
+        "sourceTagPath": {
+          "bindType": "parameter",
+          "binding": "{PathToParentFolder}/Tag"
+        },
+        "name": "09",
+        "tagType": "AtomicTag"
+      },
+      {
+        "valueSource": "derived",
+        "expression": "getBit({[.]Tag},{TagName})",
+        "deriveExpressionGetter": "getBit({source},{TagName})",
+        "dataType": "Boolean",
+        "deriveExpressionSetter": "if({value},\r\n\t{source} | (1\u003c\u003c{TagName}),\r\n\t\t{source} \u0026 (~(1\u003c\u003c{TagName})))",
+        "sourceTagPath": {
+          "bindType": "parameter",
+          "binding": "{PathToParentFolder}/Tag"
+        },
+        "name": "10",
+        "tagType": "AtomicTag"
+      },
+      {
+        "valueSource": "derived",
+        "expression": "getBit({[.]Tag},{TagName})",
+        "deriveExpressionGetter": "getBit({source},{TagName})",
+        "dataType": "Boolean",
+        "deriveExpressionSetter": "if({value},\r\n\t{source} | (1\u003c\u003c{TagName}),\r\n\t\t{source} \u0026 (~(1\u003c\u003c{TagName})))",
+        "sourceTagPath": {
+          "bindType": "parameter",
+          "binding": "{PathToParentFolder}/Tag"
+        },
+        "name": "11",
+        "tagType": "AtomicTag"
+      },
+      {
+        "valueSource": "derived",
+        "expression": "getBit({[.]Tag},{TagName})",
+        "deriveExpressionGetter": "getBit({source},{TagName})",
+        "dataType": "Boolean",
+        "deriveExpressionSetter": "if({value},\r\n\t{source} | (1\u003c\u003c{TagName}),\r\n\t\t{source} \u0026 (~(1\u003c\u003c{TagName})))",
+        "sourceTagPath": {
+          "bindType": "parameter",
+          "binding": "{PathToParentFolder}/Tag"
+        },
+        "name": "12",
+        "tagType": "AtomicTag"
+      },
+      {
+        "valueSource": "derived",
+        "expression": "getBit({[.]Tag},{TagName})",
+        "deriveExpressionGetter": "getBit({source},{TagName})",
+        "dataType": "Boolean",
+        "deriveExpressionSetter": "if({value},\r\n\t{source} | (1\u003c\u003c{TagName}),\r\n\t\t{source} \u0026 (~(1\u003c\u003c{TagName})))",
+        "sourceTagPath": {
+          "bindType": "parameter",
+          "binding": "{PathToParentFolder}/Tag"
+        },
+        "name": "13",
+        "tagType": "AtomicTag"
+      },
+      {
+        "valueSource": "derived",
+        "expression": "getBit({[.]Tag},{TagName})",
+        "deriveExpressionGetter": "getBit({source},{TagName})",
+        "dataType": "Boolean",
+        "deriveExpressionSetter": "if({value},\r\n\t{source} | (1\u003c\u003c{TagName}),\r\n\t\t{source} \u0026 (~(1\u003c\u003c{TagName})))",
+        "sourceTagPath": {
+          "bindType": "parameter",
+          "binding": "{PathToParentFolder}/Tag"
+        },
+        "name": "14",
+        "tagType": "AtomicTag"
+      },
+      {
+        "valueSource": "derived",
+        "expression": "getBit({[.]Tag},{TagName})",
+        "deriveExpressionGetter": "getBit({source},{TagName})",
+        "dataType": "Boolean",
+        "deriveExpressionSetter": "if({value},\r\n\t{source} | (1\u003c\u003c{TagName}),\r\n\t\t{source} \u0026 (~(1\u003c\u003c{TagName})))",
+        "sourceTagPath": {
+          "bindType": "parameter",
+          "binding": "{PathToParentFolder}/Tag"
+        },
+        "name": "15",
+        "tagType": "AtomicTag"
+      },
+      {
+        "valueSource": "derived",
+        "expression": "getBit({[.]Tag},{TagName})",
+        "deriveExpressionGetter": "getBit({source},{TagName})",
+        "dataType": "Boolean",
+        "deriveExpressionSetter": "if({value},\r\n\t{source} | (1\u003c\u003c{TagName}),\r\n\t\t{source} \u0026 (~(1\u003c\u003c{TagName})))",
+        "sourceTagPath": {
+          "bindType": "parameter",
+          "binding": "{PathToParentFolder}/Tag"
+        },
+        "name": "16",
+        "tagType": "AtomicTag"
+      },
+      {
+        "valueSource": "derived",
+        "expression": "getBit({[.]Tag},{TagName})",
+        "deriveExpressionGetter": "getBit({source},{TagName})",
+        "dataType": "Boolean",
+        "deriveExpressionSetter": "if({value},\r\n\t{source} | (1\u003c\u003c{TagName}),\r\n\t\t{source} \u0026 (~(1\u003c\u003c{TagName})))",
+        "sourceTagPath": {
+          "bindType": "parameter",
+          "binding": "{PathToParentFolder}/Tag"
+        },
+        "name": "17",
+        "tagType": "AtomicTag"
+      },
+      {
+        "valueSource": "derived",
+        "expression": "getBit({[.]Tag},{TagName})",
+        "deriveExpressionGetter": "getBit({source},{TagName})",
+        "dataType": "Boolean",
+        "deriveExpressionSetter": "if({value},\r\n\t{source} | (1\u003c\u003c{TagName}),\r\n\t\t{source} \u0026 (~(1\u003c\u003c{TagName})))",
+        "sourceTagPath": {
+          "bindType": "parameter",
+          "binding": "{PathToParentFolder}/Tag"
+        },
+        "name": "18",
+        "tagType": "AtomicTag"
+      },
+      {
+        "valueSource": "derived",
+        "expression": "getBit({[.]Tag},{TagName})",
+        "deriveExpressionGetter": "getBit({source},{TagName})",
+        "dataType": "Boolean",
+        "deriveExpressionSetter": "if({value},\r\n\t{source} | (1\u003c\u003c{TagName}),\r\n\t\t{source} \u0026 (~(1\u003c\u003c{TagName})))",
+        "sourceTagPath": {
+          "bindType": "parameter",
+          "binding": "{PathToParentFolder}/Tag"
+        },
+        "name": "19",
+        "tagType": "AtomicTag"
+      },
+      {
+        "valueSource": "derived",
+        "expression": "getBit({[.]Tag},{TagName})",
+        "deriveExpressionGetter": "getBit({source},{TagName})",
+        "dataType": "Boolean",
+        "deriveExpressionSetter": "if({value},\r\n\t{source} | (1\u003c\u003c{TagName}),\r\n\t\t{source} \u0026 (~(1\u003c\u003c{TagName})))",
+        "sourceTagPath": {
+          "bindType": "parameter",
+          "binding": "{PathToParentFolder}/Tag"
+        },
+        "name": "20",
+        "tagType": "AtomicTag"
+      },
+      {
+        "valueSource": "derived",
+        "expression": "getBit({[.]Tag},{TagName})",
+        "deriveExpressionGetter": "getBit({source},{TagName})",
+        "dataType": "Boolean",
+        "deriveExpressionSetter": "if({value},\r\n\t{source} | (1\u003c\u003c{TagName}),\r\n\t\t{source} \u0026 (~(1\u003c\u003c{TagName})))",
+        "sourceTagPath": {
+          "bindType": "parameter",
+          "binding": "{PathToParentFolder}/Tag"
+        },
+        "name": "21",
+        "tagType": "AtomicTag"
+      },
+      {
+        "valueSource": "derived",
+        "expression": "getBit({[.]Tag},{TagName})",
+        "deriveExpressionGetter": "getBit({source},{TagName})",
+        "dataType": "Boolean",
+        "deriveExpressionSetter": "if({value},\r\n\t{source} | (1\u003c\u003c{TagName}),\r\n\t\t{source} \u0026 (~(1\u003c\u003c{TagName})))",
+        "sourceTagPath": {
+          "bindType": "parameter",
+          "binding": "{PathToParentFolder}/Tag"
+        },
+        "name": "22",
+        "tagType": "AtomicTag"
+      },
+      {
+        "valueSource": "derived",
+        "expression": "getBit({[.]Tag},{TagName})",
+        "deriveExpressionGetter": "getBit({source},{TagName})",
+        "dataType": "Boolean",
+        "deriveExpressionSetter": "if({value},\r\n\t{source} | (1\u003c\u003c{TagName}),\r\n\t\t{source} \u0026 (~(1\u003c\u003c{TagName})))",
+        "sourceTagPath": {
+          "bindType": "parameter",
+          "binding": "{PathToParentFolder}/Tag"
+        },
+        "name": "23",
+        "tagType": "AtomicTag"
+      },
+      {
+        "valueSource": "derived",
+        "expression": "getBit({[.]Tag},{TagName})",
+        "deriveExpressionGetter": "getBit({source},{TagName})",
+        "dataType": "Boolean",
+        "deriveExpressionSetter": "if({value},\r\n\t{source} | (1\u003c\u003c{TagName}),\r\n\t\t{source} \u0026 (~(1\u003c\u003c{TagName})))",
+        "sourceTagPath": {
+          "bindType": "parameter",
+          "binding": "{PathToParentFolder}/Tag"
+        },
+        "name": "24",
+        "tagType": "AtomicTag"
+      },
+      {
+        "valueSource": "derived",
+        "expression": "getBit({[.]Tag},{TagName})",
+        "deriveExpressionGetter": "getBit({source},{TagName})",
+        "dataType": "Boolean",
+        "deriveExpressionSetter": "if({value},\r\n\t{source} | (1\u003c\u003c{TagName}),\r\n\t\t{source} \u0026 (~(1\u003c\u003c{TagName})))",
+        "sourceTagPath": {
+          "bindType": "parameter",
+          "binding": "{PathToParentFolder}/Tag"
+        },
+        "name": "25",
+        "tagType": "AtomicTag"
+      },
+      {
+        "valueSource": "derived",
+        "expression": "getBit({[.]Tag},{TagName})",
+        "deriveExpressionGetter": "getBit({source},{TagName})",
+        "dataType": "Boolean",
+        "deriveExpressionSetter": "if({value},\r\n\t{source} | (1\u003c\u003c{TagName}),\r\n\t\t{source} \u0026 (~(1\u003c\u003c{TagName})))",
+        "sourceTagPath": {
+          "bindType": "parameter",
+          "binding": "{PathToParentFolder}/Tag"
+        },
+        "name": "26",
+        "tagType": "AtomicTag"
+      },
+      {
+        "valueSource": "derived",
+        "expression": "getBit({[.]Tag},{TagName})",
+        "deriveExpressionGetter": "getBit({source},{TagName})",
+        "dataType": "Boolean",
+        "deriveExpressionSetter": "if({value},\r\n\t{source} | (1\u003c\u003c{TagName}),\r\n\t\t{source} \u0026 (~(1\u003c\u003c{TagName})))",
+        "sourceTagPath": {
+          "bindType": "parameter",
+          "binding": "{PathToParentFolder}/Tag"
+        },
+        "name": "27",
+        "tagType": "AtomicTag"
+      },
+      {
+        "valueSource": "derived",
+        "expression": "getBit({[.]Tag},{TagName})",
+        "deriveExpressionGetter": "getBit({source},{TagName})",
+        "dataType": "Boolean",
+        "deriveExpressionSetter": "if({value},\r\n\t{source} | (1\u003c\u003c{TagName}),\r\n\t\t{source} \u0026 (~(1\u003c\u003c{TagName})))",
+        "sourceTagPath": {
+          "bindType": "parameter",
+          "binding": "{PathToParentFolder}/Tag"
+        },
+        "name": "28",
+        "tagType": "AtomicTag"
+      },
+      {
+        "valueSource": "derived",
+        "expression": "getBit({[.]Tag},{TagName})",
+        "deriveExpressionGetter": "getBit({source},{TagName})",
+        "dataType": "Boolean",
+        "deriveExpressionSetter": "if({value},\r\n\t{source} | (1\u003c\u003c{TagName}),\r\n\t\t{source} \u0026 (~(1\u003c\u003c{TagName})))",
+        "sourceTagPath": {
+          "bindType": "parameter",
+          "binding": "{PathToParentFolder}/Tag"
+        },
+        "name": "29",
+        "tagType": "AtomicTag"
+      },
+      {
+        "valueSource": "derived",
+        "expression": "getBit({[.]Tag},{TagName})",
+        "deriveExpressionGetter": "getBit({source},{TagName})",
+        "dataType": "Boolean",
+        "deriveExpressionSetter": "if({value},\r\n\t{source} | (1\u003c\u003c{TagName}),\r\n\t\t{source} \u0026 (~(1\u003c\u003c{TagName})))",
+        "sourceTagPath": {
+          "bindType": "parameter",
+          "binding": "{PathToParentFolder}/Tag"
+        },
+        "name": "30",
+        "tagType": "AtomicTag"
+      },
+      {
+        "valueSource": "derived",
+        "expression": "getBit({[.]Tag},{TagName})",
+        "deriveExpressionGetter": "getBit({source},{TagName})",
+        "dataType": "Boolean",
+        "deriveExpressionSetter": "if({value},\r\n\t{source} | (1\u003c\u003c{TagName}),\r\n\t\t{source} \u0026 (~(1\u003c\u003c{TagName})))",
+        "sourceTagPath": {
+          "bindType": "parameter",
+          "binding": "{PathToParentFolder}/Tag"
+        },
+        "name": "31",
+        "tagType": "AtomicTag"
+      },
+      {
+        "valueSource": "opc",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCPath}[{cfgPLC}]{cfgTagPath}"
+        },
+        "dataType": "Float8",
+        "name": "Tag",
+        "tagType": "AtomicTag",
+        "opcServer": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCServer}"
+        }
+      }
+    ]
+  },
+  {
+    "name": "intToBool",
+    "typeId": "_v1/udtPLCBase",
+    "parameters": {
+      "cfgTagPath": {
+        "dataType": "String",
+        "value": null
+      },
+      "cfgOPCServer": {
+        "dataType": "String",
+        "value": "Ignition OPC UA Server"
+      },
+      "cfgOPCPath": {
+        "dataType": "String",
+        "value": "ns\u003d1;s\u003d"
+      },
+      "cfgPLC": {
+        "dataType": "String",
+        "value": null
+      }
+    },
+    "tagType": "UdtType",
+    "tags": [
+      {
+        "valueSource": "derived",
+        "expression": "getBit({[.]Tag},{TagName})",
+        "deriveExpressionGetter": "getBit({source},{TagName})",
+        "dataType": "Boolean",
+        "deriveExpressionSetter": "if({value},\r\n\t{source} | (1\u003c\u003c{TagName}),\r\n\t\t{source} \u0026 (~(1\u003c\u003c{TagName})))",
+        "sourceTagPath": {
+          "bindType": "parameter",
+          "binding": "{PathToParentFolder}/Tag"
+        },
+        "name": "00",
+        "tagType": "AtomicTag"
+      },
+      {
+        "valueSource": "derived",
+        "expression": "getBit({[.]Tag},{TagName})",
+        "deriveExpressionGetter": "getBit({source},{TagName})",
+        "dataType": "Boolean",
+        "deriveExpressionSetter": "if({value},\r\n\t{source} | (1\u003c\u003c{TagName}),\r\n\t\t{source} \u0026 (~(1\u003c\u003c{TagName})))",
+        "sourceTagPath": {
+          "bindType": "parameter",
+          "binding": "{PathToParentFolder}/Tag"
+        },
+        "name": "01",
+        "tagType": "AtomicTag"
+      },
+      {
+        "valueSource": "derived",
+        "expression": "getBit({[.]Tag},{TagName})",
+        "deriveExpressionGetter": "getBit({source},{TagName})",
+        "dataType": "Boolean",
+        "deriveExpressionSetter": "if({value},\r\n\t{source} | (1\u003c\u003c{TagName}),\r\n\t\t{source} \u0026 (~(1\u003c\u003c{TagName})))",
+        "sourceTagPath": {
+          "bindType": "parameter",
+          "binding": "{PathToParentFolder}/Tag"
+        },
+        "name": "02",
+        "tagType": "AtomicTag"
+      },
+      {
+        "valueSource": "derived",
+        "expression": "getBit({[.]Tag},{TagName})",
+        "deriveExpressionGetter": "getBit({source},{TagName})",
+        "dataType": "Boolean",
+        "deriveExpressionSetter": "if({value},\r\n\t{source} | (1\u003c\u003c{TagName}),\r\n\t\t{source} \u0026 (~(1\u003c\u003c{TagName})))",
+        "sourceTagPath": {
+          "bindType": "parameter",
+          "binding": "{PathToParentFolder}/Tag"
+        },
+        "name": "03",
+        "tagType": "AtomicTag"
+      },
+      {
+        "valueSource": "derived",
+        "expression": "getBit({[.]Tag},{TagName})",
+        "deriveExpressionGetter": "getBit({source},{TagName})",
+        "dataType": "Boolean",
+        "deriveExpressionSetter": "if({value},\r\n\t{source} | (1\u003c\u003c{TagName}),\r\n\t\t{source} \u0026 (~(1\u003c\u003c{TagName})))",
+        "sourceTagPath": {
+          "bindType": "parameter",
+          "binding": "{PathToParentFolder}/Tag"
+        },
+        "name": "04",
+        "tagType": "AtomicTag"
+      },
+      {
+        "valueSource": "derived",
+        "expression": "getBit({[.]Tag},{TagName})",
+        "deriveExpressionGetter": "getBit({source},{TagName})",
+        "dataType": "Boolean",
+        "deriveExpressionSetter": "if({value},\r\n\t{source} | (1\u003c\u003c{TagName}),\r\n\t\t{source} \u0026 (~(1\u003c\u003c{TagName})))",
+        "sourceTagPath": {
+          "bindType": "parameter",
+          "binding": "{PathToParentFolder}/Tag"
+        },
+        "name": "05",
+        "tagType": "AtomicTag"
+      },
+      {
+        "valueSource": "derived",
+        "expression": "getBit({[.]Tag},{TagName})",
+        "deriveExpressionGetter": "getBit({source},{TagName})",
+        "dataType": "Boolean",
+        "deriveExpressionSetter": "if({value},\r\n\t{source} | (1\u003c\u003c{TagName}),\r\n\t\t{source} \u0026 (~(1\u003c\u003c{TagName})))",
+        "sourceTagPath": {
+          "bindType": "parameter",
+          "binding": "{PathToParentFolder}/Tag"
+        },
+        "name": "06",
+        "tagType": "AtomicTag"
+      },
+      {
+        "valueSource": "derived",
+        "expression": "getBit({[.]Tag},{TagName})",
+        "deriveExpressionGetter": "getBit({source},{TagName})",
+        "dataType": "Boolean",
+        "deriveExpressionSetter": "if({value},\r\n\t{source} | (1\u003c\u003c{TagName}),\r\n\t\t{source} \u0026 (~(1\u003c\u003c{TagName})))",
+        "sourceTagPath": {
+          "bindType": "parameter",
+          "binding": "{PathToParentFolder}/Tag"
+        },
+        "name": "07",
+        "tagType": "AtomicTag"
+      },
+      {
+        "valueSource": "derived",
+        "expression": "getBit({[.]Tag},{TagName})",
+        "deriveExpressionGetter": "getBit({source},{TagName})",
+        "dataType": "Boolean",
+        "deriveExpressionSetter": "if({value},\r\n\t{source} | (1\u003c\u003c{TagName}),\r\n\t\t{source} \u0026 (~(1\u003c\u003c{TagName})))",
+        "sourceTagPath": {
+          "bindType": "parameter",
+          "binding": "{PathToParentFolder}/Tag"
+        },
+        "name": "08",
+        "tagType": "AtomicTag"
+      },
+      {
+        "valueSource": "derived",
+        "expression": "getBit({[.]Tag},{TagName})",
+        "deriveExpressionGetter": "getBit({source},{TagName})",
+        "dataType": "Boolean",
+        "deriveExpressionSetter": "if({value},\r\n\t{source} | (1\u003c\u003c{TagName}),\r\n\t\t{source} \u0026 (~(1\u003c\u003c{TagName})))",
+        "sourceTagPath": {
+          "bindType": "parameter",
+          "binding": "{PathToParentFolder}/Tag"
+        },
+        "name": "09",
+        "tagType": "AtomicTag"
+      },
+      {
+        "valueSource": "derived",
+        "expression": "getBit({[.]Tag},{TagName})",
+        "deriveExpressionGetter": "getBit({source},{TagName})",
+        "dataType": "Boolean",
+        "deriveExpressionSetter": "if({value},\r\n\t{source} | (1\u003c\u003c{TagName}),\r\n\t\t{source} \u0026 (~(1\u003c\u003c{TagName})))",
+        "sourceTagPath": {
+          "bindType": "parameter",
+          "binding": "{PathToParentFolder}/Tag"
+        },
+        "name": "10",
+        "tagType": "AtomicTag"
+      },
+      {
+        "valueSource": "derived",
+        "expression": "getBit({[.]Tag},{TagName})",
+        "deriveExpressionGetter": "getBit({source},{TagName})",
+        "dataType": "Boolean",
+        "deriveExpressionSetter": "if({value},\r\n\t{source} | (1\u003c\u003c{TagName}),\r\n\t\t{source} \u0026 (~(1\u003c\u003c{TagName})))",
+        "sourceTagPath": {
+          "bindType": "parameter",
+          "binding": "{PathToParentFolder}/Tag"
+        },
+        "name": "11",
+        "tagType": "AtomicTag"
+      },
+      {
+        "valueSource": "derived",
+        "expression": "getBit({[.]Tag},{TagName})",
+        "deriveExpressionGetter": "getBit({source},{TagName})",
+        "dataType": "Boolean",
+        "deriveExpressionSetter": "if({value},\r\n\t{source} | (1\u003c\u003c{TagName}),\r\n\t\t{source} \u0026 (~(1\u003c\u003c{TagName})))",
+        "sourceTagPath": {
+          "bindType": "parameter",
+          "binding": "{PathToParentFolder}/Tag"
+        },
+        "name": "12",
+        "tagType": "AtomicTag"
+      },
+      {
+        "valueSource": "derived",
+        "expression": "getBit({[.]Tag},{TagName})",
+        "deriveExpressionGetter": "getBit({source},{TagName})",
+        "dataType": "Boolean",
+        "deriveExpressionSetter": "if({value},\r\n\t{source} | (1\u003c\u003c{TagName}),\r\n\t\t{source} \u0026 (~(1\u003c\u003c{TagName})))",
+        "sourceTagPath": {
+          "bindType": "parameter",
+          "binding": "{PathToParentFolder}/Tag"
+        },
+        "name": "13",
+        "tagType": "AtomicTag"
+      },
+      {
+        "valueSource": "derived",
+        "expression": "getBit({[.]Tag},{TagName})",
+        "deriveExpressionGetter": "getBit({source},{TagName})",
+        "dataType": "Boolean",
+        "deriveExpressionSetter": "if({value},\r\n\t{source} | (1\u003c\u003c{TagName}),\r\n\t\t{source} \u0026 (~(1\u003c\u003c{TagName})))",
+        "sourceTagPath": {
+          "bindType": "parameter",
+          "binding": "{PathToParentFolder}/Tag"
+        },
+        "name": "14",
+        "tagType": "AtomicTag"
+      },
+      {
+        "valueSource": "derived",
+        "expression": "getBit({[.]Tag},{TagName})",
+        "deriveExpressionGetter": "getBit({source},{TagName})",
+        "dataType": "Boolean",
+        "deriveExpressionSetter": "if({value},\r\n\t{source} | (1\u003c\u003c{TagName}),\r\n\t\t{source} \u0026 (~(1\u003c\u003c{TagName})))",
+        "sourceTagPath": {
+          "bindType": "parameter",
+          "binding": "{PathToParentFolder}/Tag"
+        },
+        "name": "15",
+        "tagType": "AtomicTag"
+      },
+      {
+        "valueSource": "derived",
+        "expression": "getBit({[.]Tag},{TagName})",
+        "deriveExpressionGetter": "getBit({source},{TagName})",
+        "dataType": "Boolean",
+        "deriveExpressionSetter": "if({value},\r\n\t{source} | (1\u003c\u003c{TagName}),\r\n\t\t{source} \u0026 (~(1\u003c\u003c{TagName})))",
+        "sourceTagPath": {
+          "bindType": "parameter",
+          "binding": "{PathToParentFolder}/Tag"
+        },
+        "name": "16",
+        "tagType": "AtomicTag"
+      },
+      {
+        "valueSource": "opc",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCPath}[{cfgPLC}]{cfgTagPath}"
+        },
+        "dataType": "Float8",
+        "name": "Tag",
+        "tagType": "AtomicTag",
+        "opcServer": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCServer}"
+        }
+      }
+    ]
+  },
+  {
+    "name": "AlarmWord16",
+    "typeId": "_v1/udtPLCBase",
+    "parameters": {
+      "AlarmMessage12": {
+        "dataType": "String",
+        "value": null
+      },
+      "AlarmPriority01": {
+        "dataType": "Integer",
+        "value": 4
+      },
+      "AlarmMessage11": {
+        "dataType": "String",
+        "value": null
+      },
+      "AlarmPriority02": {
+        "dataType": "Integer",
+        "value": 4
+      },
+      "AlarmMessage10": {
+        "dataType": "String",
+        "value": null
+      },
+      "AlarmPriority00": {
+        "dataType": "Integer",
+        "value": 4
+      },
+      "AlarmPriority09": {
+        "dataType": "Integer",
+        "value": 4
+      },
+      "AlarmPriority07": {
+        "dataType": "Integer",
+        "value": 4
+      },
+      "AlarmPriority08": {
+        "dataType": "Integer",
+        "value": 4
+      },
+      "AlarmPriority05": {
+        "dataType": "Integer",
+        "value": 4
+      },
+      "AlarmMessage15": {
+        "dataType": "String",
+        "value": null
+      },
+      "AlarmPriority06": {
+        "dataType": "Integer",
+        "value": 4
+      },
+      "AlarmMessage14": {
+        "dataType": "String",
+        "value": null
+      },
+      "AlarmPriority03": {
+        "dataType": "Integer",
+        "value": 4
+      },
+      "AlarmMessage13": {
+        "dataType": "String",
+        "value": null
+      },
+      "AlarmPriority04": {
+        "dataType": "Integer",
+        "value": 4
+      },
+      "AlarmMessage01": {
+        "dataType": "String",
+        "value": null
+      },
+      "AlarmPriority12": {
+        "dataType": "Integer",
+        "value": 4
+      },
+      "AlarmMessage00": {
+        "dataType": "String",
+        "value": null
+      },
+      "AlarmPriority13": {
+        "dataType": "Integer",
+        "value": 4
+      },
+      "AlarmPriority10": {
+        "dataType": "Integer",
+        "value": 4
+      },
+      "AlarmPriority11": {
+        "dataType": "Integer",
+        "value": 4
+      },
+      "AlarmMessage09": {
+        "dataType": "String",
+        "value": null
+      },
+      "AlarmMessage08": {
+        "dataType": "String",
+        "value": null
+      },
+      "AlarmMessage07": {
+        "dataType": "String",
+        "value": null
+      },
+      "AlarmMessage06": {
+        "dataType": "String",
+        "value": null
+      },
+      "AlarmMessage05": {
+        "dataType": "String",
+        "value": null
+      },
+      "AlarmMessage04": {
+        "dataType": "String",
+        "value": null
+      },
+      "cfgPLC": {
+        "dataType": "String",
+        "value": "PROLEC_PLC_BOILER"
+      },
+      "AlarmMessage03": {
+        "dataType": "String",
+        "value": null
+      },
+      "AlarmPriority14": {
+        "dataType": "Integer",
+        "value": 4
+      },
+      "AlarmMessage02": {
+        "dataType": "String",
+        "value": null
+      },
+      "AlarmPriority15": {
+        "dataType": "Integer",
+        "value": 4
+      }
+    },
+    "tagType": "UdtType",
+    "tags": [
+      {
+        "valueSource": "derived",
+        "expression": "getBit({[.]Tag},{TagName})",
+        "deriveExpressionGetter": "getBit({source},{TagName})",
+        "dataType": "Boolean",
+        "deriveExpressionSetter": "if({value},\r\n\t{source} | (1\u003c\u003c{TagName}),\r\n\t\t{source} \u0026 (~(1\u003c\u003c{TagName})))",
+        "sourceTagPath": {
+          "bindType": "parameter",
+          "binding": "{PathToParentFolder}/Tag"
+        },
+        "alarms": [
+          {
+            "setpointA": 1.0,
+            "name": "00",
+            "label": {
+              "bindType": "Expression",
+              "value": "{AlarmMessage00}"
+            },
+            "priority": {
+              "bindType": "Expression",
+              "value": "{AlarmPriority00}"
+            },
+            "displayPath": {
+              "bindType": "UDTParameter",
+              "value": "{PathToTag}"
+            }
+          }
+        ],
+        "name": "00",
+        "tagType": "AtomicTag"
+      },
+      {
+        "valueSource": "derived",
+        "expression": "getBit({[.]Tag},{TagName})",
+        "deriveExpressionGetter": "getBit({source},{TagName})",
+        "dataType": "Boolean",
+        "deriveExpressionSetter": "if({value},\r\n\t{source} | (1\u003c\u003c{TagName}),\r\n\t\t{source} \u0026 (~(1\u003c\u003c{TagName})))",
+        "sourceTagPath": {
+          "bindType": "parameter",
+          "binding": "{PathToParentFolder}/Tag"
+        },
+        "alarms": [
+          {
+            "setpointA": 1.0,
+            "name": "01",
+            "label": {
+              "bindType": "Expression",
+              "value": "{AlarmMessage01}"
+            },
+            "priority": {
+              "bindType": "Expression",
+              "value": "{AlarmPriority01}"
+            },
+            "displayPath": {
+              "bindType": "UDTParameter",
+              "value": "{PathToTag}"
+            }
+          }
+        ],
+        "name": "01",
+        "tagType": "AtomicTag"
+      },
+      {
+        "valueSource": "derived",
+        "expression": "getBit({[.]Tag},{TagName})",
+        "deriveExpressionGetter": "getBit({source},{TagName})",
+        "dataType": "Boolean",
+        "deriveExpressionSetter": "if({value},\r\n\t{source} | (1\u003c\u003c{TagName}),\r\n\t\t{source} \u0026 (~(1\u003c\u003c{TagName})))",
+        "sourceTagPath": {
+          "bindType": "parameter",
+          "binding": "{PathToParentFolder}/Tag"
+        },
+        "alarms": [
+          {
+            "setpointA": 1.0,
+            "name": "02",
+            "label": {
+              "bindType": "Expression",
+              "value": "{AlarmMessage02}"
+            },
+            "priority": {
+              "bindType": "Expression",
+              "value": "{AlarmPriority02}"
+            },
+            "displayPath": {
+              "bindType": "UDTParameter",
+              "value": "{PathToTag}"
+            }
+          }
+        ],
+        "name": "02",
+        "tagType": "AtomicTag"
+      },
+      {
+        "valueSource": "derived",
+        "expression": "getBit({[.]Tag},{TagName})",
+        "deriveExpressionGetter": "getBit({source},{TagName})",
+        "dataType": "Boolean",
+        "deriveExpressionSetter": "if({value},\r\n\t{source} | (1\u003c\u003c{TagName}),\r\n\t\t{source} \u0026 (~(1\u003c\u003c{TagName})))",
+        "sourceTagPath": {
+          "bindType": "parameter",
+          "binding": "{PathToParentFolder}/Tag"
+        },
+        "alarms": [
+          {
+            "setpointA": 1.0,
+            "name": "03",
+            "label": {
+              "bindType": "Expression",
+              "value": "{AlarmMessage03}"
+            },
+            "priority": {
+              "bindType": "Expression",
+              "value": "{AlarmPriority03}"
+            },
+            "displayPath": {
+              "bindType": "UDTParameter",
+              "value": "{PathToTag}"
+            }
+          }
+        ],
+        "name": "03",
+        "tagType": "AtomicTag"
+      },
+      {
+        "valueSource": "derived",
+        "expression": "getBit({[.]Tag},{TagName})",
+        "deriveExpressionGetter": "getBit({source},{TagName})",
+        "dataType": "Boolean",
+        "deriveExpressionSetter": "if({value},\r\n\t{source} | (1\u003c\u003c{TagName}),\r\n\t\t{source} \u0026 (~(1\u003c\u003c{TagName})))",
+        "sourceTagPath": {
+          "bindType": "parameter",
+          "binding": "{PathToParentFolder}/Tag"
+        },
+        "alarms": [
+          {
+            "setpointA": 1.0,
+            "name": "04",
+            "label": {
+              "bindType": "Expression",
+              "value": "{AlarmMessage04}"
+            },
+            "priority": {
+              "bindType": "Expression",
+              "value": "{AlarmPriority04}"
+            },
+            "displayPath": {
+              "bindType": "UDTParameter",
+              "value": "{PathToTag}"
+            }
+          }
+        ],
+        "name": "04",
+        "tagType": "AtomicTag"
+      },
+      {
+        "valueSource": "derived",
+        "expression": "getBit({[.]Tag},{TagName})",
+        "deriveExpressionGetter": "getBit({source},{TagName})",
+        "dataType": "Boolean",
+        "deriveExpressionSetter": "if({value},\r\n\t{source} | (1\u003c\u003c{TagName}),\r\n\t\t{source} \u0026 (~(1\u003c\u003c{TagName})))",
+        "sourceTagPath": {
+          "bindType": "parameter",
+          "binding": "{PathToParentFolder}/Tag"
+        },
+        "alarms": [
+          {
+            "setpointA": 1.0,
+            "name": "05",
+            "label": {
+              "bindType": "Expression",
+              "value": "{AlarmMessage05}"
+            },
+            "priority": {
+              "bindType": "Expression",
+              "value": "{AlarmPriority05}"
+            },
+            "displayPath": {
+              "bindType": "UDTParameter",
+              "value": "{PathToTag}"
+            }
+          }
+        ],
+        "name": "05",
+        "tagType": "AtomicTag"
+      },
+      {
+        "valueSource": "derived",
+        "expression": "getBit({[.]Tag},{TagName})",
+        "deriveExpressionGetter": "getBit({source},{TagName})",
+        "dataType": "Boolean",
+        "deriveExpressionSetter": "if({value},\r\n\t{source} | (1\u003c\u003c{TagName}),\r\n\t\t{source} \u0026 (~(1\u003c\u003c{TagName})))",
+        "sourceTagPath": {
+          "bindType": "parameter",
+          "binding": "{PathToParentFolder}/Tag"
+        },
+        "alarms": [
+          {
+            "setpointA": 1.0,
+            "name": "06",
+            "label": {
+              "bindType": "Expression",
+              "value": "{AlarmMessage06}"
+            },
+            "priority": {
+              "bindType": "Expression",
+              "value": "{AlarmPriority06}"
+            },
+            "displayPath": {
+              "bindType": "UDTParameter",
+              "value": "{PathToTag}"
+            }
+          }
+        ],
+        "name": "06",
+        "tagType": "AtomicTag"
+      },
+      {
+        "valueSource": "derived",
+        "expression": "getBit({[.]Tag},{TagName})",
+        "deriveExpressionGetter": "getBit({source},{TagName})",
+        "dataType": "Boolean",
+        "deriveExpressionSetter": "if({value},\r\n\t{source} | (1\u003c\u003c{TagName}),\r\n\t\t{source} \u0026 (~(1\u003c\u003c{TagName})))",
+        "sourceTagPath": {
+          "bindType": "parameter",
+          "binding": "{PathToParentFolder}/Tag"
+        },
+        "alarms": [
+          {
+            "setpointA": 1.0,
+            "name": "07",
+            "label": {
+              "bindType": "Expression",
+              "value": "{AlarmMessage07}"
+            },
+            "priority": {
+              "bindType": "Expression",
+              "value": "{AlarmPriority07}"
+            },
+            "displayPath": {
+              "bindType": "UDTParameter",
+              "value": "{PathToTag}"
+            }
+          }
+        ],
+        "name": "07",
+        "tagType": "AtomicTag"
+      },
+      {
+        "valueSource": "derived",
+        "expression": "getBit({[.]Tag},{TagName})",
+        "deriveExpressionGetter": "getBit({source},{TagName})",
+        "dataType": "Boolean",
+        "deriveExpressionSetter": "if({value},\r\n\t{source} | (1\u003c\u003c{TagName}),\r\n\t\t{source} \u0026 (~(1\u003c\u003c{TagName})))",
+        "sourceTagPath": {
+          "bindType": "parameter",
+          "binding": "{PathToParentFolder}/Tag"
+        },
+        "alarms": [
+          {
+            "setpointA": 1.0,
+            "name": "08",
+            "label": {
+              "bindType": "Expression",
+              "value": "{AlarmMessage08}"
+            },
+            "priority": {
+              "bindType": "Expression",
+              "value": "{AlarmPriority08}"
+            },
+            "displayPath": {
+              "bindType": "UDTParameter",
+              "value": "{PathToTag}"
+            }
+          }
+        ],
+        "name": "08",
+        "tagType": "AtomicTag"
+      },
+      {
+        "valueSource": "derived",
+        "expression": "getBit({[.]Tag},{TagName})",
+        "deriveExpressionGetter": "getBit({source},{TagName})",
+        "dataType": "Boolean",
+        "deriveExpressionSetter": "if({value},\r\n\t{source} | (1\u003c\u003c{TagName}),\r\n\t\t{source} \u0026 (~(1\u003c\u003c{TagName})))",
+        "sourceTagPath": {
+          "bindType": "parameter",
+          "binding": "{PathToParentFolder}/Tag"
+        },
+        "alarms": [
+          {
+            "setpointA": 1.0,
+            "name": "09",
+            "label": {
+              "bindType": "Expression",
+              "value": "{AlarmMessage09}"
+            },
+            "priority": {
+              "bindType": "Expression",
+              "value": "{AlarmPriority09}"
+            },
+            "displayPath": {
+              "bindType": "UDTParameter",
+              "value": "{PathToTag}"
+            }
+          }
+        ],
+        "name": "09",
+        "tagType": "AtomicTag"
+      },
+      {
+        "valueSource": "derived",
+        "expression": "getBit({[.]Tag},{TagName})",
+        "deriveExpressionGetter": "getBit({source},{TagName})",
+        "dataType": "Boolean",
+        "deriveExpressionSetter": "if({value},\r\n\t{source} | (1\u003c\u003c{TagName}),\r\n\t\t{source} \u0026 (~(1\u003c\u003c{TagName})))",
+        "sourceTagPath": {
+          "bindType": "parameter",
+          "binding": "{PathToParentFolder}/Tag"
+        },
+        "alarms": [
+          {
+            "setpointA": 1.0,
+            "name": "10",
+            "label": {
+              "bindType": "Expression",
+              "value": "{AlarmMessage10}"
+            },
+            "priority": {
+              "bindType": "Expression",
+              "value": "{AlarmPriority10}"
+            },
+            "displayPath": {
+              "bindType": "UDTParameter",
+              "value": "{PathToTag}"
+            }
+          }
+        ],
+        "name": "10",
+        "tagType": "AtomicTag"
+      },
+      {
+        "valueSource": "derived",
+        "expression": "getBit({[.]Tag},{TagName})",
+        "deriveExpressionGetter": "getBit({source},{TagName})",
+        "dataType": "Boolean",
+        "deriveExpressionSetter": "if({value},\r\n\t{source} | (1\u003c\u003c{TagName}),\r\n\t\t{source} \u0026 (~(1\u003c\u003c{TagName})))",
+        "sourceTagPath": {
+          "bindType": "parameter",
+          "binding": "{PathToParentFolder}/Tag"
+        },
+        "alarms": [
+          {
+            "setpointA": 1.0,
+            "name": "11",
+            "label": {
+              "bindType": "Expression",
+              "value": "{AlarmMessage11}"
+            },
+            "priority": {
+              "bindType": "Expression",
+              "value": "{AlarmPriority11}"
+            },
+            "displayPath": {
+              "bindType": "UDTParameter",
+              "value": "{PathToTag}"
+            }
+          }
+        ],
+        "name": "11",
+        "tagType": "AtomicTag"
+      },
+      {
+        "valueSource": "derived",
+        "expression": "getBit({[.]Tag},{TagName})",
+        "deriveExpressionGetter": "getBit({source},{TagName})",
+        "dataType": "Boolean",
+        "deriveExpressionSetter": "if({value},\r\n\t{source} | (1\u003c\u003c{TagName}),\r\n\t\t{source} \u0026 (~(1\u003c\u003c{TagName})))",
+        "sourceTagPath": {
+          "bindType": "parameter",
+          "binding": "{PathToParentFolder}/Tag"
+        },
+        "alarms": [
+          {
+            "setpointA": 1.0,
+            "name": "12",
+            "label": {
+              "bindType": "Expression",
+              "value": "{AlarmMessage12}"
+            },
+            "priority": {
+              "bindType": "Expression",
+              "value": "{AlarmPriority12}"
+            },
+            "displayPath": {
+              "bindType": "UDTParameter",
+              "value": "{PathToTag}"
+            }
+          }
+        ],
+        "name": "12",
+        "tagType": "AtomicTag"
+      },
+      {
+        "valueSource": "derived",
+        "expression": "getBit({[.]Tag},{TagName})",
+        "deriveExpressionGetter": "getBit({source},{TagName})",
+        "dataType": "Boolean",
+        "deriveExpressionSetter": "if({value},\r\n\t{source} | (1\u003c\u003c{TagName}),\r\n\t\t{source} \u0026 (~(1\u003c\u003c{TagName})))",
+        "sourceTagPath": {
+          "bindType": "parameter",
+          "binding": "{PathToParentFolder}/Tag"
+        },
+        "alarms": [
+          {
+            "setpointA": 1.0,
+            "name": "13",
+            "label": {
+              "bindType": "Expression",
+              "value": "{AlarmMessage13}"
+            },
+            "priority": {
+              "bindType": "Expression",
+              "value": "{AlarmPriority13}"
+            },
+            "displayPath": {
+              "bindType": "UDTParameter",
+              "value": "{PathToTag}"
+            }
+          }
+        ],
+        "name": "13",
+        "tagType": "AtomicTag"
+      },
+      {
+        "valueSource": "derived",
+        "expression": "getBit({[.]Tag},{TagName})",
+        "deriveExpressionGetter": "getBit({source},{TagName})",
+        "dataType": "Boolean",
+        "deriveExpressionSetter": "if({value},\r\n\t{source} | (1\u003c\u003c{TagName}),\r\n\t\t{source} \u0026 (~(1\u003c\u003c{TagName})))",
+        "sourceTagPath": {
+          "bindType": "parameter",
+          "binding": "{PathToParentFolder}/Tag"
+        },
+        "alarms": [
+          {
+            "setpointA": 1.0,
+            "name": "14",
+            "label": {
+              "bindType": "Expression",
+              "value": "{AlarmMessage14}"
+            },
+            "priority": {
+              "bindType": "Expression",
+              "value": "{AlarmPriority14}"
+            },
+            "displayPath": {
+              "bindType": "UDTParameter",
+              "value": "{PathToTag}"
+            }
+          }
+        ],
+        "name": "14",
+        "tagType": "AtomicTag"
+      },
+      {
+        "valueSource": "derived",
+        "expression": "getBit({[.]Tag},{TagName})",
+        "deriveExpressionGetter": "getBit({source},{TagName})",
+        "dataType": "Boolean",
+        "deriveExpressionSetter": "if({value},\r\n\t{source} | (1\u003c\u003c{TagName}),\r\n\t\t{source} \u0026 (~(1\u003c\u003c{TagName})))",
+        "sourceTagPath": {
+          "bindType": "parameter",
+          "binding": "{PathToParentFolder}/Tag"
+        },
+        "alarms": [
+          {
+            "setpointA": 1.0,
+            "name": "15",
+            "label": {
+              "bindType": "Expression",
+              "value": "{AlarmMessage15}"
+            },
+            "priority": {
+              "bindType": "Expression",
+              "value": "{AlarmPriority15}"
+            },
+            "displayPath": {
+              "bindType": "UDTParameter",
+              "value": "{PathToTag}"
+            }
+          }
+        ],
+        "name": "15",
+        "tagType": "AtomicTag"
+      },
+      {
+        "valueSource": "opc",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCPath}[{cfgPLC}]{cfgTagPath}"
+        },
+        "dataType": "Int4",
+        "name": "Tag",
+        "tagType": "AtomicTag",
+        "opcServer": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCServer}"
+        }
+      }
+    ]
+  }
+]

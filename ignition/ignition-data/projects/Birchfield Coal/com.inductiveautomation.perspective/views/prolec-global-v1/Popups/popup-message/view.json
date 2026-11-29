@@ -1,0 +1,196 @@
+{
+  "custom": {},
+  "params": {
+    "message": "Example Message",
+    "tagPath": "[edge]Boiler/Energy/_Total/_Today",
+    "tagValue": 1
+  },
+  "propConfig": {
+    "params.message": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.tagPath": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.tagValue": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 300,
+      "width": 500
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "events": {
+          "dom": {
+            "onClick": {
+              "config": {
+                "draggable": true,
+                "modal": false,
+                "overlayDismiss": false,
+                "resizable": true,
+                "showCloseIcon": true,
+                "type": "close",
+                "viewPath": "prolec-global-v1/Popups/popup-confirm",
+                "viewportBound": false
+              },
+              "scope": "C",
+              "type": "popup"
+            }
+          }
+        },
+        "meta": {
+          "name": "Label"
+        },
+        "position": {
+          "basis": "10%"
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "EmbeddedView"
+        },
+        "position": {
+          "basis": "65%",
+          "grow": 1
+        },
+        "propConfig": {
+          "props.params.text": {
+            "binding": {
+              "config": {
+                "path": "view.params.message"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "params": {
+            "align": "center",
+            "style": "prolec-styles-v1/Labels/normal-black-20px"
+          },
+          "path": "prolec-global-v1/Labels/label"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "children": [
+          {
+            "events": {
+              "dom": {
+                "onClick": {
+                  "config": {
+                    "draggable": true,
+                    "modal": false,
+                    "overlayDismiss": false,
+                    "resizable": true,
+                    "showCloseIcon": true,
+                    "type": "close",
+                    "viewPath": "prolec-global-v1/Popups/popup-confirm",
+                    "viewportBound": false
+                  },
+                  "scope": "C",
+                  "type": "popup"
+                }
+              }
+            },
+            "meta": {
+              "name": "No"
+            },
+            "position": {
+              "grow": 1
+            },
+            "props": {
+              "params": {
+                "changeColour": false,
+                "enable": true,
+                "state": true,
+                "text": "No",
+                "tooltip": "Click to cancel"
+              },
+              "path": "prolec-global-v1/Buttons/btn-base",
+              "style": {
+                "paddingBottom": 10,
+                "paddingLeft": 10,
+                "paddingRight": 10,
+                "paddingTop": 10
+              }
+            },
+            "type": "ia.display.view"
+          },
+          {
+            "events": {
+              "dom": {
+                "onClick": {
+                  "config": {
+                    "script": "\tif self.props.params.enable:\n\t\tsystem.tag.writeBlocking(self.view.params.tagPath, self.view.params.tagValue)\n\t\tsystem.perspective.closePopup(\u0027confirmPopup\u0027)\n\t\t\n\t"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "Yes"
+            },
+            "position": {
+              "grow": 1
+            },
+            "propConfig": {
+              "props.params.enable": {
+                "binding": {
+                  "config": {
+                    "expression": "tag(concat({view.params.tagPath},\".CanWrite\"))"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "params": {
+                "changeColour": false,
+                "state": true,
+                "text": "Yes",
+                "tooltip": "Click to confirm tag write"
+              },
+              "path": "prolec-global-v1/Buttons/btn-base",
+              "style": {
+                "paddingBottom": 10,
+                "paddingLeft": 10,
+                "paddingRight": 10,
+                "paddingTop": 10
+              }
+            },
+            "type": "ia.display.view"
+          }
+        ],
+        "meta": {
+          "name": "FlexContainer"
+        },
+        "position": {
+          "basis": "35%",
+          "grow": 1
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "classes": "prolec-styles-v1/Popups/background"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

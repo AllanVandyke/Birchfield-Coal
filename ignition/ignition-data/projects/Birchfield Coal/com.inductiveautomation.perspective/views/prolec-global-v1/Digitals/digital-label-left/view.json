@@ -1,0 +1,130 @@
+{
+  "custom": {},
+  "params": {
+    "Active": false,
+    "Faulted": false,
+    "LoAlarm": false,
+    "Warning": false,
+    "align": "left",
+    "text": "Hello World!"
+  },
+  "propConfig": {
+    "params.Active": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.Faulted": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.LoAlarm": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.Warning": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.align": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.text": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 25,
+      "width": 200
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Label"
+        },
+        "position": {
+          "basis": "175px",
+          "grow": 1
+        },
+        "propConfig": {
+          "props.params.align": {
+            "binding": {
+              "config": {
+                "path": "view.params.align"
+              },
+              "type": "property"
+            }
+          },
+          "props.params.text": {
+            "binding": {
+              "config": {
+                "path": "view.params.text"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "path": "prolec-global-v1/Labels/label"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "Digital"
+        },
+        "position": {
+          "basis": "25px"
+        },
+        "propConfig": {
+          "props.params.Active": {
+            "binding": {
+              "config": {
+                "path": "view.params.Active"
+              },
+              "type": "property"
+            }
+          },
+          "props.params.Faulted": {
+            "binding": {
+              "config": {
+                "path": "view.params.Faulted"
+              },
+              "type": "property"
+            }
+          },
+          "props.params.LoAlarm": {
+            "binding": {
+              "config": {
+                "path": "view.params.LoAlarm"
+              },
+              "type": "property"
+            }
+          },
+          "props.params.Warning": {
+            "binding": {
+              "config": {
+                "path": "view.params.Warning"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "path": "prolec-global-v1/Digitals/digital-base",
+          "useDefaultViewHeight": true,
+          "useDefaultViewWidth": true
+        },
+        "type": "ia.display.view"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "type": "ia.container.flex"
+  }
+}

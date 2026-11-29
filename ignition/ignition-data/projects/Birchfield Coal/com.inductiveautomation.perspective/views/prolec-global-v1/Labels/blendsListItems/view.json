@@ -1,0 +1,171 @@
+{
+  "custom": {},
+  "params": {
+    "blendName": "Blend Name",
+    "product1": "Product 1",
+    "product1Percent": "1 Percent",
+    "product2": "Product 2",
+    "product2Percent": "2 Percent",
+    "rowNumber": 0
+  },
+  "propConfig": {
+    "params.blendName": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.product1": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.product1Percent": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.product2": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.product2Percent": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.rowNumber": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 40,
+      "width": 900
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Label-blends-name"
+        },
+        "position": {
+          "basis": "35%"
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "config": {
+                "path": "view.params.blendName"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "classes": "prolec-styles-v1/Labels/Label-blends-list"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "Label-blends-product-1"
+        },
+        "position": {
+          "basis": "22.5%"
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "config": {
+                "path": "view.params.product1"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "classes": "prolec-styles-v1/Labels/Label-blends-list"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "Label-blends-product-1-percent"
+        },
+        "position": {
+          "basis": "10%"
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "config": {
+                "path": "view.params.product1Percent"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "classes": "prolec-styles-v1/Labels/Label-blends-list"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "Label-blends-product-2"
+        },
+        "position": {
+          "basis": "22.5%"
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "config": {
+                "path": "view.params.product2"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "classes": "prolec-styles-v1/Labels/Label-blends-list"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "Label-blends-product-2-percent"
+        },
+        "position": {
+          "basis": "10%"
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "config": {
+                "path": "view.params.product2Percent"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "classes": "prolec-styles-v1/Labels/Label-blends-list"
+          }
+        },
+        "type": "ia.display.label"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "type": "ia.container.flex"
+  }
+}

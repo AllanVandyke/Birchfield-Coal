@@ -1,0 +1,1372 @@
+{
+  "custom": {
+    "Blends": [
+      [
+        "Blend 01",
+        "Giles Peas",
+        60,
+        "Strongman Peas",
+        40
+      ],
+      [
+        "Blend 02",
+        "Giles Peas",
+        70,
+        "Strongman Peas",
+        30
+      ],
+      [
+        "Blend 03",
+        "Giles Nuts",
+        50,
+        "Strongman Nuts",
+        50
+      ],
+      [
+        "Blend 04",
+        "Giles Chip",
+        55,
+        "Strongman Chip",
+        45
+      ],
+      [
+        "Blend 05",
+        "Giles Chip",
+        60,
+        "Strongman Chip",
+        40
+      ],
+      [
+        "Blend 06",
+        "WMG",
+        70,
+        "Strongman Peas",
+        30
+      ],
+      [
+        "Blend 07",
+        "Heaphy Chip",
+        75,
+        "Strongman Chip",
+        25
+      ],
+      [
+        "Blend 09",
+        "Heaphy Peas",
+        75,
+        "Strongman Peas",
+        25
+      ],
+      [
+        "Blend 11",
+        "Strongman Peas",
+        75,
+        "Giles Peas",
+        25
+      ],
+      [
+        "Blend 12",
+        "Strongman Peas",
+        70,
+        "Giles Peas",
+        30
+      ],
+      [
+        "Blend 13",
+        "Strongman Peas",
+        60,
+        "Giles Peas",
+        40
+      ],
+      [
+        "Blend 14",
+        "Strongman Peas",
+        50,
+        "Giles Peas",
+        50
+      ],
+      [
+        "Blend 31",
+        "Strongman Chip",
+        55,
+        "Giles Chip",
+        45
+      ],
+      [
+        "Blend 32",
+        "Strongman Chip",
+        50,
+        "Giles Chip",
+        50
+      ],
+      [
+        "Blend 33",
+        "Strongman Chip",
+        50,
+        "Giles Peas",
+        50
+      ],
+      [
+        "Blend 37",
+        "Giles Nuts",
+        70,
+        "StrongMan Nuts",
+        30
+      ],
+      [
+        "Blend 38",
+        "Strongman Nuts",
+        60,
+        "Giles Nuts",
+        40
+      ],
+      [
+        "Blend 39",
+        "Giles Nuts",
+        50,
+        "Strongman Nuts",
+        25
+      ],
+      [
+        "Blend 39_1",
+        "Strongman Chip",
+        25,
+        "",
+        0
+      ],
+      [
+        "Blend 52",
+        "Giles Chip",
+        70,
+        "Strongman Chip",
+        30
+      ],
+      [
+        "Giles Peas",
+        "Giles Peas",
+        100,
+        "",
+        0
+      ],
+      [
+        "Giles Nuts",
+        "Giles Nuts",
+        100,
+        "",
+        0
+      ],
+      [
+        "Strongman Nuts",
+        "Strongman Nuts",
+        100,
+        "",
+        0
+      ]
+    ],
+    "G1SiloSelection": "No Silo\u0027s Selected",
+    "G2SiloSelection": "No Silo\u0027s Selected",
+    "closePopups": null,
+    "closeWeightPopups": null,
+    "confirmG1PayloadPopup": null,
+    "confirmG2PayloadPopup": null,
+    "g1CancelTagPath": "[edge]Batching/Controls/G1Cancel/value",
+    "g1ProcessRunning": null,
+    "g2CancelTagPath": "[edge]Batching/Controls/G2Cancel/value",
+    "g2ProcessRunning": null,
+    "popupIDs": [],
+    "silo1ConveyorRunning": null,
+    "silo1Running": null,
+    "silo2ConveyorRunning": null,
+    "silo2Running": null,
+    "silo3ConveyorRunning": null,
+    "silo3Running": null,
+    "silo4ConveyorRunning": null,
+    "silo4Running": null
+  },
+  "params": {
+    "group1ManModeVisPath": "[edge]_Prolec/Testing/Memory/manualMode",
+    "group1SelectedVisPath": "[edge]Batching/BlendSelections/Group1/VISIBILITY",
+    "group2ManModeVisPath": "[edge]_Prolec/Testing/Memory/manualMode1",
+    "group2SelectedVispath": "[edge]Batching/BlendSelections/Group2/VISIBILITY"
+  },
+  "propConfig": {
+    "custom.Blends": {
+      "binding": {
+        "config": {
+          "expression": "now(60000)"
+        },
+        "transforms": [
+          {
+            "code": "\tblends \u003d v1.utils.Blends.blends_list()\n\treturn blends",
+            "type": "script"
+          }
+        ],
+        "type": "expr"
+      },
+      "persistent": true
+    },
+    "custom.G1SiloSelection": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "direct",
+          "tagPath": "[edge]Batching/BlendSelections/SiloGroup1Selection"
+        },
+        "transforms": [
+          {
+            "expression": "case({value},\r\n1, \u0027Silo 1 Selected\u0027,\r\n2, \u0027Silo 2 Selected\u0027,\r\n3, \u0027Silo 1 and Silo 2 Selected\u0027,\r\n4, \u0027Silo 3 Selected\u0027,\r\n5, \u0027Silo 1 and Silo 3 Selected\u0027,\r\n6, \u0027Silo 2 and Silo 3 Selected\u0027,\r\n7, \u0027Silo 1, Silo 2 and Silo 3 Selected\u0027,\r\n8, \u0027Silo 4 Selected\u0027,\r\n9, \u0027Silo 1 and Silo 4 Selected\u0027,\r\n10, \u0027Silo 2 and Silo 4 Selected\u0027,\r\n11, \u0027Silo 1, Silo 2 and Silo 4 Selected\u0027,\r\n12, \u0027Silo 3 and Silo 4 Selected\u0027,\r\n13, \u0027Silo 1, Silo 3 and Silo 4 Selected\u0027,\r\n14, \u0027Silo 2, Silo 3 and Silo 4 Selected\u0027,\r\n15, \u0027All Silo\\\u0027s Selected\u0027,\r\n\u0027No Silo\\\u0027s Selected\u0027)",
+            "type": "expression"
+          }
+        ],
+        "type": "tag"
+      },
+      "persistent": true
+    },
+    "custom.G2SiloSelection": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "direct",
+          "tagPath": "[edge]Batching/BlendSelections/SiloGroup2Selection"
+        },
+        "transforms": [
+          {
+            "expression": "case({value},\r\n1, \u0027Silo 1 Selected\u0027,\r\n2, \u0027Silo 2 Selected\u0027,\r\n3, \u0027Silo 1 and Silo 2 Selected\u0027,\r\n4, \u0027Silo 3 Selected\u0027,\r\n5, \u0027Silo 1 and Silo 3 Selected\u0027,\r\n6, \u0027Silo 2 and Silo 3 Selected\u0027,\r\n7, \u0027Silo 1, Silo 2 and Silo 3 Selected\u0027,\r\n8, \u0027Silo 4 Selected\u0027,\r\n9, \u0027Silo 1 and Silo 4 Selected\u0027,\r\n10, \u0027Silo 2 and Silo 4 Selected\u0027,\r\n11, \u0027Silo 1, Silo 2 and Silo 4 Selected\u0027,\r\n12, \u0027Silo 3 and Silo 4 Selected\u0027,\r\n13, \u0027Silo 1, Silo 3 and Silo 4 Selected\u0027,\r\n14, \u0027Silo 2, Silo 3 and Silo 4 Selected\u0027,\r\n15, \u0027All Silo\\\u0027s Selected\u0027,\r\n\u0027No Silo\\\u0027s Selected\u0027)",
+            "type": "expression"
+          }
+        ],
+        "type": "tag"
+      },
+      "persistent": true
+    },
+    "custom.closePopups": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "direct",
+          "tagPath": "[edge]Batching/Status/ClosePopus/value"
+        },
+        "transforms": [
+          {
+            "code": "\tpopupIDs \u003d self.custom.popupIDs\n\tif value:\n\t\tfor popupID in popupIDs:\n\t\t\tsystem.perspective.closePopup(popupID)\n\treturn value",
+            "type": "script"
+          }
+        ],
+        "type": "tag"
+      },
+      "persistent": true
+    },
+    "custom.closeWeightPopups": {
+      "binding": {
+        "config": {
+          "struct": {
+            "g1Confirm": "{view.custom.g1Confirm}",
+            "g2Confirm": "{view.custom.g2Confirm}"
+          },
+          "waitOnAll": true
+        },
+        "transforms": [
+          {
+            "code": "\tpopupIDs \u003d self.custom.popupIDs\n\tif value[\u0027g2Confirm\u0027] or value[\u0027g1Confirm\u0027]:\n\t\tfor popupID in popupIDs:\n\t\t\tsystem.perspective.closePopup(popupID)\n\t",
+            "type": "script"
+          }
+        ],
+        "type": "expr-struct"
+      },
+      "persistent": true
+    },
+    "custom.confirmG1PayloadPopup": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "direct",
+          "tagPath": "[edge]Batching/Status/G1Delivered/value"
+        },
+        "transforms": [
+          {
+            "code": "\tif value:\n\t\tsystem.perspective.openPopup(id\u003d\u0027confirmG1Payload\u0027, \n\t\tview\u003d\u0027prolec-global-v1/Popups/popup-confirm-payload-delivered\u0027, \n\t\ttitle\u003dself.custom.G1SiloSelection, \n\t\tshowCloseIcon\u003dTrue,\n\t\tparams\u003d{\n\t\t\t\t\"confirmTagPath\": \"[edge]Batching/Controls/G1Confirm/value\"\n\t\t\t}\n\t\t)\n\t",
+            "type": "script"
+          }
+        ],
+        "type": "tag"
+      },
+      "persistent": true
+    },
+    "custom.confirmG2PayloadPopup": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "direct",
+          "tagPath": "[edge]Batching/Status/G2Delivered/value"
+        },
+        "transforms": [
+          {
+            "code": "\tviewportHeight \u003d self.page.props.dimensions.viewport.height\n\toffsetY \u003d 250\n\tpopupHeight \u003d 200\n\ttopPos \u003d int((viewportHeight / 2) - (popupHeight / 2) + offsetY)\n\tif value:\n\t\tsystem.perspective.openPopup(id\u003d\u0027confirmG2Payload\u0027, \n\t\tview\u003d\u0027prolec-global-v1/Popups/popup-confirm-payload-delivered\u0027, \n\t\ttitle\u003dself.custom.G2SiloSelection, \n\t\tshowCloseIcon\u003dTrue,\n\t\tparams\u003d{\n\t\t\t\t\"confirmTagPath\": \"[edge]Batching/Controls/G2Confirm/value\"\n\t\t\t},\n\t\tposition\u003d{ \n\t\t\t\t\t\"top\": topPos\n\t\t\t\t}\n\t\t)\n\t",
+            "type": "script"
+          }
+        ],
+        "type": "tag"
+      },
+      "persistent": true
+    },
+    "custom.g1CancelTagPath": {
+      "persistent": true
+    },
+    "custom.g1ProcessRunning": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "direct",
+          "tagPath": "[edge]Batching/BlendSelections/Group1/PROCESSRUNNING.value"
+        },
+        "type": "tag"
+      },
+      "persistent": true
+    },
+    "custom.g2CancelTagPath": {
+      "persistent": true
+    },
+    "custom.g2ProcessRunning": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "direct",
+          "tagPath": "[edge]Batching/BlendSelections/Group2/PROCESSRUNNING.value"
+        },
+        "type": "tag"
+      },
+      "persistent": true
+    },
+    "custom.popupIDs": {
+      "binding": {
+        "config": {
+          "struct": {
+            "silo1Running": "{[edge]Batching/Devices/Conveyors/Conveyor1/RunConfirm}",
+            "silo2Running": "{[edge]Batching/Devices/Conveyors/Conveyor2/RunConfirm}",
+            "silo3Running": "{[edge]Batching/Devices/Conveyors/Conveyor4/RunConfirm}",
+            "silo4Running": "{[edge]Batching/Devices/Conveyors/Conveyor5/RunConfirm}"
+          },
+          "waitOnAll": true
+        },
+        "transforms": [
+          {
+            "code": "\ts1ID \u003d \u0027silo1Running\u0027\n\ts2ID \u003d \u0027silo2Running\u0027\n\ts3ID \u003d \u0027silo3Running\u0027\n\ts4ID \u003d \u0027silo4Running\u0027\n\tidList \u003d []\n\tif value[\u0027silo1Running\u0027]:\n\t\tidList.append(s1ID)\n\tif value[\u0027silo2Running\u0027]:\n\t\tidList.append(s2ID)\n\tif value[\u0027silo3Running\u0027]:\n\t\tidList.append(s3ID)\n\tif value[\u0027silo4Running\u0027]:\n\t\tidList.append(s4ID)\n\treturn idList",
+            "type": "script"
+          }
+        ],
+        "type": "expr-struct"
+      },
+      "persistent": true
+    },
+    "custom.silo1ConveyorRunning": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "direct",
+          "tagPath": "[edge]Batching/Devices/Conveyors/Conveyor1/RunConfirm"
+        },
+        "transforms": [
+          {
+            "code": "\tif value:\n\t\tsystem.perspective.openPopup(\n\t\tid\u003d\u0027silo1Running\u0027, \n\t\tview\u003d\u0027prolec-global-v1/Popups/popup-silo-weight-delivered\u0027, \n\t\tparams\u003d{\n\t\t\t\t\t\"labelText\": \"Silo 1\",\n\t\t\t\t\t\"siloWeightTagPath\": \"[edge]Batching/Status/Silo1DeliveredWeight/value\"\n\t\t\t\t},\n\t\ttitle\u003d\u0027Weight Delivered\u0027, \n\t\tposition\u003d{\n\t\t\t\t\t\"left\": 58, \n\t\t\t\t\t\"top\": 130\n\t\t\t\t}, \n\t\tshowCloseIcon\u003dTrue, \n\t\tdraggable\u003dTrue, \n\t\tresizable\u003dFalse, \n\t\tmodal\u003dFalse)",
+            "type": "script"
+          }
+        ],
+        "type": "tag"
+      },
+      "persistent": true
+    },
+    "custom.silo2ConveyorRunning": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "direct",
+          "tagPath": "[edge]Batching/Devices/Conveyors/Conveyor2/RunConfirm"
+        },
+        "transforms": [
+          {
+            "code": "\tif value:\n\t\tsystem.perspective.openPopup(\n\t\tid\u003d\u0027silo2Running\u0027, \n\t\tview\u003d\u0027prolec-global-v1/Popups/popup-silo-weight-delivered\u0027, \n\t\tparams\u003d{\n\t\t\t\t\t\"labelText\": \"Silo 2\",\n\t\t\t\t\t\"siloWeightTagPath\": \"[edge]Batching/Status/Silo2DeliveredWeight/value\"\n\t\t\t\t},\n\t\ttitle\u003d\u0027Weight Delivered\u0027, \n\t\tposition\u003d{\n\t\t\t\t\t\"left\": 223, \n\t\t\t\t\t\"top\": 130\n\t\t\t\t}, \n\t\tshowCloseIcon\u003dTrue, \n\t\tdraggable\u003dTrue, \n\t\tresizable\u003dFalse, \n\t\tmodal\u003dFalse)",
+            "type": "script"
+          }
+        ],
+        "type": "tag"
+      },
+      "persistent": true
+    },
+    "custom.silo3ConveyorRunning": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "direct",
+          "tagPath": "[edge]Batching/Devices/Conveyors/Conveyor4/RunConfirm"
+        },
+        "transforms": [
+          {
+            "code": "\tif value:\n\t\tsystem.perspective.openPopup(\n\t\tid\u003d\u0027silo3Running\u0027, \n\t\tview\u003d\u0027prolec-global-v1/Popups/popup-silo-weight-delivered\u0027, \n\t\tparams\u003d{\n\t\t\t\t\t\"labelText\": \"Silo 3\",\n\t\t\t\t\t\"siloWeightTagPath\": \"[edge]Batching/Status/Silo3DeliveredWeight/value\"\n\t\t\t\t},\n\t\ttitle\u003d\u0027Weight Delivered\u0027, \n\t\tposition\u003d{\n\t\t\t\t\t\"left\": 643, \n\t\t\t\t\t\"top\": 130\n\t\t\t\t}, \n\t\tshowCloseIcon\u003dTrue, \n\t\tdraggable\u003dTrue, \n\t\tresizable\u003dFalse, \n\t\tmodal\u003dFalse)",
+            "type": "script"
+          }
+        ],
+        "type": "tag"
+      },
+      "persistent": true
+    },
+    "custom.silo4ConveyorRunning": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "direct",
+          "tagPath": "[edge]Batching/Devices/Conveyors/Conveyor5/RunConfirm"
+        },
+        "transforms": [
+          {
+            "code": "\tif value:\n\t\tsystem.perspective.openPopup(\n\t\tid\u003d\u0027silo4Running\u0027, \n\t\tview\u003d\u0027prolec-global-v1/Popups/popup-silo-weight-delivered\u0027, \n\t\tparams\u003d{\n\t\t\t\t\t\"labelText\": \"Silo 4\",\n\t\t\t\t\t\"siloWeightTagPath\": \"[edge]Batching/Status/Silo4DeliveredWeight/value\"\n\t\t\t\t},\n\t\ttitle\u003d\u0027Weight Delivered\u0027, \n\t\tposition\u003d{\n\t\t\t\t\t\"left\": 808, \n\t\t\t\t\t\"top\": 130\n\t\t\t\t}, \n\t\tshowCloseIcon\u003dTrue, \n\t\tdraggable\u003dTrue, \n\t\tresizable\u003dFalse, \n\t\tmodal\u003dFalse)",
+            "type": "script"
+          }
+        ],
+        "type": "tag"
+      },
+      "persistent": true
+    },
+    "params.group1ManModeVisPath": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.group1SelectedVisPath": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.group2ManModeVisPath": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.group2SelectedVispath": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 870,
+      "width": 1920
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Title"
+        },
+        "position": {
+          "basis": "6%"
+        },
+        "props": {
+          "params": {
+            "icon": "format_list_numbered",
+            "text": "Blends"
+          },
+          "path": "prolec-global-v1/Navigation/Page/Embedded/Title",
+          "style": {
+            "classes": "prolec-styles-v1/Labels/title-bar-background"
+          }
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "FlexContainer-spacer-left"
+                },
+                "position": {
+                  "basis": "6%"
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "EmbeddedView"
+                    },
+                    "position": {
+                      "basis": "100%"
+                    },
+                    "props": {
+                      "path": "prolec-global-v1/Templates/BlendsList"
+                    },
+                    "type": "ia.display.view"
+                  }
+                ],
+                "meta": {
+                  "name": "FlexContainer-content"
+                },
+                "position": {
+                  "basis": "94%"
+                },
+                "props": {
+                  "direction": "column"
+                },
+                "type": "ia.container.flex"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer-left"
+            },
+            "position": {
+              "basis": "50%"
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "FlexContainer-spacer-top"
+                        },
+                        "position": {
+                          "basis": "6%"
+                        },
+                        "type": "ia.container.flex"
+                      },
+                      {
+                        "children": [
+                          {
+                            "meta": {
+                              "name": "FlexContainer-left"
+                            },
+                            "position": {
+                              "basis": "12%"
+                            },
+                            "type": "ia.container.flex"
+                          },
+                          {
+                            "children": [
+                              {
+                                "meta": {
+                                  "name": "select-silos"
+                                },
+                                "position": {
+                                  "basis": "100%"
+                                },
+                                "props": {
+                                  "params": {
+                                    "confirmGroupSelectionPath": "[edge]Batching/BlendSelections/SiloGroup1Selection",
+                                    "fakeConfirmPath": "[edge]_Prolec/Testing/Memory/GroupConfirms/Group1FakeConfirm",
+                                    "headerText": "Select Group 1 Silo\u0027s",
+                                    "otherGroupSelectionPath": "[edge]Batching/BlendSelections/SiloGroup2Selection",
+                                    "role": "Prolec_Ignition_Boiler_Operator"
+                                  },
+                                  "path": "prolec-global-v1/Popups/Recipes/select-silos"
+                                },
+                                "type": "ia.display.view"
+                              }
+                            ],
+                            "meta": {
+                              "name": "FlexContainercenter"
+                            },
+                            "position": {
+                              "basis": "78%"
+                            },
+                            "type": "ia.container.flex"
+                          },
+                          {
+                            "meta": {
+                              "name": "FlexContainer-right"
+                            },
+                            "position": {
+                              "basis": "10%"
+                            },
+                            "type": "ia.container.flex"
+                          }
+                        ],
+                        "meta": {
+                          "name": "FlexContainer-top-group1"
+                        },
+                        "position": {
+                          "basis": "47%"
+                        },
+                        "propConfig": {
+                          "position.display": {
+                            "binding": {
+                              "config": {
+                                "fallbackDelay": 2.5,
+                                "mode": "direct",
+                                "tagPath": "[edge]Batching/BlendSelections/SiloGroup1Selection"
+                              },
+                              "transforms": [
+                                {
+                                  "expression": "if({value}\u003e0, False, True)",
+                                  "type": "expression"
+                                }
+                              ],
+                              "type": "tag"
+                            }
+                          }
+                        },
+                        "type": "ia.container.flex"
+                      },
+                      {
+                        "children": [
+                          {
+                            "meta": {
+                              "name": "FlexContainer-left"
+                            },
+                            "position": {
+                              "basis": "12%"
+                            },
+                            "type": "ia.container.flex"
+                          },
+                          {
+                            "children": [
+                              {
+                                "meta": {
+                                  "name": "select-silos"
+                                },
+                                "position": {
+                                  "basis": "100%"
+                                },
+                                "props": {
+                                  "params": {
+                                    "confirmGroupSelectionPath": "[edge]Batching/BlendSelections/SiloGroup2Selection",
+                                    "fakeConfirmPath": "[edge]_Prolec/Testing/Memory/GroupConfirms/Group2FakeConfirm",
+                                    "headerText": "Select Group 2 Silo\u0027s",
+                                    "otherGroupSelectionPath": "[edge]Batching/BlendSelections/SiloGroup1Selection",
+                                    "role": "Prolec_Ignition_Boiler_Operator"
+                                  },
+                                  "path": "prolec-global-v1/Popups/Recipes/select-silos"
+                                },
+                                "type": "ia.display.view"
+                              }
+                            ],
+                            "meta": {
+                              "name": "FlexContainercenter"
+                            },
+                            "position": {
+                              "basis": "78%"
+                            },
+                            "propConfig": {
+                              "meta.visible": {
+                                "binding": {
+                                  "config": {
+                                    "fallbackDelay": 2.5,
+                                    "mode": "direct",
+                                    "tagPath": "[edge]Batching/BlendSelections/SiloGroup1Selection"
+                                  },
+                                  "transforms": [
+                                    {
+                                      "expression": "if({value}, True, False)",
+                                      "type": "expression"
+                                    }
+                                  ],
+                                  "type": "tag"
+                                }
+                              }
+                            },
+                            "type": "ia.container.flex"
+                          },
+                          {
+                            "meta": {
+                              "name": "FlexContainer-right"
+                            },
+                            "position": {
+                              "basis": "10%"
+                            },
+                            "type": "ia.container.flex"
+                          }
+                        ],
+                        "meta": {
+                          "name": "FlexContainer-group2"
+                        },
+                        "position": {
+                          "basis": "47%"
+                        },
+                        "propConfig": {
+                          "position.display": {
+                            "binding": {
+                              "config": {
+                                "fallbackDelay": 2.5,
+                                "mode": "direct",
+                                "tagPath": "[edge]Batching/BlendSelections/SiloGroup2Selection"
+                              },
+                              "transforms": [
+                                {
+                                  "expression": "if({value}\u003e0, False, True)",
+                                  "type": "expression"
+                                }
+                              ],
+                              "type": "tag"
+                            }
+                          }
+                        },
+                        "type": "ia.container.flex"
+                      }
+                    ],
+                    "meta": {
+                      "name": "FlexContainer-left"
+                    },
+                    "position": {
+                      "basis": "60%"
+                    },
+                    "props": {
+                      "direction": "column"
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "FlexContainer-top"
+                        },
+                        "position": {
+                          "basis": "8%"
+                        },
+                        "type": "ia.container.flex"
+                      },
+                      {
+                        "children": [
+                          {
+                            "meta": {
+                              "name": "FlexContainer-left"
+                            },
+                            "position": {
+                              "basis": "15%"
+                            },
+                            "type": "ia.container.flex"
+                          },
+                          {
+                            "children": [
+                              {
+                                "children": [
+                                  {
+                                    "meta": {
+                                      "name": "Label"
+                                    },
+                                    "position": {
+                                      "basis": "100%"
+                                    },
+                                    "props": {
+                                      "style": {
+                                        "classes": "prolec-styles-v1/Labels/bold-black-18px\nprolec-styles-v1/Labels/text-align-center"
+                                      },
+                                      "text": "Edit Customer Blend"
+                                    },
+                                    "type": "ia.display.label"
+                                  }
+                                ],
+                                "meta": {
+                                  "name": "FlexContainer-Label"
+                                },
+                                "position": {
+                                  "basis": "25%"
+                                },
+                                "type": "ia.container.flex"
+                              },
+                              {
+                                "children": [
+                                  {
+                                    "meta": {
+                                      "name": "FlexContainer-left"
+                                    },
+                                    "position": {
+                                      "basis": "20%"
+                                    },
+                                    "type": "ia.container.flex"
+                                  },
+                                  {
+                                    "children": [
+                                      {
+                                        "meta": {
+                                          "name": "FlexContainer-spacer-top"
+                                        },
+                                        "position": {
+                                          "basis": "8%"
+                                        },
+                                        "type": "ia.container.flex"
+                                      },
+                                      {
+                                        "children": [
+                                          {
+                                            "events": {
+                                              "dom": {
+                                                "onClick": {
+                                                  "config": {
+                                                    "script": "\trole \u003d self.props.params.role\n\troles \u003d self.session.props.auth.user.roles\n\t\n\tif role in roles:\n\t\tsystem.perspective.openPopup(\u0027editBlend\u0027, \u0027prolec-global-v1/Popups/Recipes/schedule-recipe-edit\u0027, title\u003d\u0027Edit Blend\u0027)"
+                                                  },
+                                                  "scope": "G",
+                                                  "type": "script"
+                                                }
+                                              }
+                                            },
+                                            "meta": {
+                                              "name": "btn-momentary-edit-batch"
+                                            },
+                                            "position": {
+                                              "basis": "100%"
+                                            },
+                                            "props": {
+                                              "params": {
+                                                "changeColour": true,
+                                                "delayMs": 2000,
+                                                "offValue": 0,
+                                                "onValue": 1,
+                                                "role": "Prolec_Ignition_Boiler_Engineer",
+                                                "tagPath": "[edge]_Prolec/Testing/Memory/EditSelectionFakePath",
+                                                "text": "EDIT"
+                                              },
+                                              "path": "prolec-global-v1/Buttons/btn-momentary"
+                                            },
+                                            "type": "ia.display.view"
+                                          }
+                                        ],
+                                        "meta": {
+                                          "name": "FlexContainer"
+                                        },
+                                        "position": {
+                                          "basis": "60%"
+                                        },
+                                        "props": {
+                                          "direction": "column"
+                                        },
+                                        "type": "ia.container.flex"
+                                      }
+                                    ],
+                                    "meta": {
+                                      "name": "FlexContainer-btn"
+                                    },
+                                    "position": {
+                                      "basis": "60%"
+                                    },
+                                    "props": {
+                                      "direction": "column"
+                                    },
+                                    "type": "ia.container.flex"
+                                  }
+                                ],
+                                "meta": {
+                                  "name": "FlexContainer-btn"
+                                },
+                                "position": {
+                                  "basis": "75%"
+                                },
+                                "type": "ia.container.flex"
+                              }
+                            ],
+                            "meta": {
+                              "name": "FlexContainer-center"
+                            },
+                            "position": {
+                              "basis": "60%"
+                            },
+                            "props": {
+                              "direction": "column"
+                            },
+                            "type": "ia.container.flex"
+                          }
+                        ],
+                        "meta": {
+                          "name": "FlexContainer-center"
+                        },
+                        "position": {
+                          "basis": "30%"
+                        },
+                        "type": "ia.container.flex"
+                      },
+                      {
+                        "children": [
+                          {
+                            "meta": {
+                              "name": "FlexContainer-left"
+                            },
+                            "position": {
+                              "basis": "15%"
+                            },
+                            "type": "ia.container.flex"
+                          },
+                          {
+                            "children": [
+                              {
+                                "children": [
+                                  {
+                                    "meta": {
+                                      "name": "Label"
+                                    },
+                                    "position": {
+                                      "basis": "100%"
+                                    },
+                                    "props": {
+                                      "style": {
+                                        "classes": "prolec-styles-v1/Labels/bold-black-18px\nprolec-styles-v1/Labels/text-align-center"
+                                      },
+                                      "text": "Edit Silo Contents"
+                                    },
+                                    "type": "ia.display.label"
+                                  }
+                                ],
+                                "meta": {
+                                  "name": "FlexContainer-Label"
+                                },
+                                "position": {
+                                  "basis": "25%"
+                                },
+                                "type": "ia.container.flex"
+                              },
+                              {
+                                "children": [
+                                  {
+                                    "meta": {
+                                      "name": "FlexContainer-left"
+                                    },
+                                    "position": {
+                                      "basis": "20%"
+                                    },
+                                    "type": "ia.container.flex"
+                                  },
+                                  {
+                                    "children": [
+                                      {
+                                        "meta": {
+                                          "name": "FlexContainer-spacer-top"
+                                        },
+                                        "position": {
+                                          "basis": "8%"
+                                        },
+                                        "type": "ia.container.flex"
+                                      },
+                                      {
+                                        "children": [
+                                          {
+                                            "events": {
+                                              "dom": {
+                                                "onClick": {
+                                                  "config": {
+                                                    "script": "\trole \u003d self.props.params.role\n\troles \u003d self.session.props.auth.user.roles\n\t\n\tif role in roles:\n\t\tsystem.perspective.openPopup(\u0027silo-content\u0027, \u0027prolec-global-v1/Popups/Recipes/silo-content-edit\u0027, title\u003d\u0027Edit Content\u0027)"
+                                                  },
+                                                  "scope": "G",
+                                                  "type": "script"
+                                                }
+                                              }
+                                            },
+                                            "meta": {
+                                              "name": "btn-momentary-edit-batch"
+                                            },
+                                            "position": {
+                                              "basis": "100%"
+                                            },
+                                            "props": {
+                                              "params": {
+                                                "changeColour": true,
+                                                "delayMs": 2000,
+                                                "offValue": 0,
+                                                "onValue": 1,
+                                                "role": "Prolec_Ignition_Boiler_Engineer",
+                                                "tagPath": "[edge]_Prolec/Testing/Memory/EditSelectionFakePath1",
+                                                "text": "EDIT"
+                                              },
+                                              "path": "prolec-global-v1/Buttons/btn-momentary"
+                                            },
+                                            "type": "ia.display.view"
+                                          }
+                                        ],
+                                        "meta": {
+                                          "name": "FlexContainer"
+                                        },
+                                        "position": {
+                                          "basis": "60%"
+                                        },
+                                        "props": {
+                                          "direction": "column"
+                                        },
+                                        "type": "ia.container.flex"
+                                      }
+                                    ],
+                                    "meta": {
+                                      "name": "FlexContainer-btn"
+                                    },
+                                    "position": {
+                                      "basis": "60%"
+                                    },
+                                    "props": {
+                                      "direction": "column"
+                                    },
+                                    "type": "ia.container.flex"
+                                  }
+                                ],
+                                "meta": {
+                                  "name": "FlexContainer-btn"
+                                },
+                                "position": {
+                                  "basis": "75%"
+                                },
+                                "type": "ia.container.flex"
+                              }
+                            ],
+                            "meta": {
+                              "name": "FlexContainer-center"
+                            },
+                            "position": {
+                              "basis": "60%"
+                            },
+                            "props": {
+                              "direction": "column"
+                            },
+                            "type": "ia.container.flex"
+                          }
+                        ],
+                        "meta": {
+                          "name": "FlexContainer-bottom"
+                        },
+                        "position": {
+                          "basis": "30%"
+                        },
+                        "type": "ia.container.flex"
+                      },
+                      {
+                        "children": [
+                          {
+                            "meta": {
+                              "name": "FlexContainer-left"
+                            },
+                            "position": {
+                              "basis": "15%"
+                            },
+                            "type": "ia.container.flex"
+                          },
+                          {
+                            "children": [
+                              {
+                                "children": [
+                                  {
+                                    "meta": {
+                                      "name": "FlexContainer-left"
+                                    },
+                                    "position": {
+                                      "basis": "20%"
+                                    },
+                                    "type": "ia.container.flex"
+                                  },
+                                  {
+                                    "children": [
+                                      {
+                                        "meta": {
+                                          "name": "FlexContainer-spacer-top"
+                                        },
+                                        "position": {
+                                          "basis": "12%"
+                                        },
+                                        "type": "ia.container.flex"
+                                      },
+                                      {
+                                        "children": [
+                                          {
+                                            "events": {
+                                              "dom": {
+                                                "onClick": {
+                                                  "config": {
+                                                    "script": "\tg1ProcessRunning \u003d self.view.custom.g1ProcessRunning\n\tg2ProcessRunning \u003d self.view.custom.g2ProcessRunning\n\t\n\t\n\tif g1ProcessRunning and g2ProcessRunning:\n\t\tsystem.perspective.openPopup(id\u003d\u0027ConfirmCancel\u0027, \n\t\t\tview\u003d\u0027prolec-global-v1/Popups/popup-cancel-either-payload\u0027, \n\t\t\ttitle\u003d\u0027Confirm Cancel\u0027, \n\t\t\tshowCloseIcon\u003dTrue,\n\t\t\tparams\u003d{\n\t\t\t\t\t\"g1LabelText\": self.view.custom.G1SiloSelection,\n\t\t\t\t\t\"g2LabelText\": self.view.custom.G2SiloSelection,\n\t\t\t\t\t\"g1CanceTagPath\": self.view.custom.g1CancelTagPath,\n\t\t\t\t\t\"g2CanceTagPath\": self.view.custom.g2CancelTagPath\n\t\t\t\t}\n\t\t\t)\n\telif g1ProcessRunning:\n\t\tsystem.perspective.openPopup(id\u003d\u0027ConfirmCancel\u0027, \n\t\t\tview\u003d\u0027prolec-global-v1/Popups/popup-cancel-single-payload\u0027, \n\t\t\ttitle\u003d\u0027Confirm Cancel\u0027, \n\t\t\tshowCloseIcon\u003dTrue,\n\t\t\tparams\u003d{\n\t\t\t\t\t\"cancelTagPath\": self.view.custom.g1CancelTagPath,\n\t\t\t\t\t\"labelText\": self.view.custom.G1SiloSelection\n\t\t\t\t}\n\t\t\t)\n\telse:\n\t\tsystem.perspective.openPopup(id\u003d\u0027ConfirmCancel\u0027, \n\t\t\tview\u003d\u0027prolec-global-v1/Popups/popup-cancel-single-payload\u0027, \n\t\t\ttitle\u003d\u0027Confirm Cancel\u0027, \n\t\t\tshowCloseIcon\u003dTrue,\n\t\t\tparams\u003d{\n\t\t\t\t\t\"cancelTagPath\": self.view.custom.g2CancelTagPath,\n\t\t\t\t\t\"labelText\": self.view.custom.G2SiloSelection\n\t\t\t\t}\n\t\t\t)\n\t\t"
+                                                  },
+                                                  "scope": "G",
+                                                  "type": "script"
+                                                }
+                                              }
+                                            },
+                                            "meta": {
+                                              "name": "Button-cancel"
+                                            },
+                                            "position": {
+                                              "basis": "100%"
+                                            },
+                                            "propConfig": {
+                                              "meta.visible": {
+                                                "binding": {
+                                                  "config": {
+                                                    "struct": {
+                                                      "g1Running": "{[edge]Batching/BlendSelections/Group1/PROCESSRUNNING.value}",
+                                                      "g1Selection": "{[edge]Batching/BlendSelections/SiloGroup1Selection}",
+                                                      "g2Running": "{[edge]Batching/BlendSelections/Group2/PROCESSRUNNING.value}",
+                                                      "g2Selection": "{[edge]Batching/BlendSelections/SiloGroup2Selection}"
+                                                    },
+                                                    "waitOnAll": true
+                                                  },
+                                                  "transforms": [
+                                                    {
+                                                      "expression": "if(({value}[\u0027g1Selection\u0027]\u003e0 || {value}[\u0027g2Selection\u0027]\u003e0) \u0026\u0026 hasRole(\u0027Prolec_Ignition_Boiler_Operator\u0027, {session.props.auth.user.userName}, \u0027default\u0027) \u0026\u0026 ({value}[\u0027g1Running\u0027] || {value}[\u0027g2Running\u0027]), true, false)",
+                                                      "type": "expression"
+                                                    }
+                                                  ],
+                                                  "type": "expr-struct"
+                                                }
+                                              }
+                                            },
+                                            "props": {
+                                              "style": {
+                                                "classes": "prolec-styles-v1/Buttons/btn-cancel"
+                                              },
+                                              "text": "CANCEL PAYLOAD"
+                                            },
+                                            "type": "ia.input.button"
+                                          }
+                                        ],
+                                        "meta": {
+                                          "name": "FlexContainer"
+                                        },
+                                        "position": {
+                                          "basis": "90%"
+                                        },
+                                        "props": {
+                                          "direction": "column"
+                                        },
+                                        "type": "ia.container.flex"
+                                      }
+                                    ],
+                                    "meta": {
+                                      "name": "FlexContainer-btn"
+                                    },
+                                    "position": {
+                                      "basis": "60%"
+                                    },
+                                    "props": {
+                                      "direction": "column"
+                                    },
+                                    "type": "ia.container.flex"
+                                  }
+                                ],
+                                "meta": {
+                                  "name": "FlexContainer-btn"
+                                },
+                                "position": {
+                                  "basis": "75%"
+                                },
+                                "type": "ia.container.flex"
+                              }
+                            ],
+                            "meta": {
+                              "name": "FlexContainer-center"
+                            },
+                            "position": {
+                              "basis": "60%"
+                            },
+                            "props": {
+                              "direction": "column",
+                              "style": {
+                                "marginTop": "5%"
+                              }
+                            },
+                            "type": "ia.container.flex"
+                          }
+                        ],
+                        "meta": {
+                          "name": "FlexContainer-end-process"
+                        },
+                        "position": {
+                          "basis": "30%"
+                        },
+                        "type": "ia.container.flex"
+                      }
+                    ],
+                    "meta": {
+                      "name": "FlexContainer-right"
+                    },
+                    "position": {
+                      "basis": "40%"
+                    },
+                    "props": {
+                      "direction": "column"
+                    },
+                    "type": "ia.container.flex"
+                  }
+                ],
+                "meta": {
+                  "name": "FlexContainer-top"
+                },
+                "position": {
+                  "basis": "40%"
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "FlexContainer-spacer-left"
+                        },
+                        "position": {
+                          "basis": "27%"
+                        },
+                        "type": "ia.container.flex"
+                      },
+                      {
+                        "meta": {
+                          "name": "BlendSelection-Group1"
+                        },
+                        "position": {
+                          "basis": "68%"
+                        },
+                        "propConfig": {
+                          "meta.visible": {
+                            "binding": {
+                              "config": {
+                                "fallbackDelay": 2.5,
+                                "mode": "direct",
+                                "tagPath": "[edge]Batching/BlendSelections/SiloGroup1Selection"
+                              },
+                              "transforms": [
+                                {
+                                  "expression": "if({value}, true, False)",
+                                  "type": "expression"
+                                }
+                              ],
+                              "type": "tag"
+                            }
+                          }
+                        },
+                        "props": {
+                          "params": {
+                            "groupSelectionNumber": 1,
+                            "headerPath": "[edge]Batching/BlendSelections/SiloGroup1Selection",
+                            "role": "Prolec_Ignition_Boiler_Operator",
+                            "udtParentPath": "[edge]Batching/BlendSelections/Group1"
+                          },
+                          "path": "prolec-global-v1/Templates/BlendSelection",
+                          "style": {
+                            "classes": "prolec-styles-v1/Margin/margin5-bottom"
+                          }
+                        },
+                        "type": "ia.display.view"
+                      }
+                    ],
+                    "meta": {
+                      "name": "FlexContainer-left"
+                    },
+                    "position": {
+                      "basis": "50%"
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "FlexContainer-spacer-left"
+                        },
+                        "position": {
+                          "basis": "10%"
+                        },
+                        "type": "ia.container.flex"
+                      },
+                      {
+                        "meta": {
+                          "name": "BlendSelection-Group2"
+                        },
+                        "position": {
+                          "basis": "68%"
+                        },
+                        "propConfig": {
+                          "meta.visible": {
+                            "binding": {
+                              "config": {
+                                "fallbackDelay": 2.5,
+                                "mode": "direct",
+                                "tagPath": "[edge]Batching/BlendSelections/SiloGroup2Selection"
+                              },
+                              "transforms": [
+                                {
+                                  "expression": "if({value}, True, False)",
+                                  "type": "expression"
+                                }
+                              ],
+                              "type": "tag"
+                            }
+                          }
+                        },
+                        "props": {
+                          "params": {
+                            "groupSelectionNumber": 2,
+                            "headerPath": "[edge]Batching/BlendSelections/SiloGroup2Selection",
+                            "role": "Prolec_Ignition_Boiler_Operator",
+                            "udtParentPath": "[edge]Batching/BlendSelections/Group2"
+                          },
+                          "path": "prolec-global-v1/Templates/BlendSelection",
+                          "style": {
+                            "classes": "prolec-styles-v1/Margin/margin5-bottom"
+                          }
+                        },
+                        "type": "ia.display.view"
+                      }
+                    ],
+                    "meta": {
+                      "name": "FlexContainer-right"
+                    },
+                    "position": {
+                      "basis": "50%"
+                    },
+                    "type": "ia.container.flex"
+                  }
+                ],
+                "meta": {
+                  "name": "FlexContainer-bottom"
+                },
+                "position": {
+                  "basis": "60%"
+                },
+                "props": {
+                  "style": {
+                    "marginTop": "3%"
+                  }
+                },
+                "type": "ia.container.flex"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer-right"
+            },
+            "position": {
+              "basis": "50%"
+            },
+            "props": {
+              "direction": "column"
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "FlexContainer-body"
+        },
+        "position": {
+          "basis": "100%"
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "propConfig": {
+      "custom.blendsList": {
+        "binding": {
+          "config": {
+            "expression": "now(60000)"
+          },
+          "transforms": [
+            {
+              "code": "\tblends \u003d v1.utils.Blends.blends_list()\n\treturn blends",
+              "type": "script"
+            }
+          ],
+          "type": "expr"
+        }
+      }
+    },
+    "props": {
+      "direction": "column"
+    },
+    "type": "ia.container.flex"
+  }
+}

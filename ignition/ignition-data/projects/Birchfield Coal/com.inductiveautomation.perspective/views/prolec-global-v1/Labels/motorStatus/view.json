@@ -1,0 +1,114 @@
+{
+  "custom": {},
+  "params": {
+    "statusPath": "[edge]Batching/Devices/Conveyors/Conveyor1/State"
+  },
+  "propConfig": {
+    "params.statusPath": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 35,
+      "width": 200
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Label"
+        },
+        "position": {
+          "basis": "100%"
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "indirect",
+                "references": {
+                  "statusPath": "{view.params.statusPath}"
+                },
+                "tagPath": "{statusPath}"
+              },
+              "transforms": [
+                {
+                  "expression": "case(\r\n{value},\r\n1, \u0027RUNNING\u0027,\r\n2, \u0027STALLED\u0027,\r\n3, \u0027FAULT\u0027,\r\n\u0027OFF\u0027\r\n)",
+                  "type": "expression"
+                }
+              ],
+              "type": "tag"
+            }
+          }
+        },
+        "type": "ia.display.label"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "propConfig": {
+      "meta.visible": {
+        "binding": {
+          "config": {
+            "fallbackDelay": 2.5,
+            "mode": "indirect",
+            "references": {
+              "statusPath": "{view.params.statusPath}"
+            },
+            "tagPath": "{statusPath}"
+          },
+          "transforms": [
+            {
+              "expression": "{value}\u003e1",
+              "type": "expression"
+            }
+          ],
+          "type": "tag"
+        }
+      },
+      "props.style.classes": {
+        "binding": {
+          "config": {
+            "fallbackDelay": 2.5,
+            "mode": "indirect",
+            "references": {
+              "statusPath": "{view.params.statusPath}"
+            },
+            "tagPath": "{statusPath}"
+          },
+          "transforms": [
+            {
+              "fallback": "prolec-styles-v1/Status/normal",
+              "inputType": "scalar",
+              "mappings": [
+                {
+                  "input": 2,
+                  "output": "prolec-styles-v1/Status/stall"
+                },
+                {
+                  "input": 3,
+                  "output": "prolec-styles-v1/Status/fault"
+                }
+              ],
+              "outputType": "style-list",
+              "type": "map"
+            }
+          ],
+          "type": "tag"
+        }
+      }
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "overflow": "hidden"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

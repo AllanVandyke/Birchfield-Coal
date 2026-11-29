@@ -1,0 +1,12 @@
+{
+  "base": {
+    "style": {
+      "color": "var(--display-txt-analogue)",
+      "fontFamily": "var(--font-analogue)",
+      "fontSize": "var(--text-entry-popup)",
+      "fontWeight": "bold",
+      "paddingLeft": "5px",
+      "paddingRight": "5px"
+    }
+  }
+}

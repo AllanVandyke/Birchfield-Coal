@@ -1,0 +1,13 @@
+{
+  "base": {
+    "style": {
+      "backgroundColor": "var(--bg-cancel-btn)",
+      "color": "var(--font-colour-cancel-btn)",
+      "fontFamily": "var(--font-btn)",
+      "fontSize": "16px",
+      "fontWeight": "normal",
+      "opacity": "0.70",
+      "textAlign": "center"
+    }
+  }
+}

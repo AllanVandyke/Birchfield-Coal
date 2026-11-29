@@ -1,0 +1,191 @@
+[
+  {
+    "name": "ClosePopus",
+    "parameters": {
+      "Description": {
+        "dataType": "String",
+        "value": "Close Weight Delivered Popups"
+      },
+      "cfgTagPath": {
+        "dataType": "String",
+        "value": "B3:5/0"
+      }
+    },
+    "tagType": "UdtInstance",
+    "typeId": "Batching/DerivedUDTs/DigitalPoint",
+    "tags": [
+      {
+        "alarmEvalEnabled": false,
+        "name": "value",
+        "tagType": "AtomicTag",
+        "value": false
+      }
+    ]
+  },
+  {
+    "name": "G1Delivered",
+    "parameters": {
+      "Description": {
+        "dataType": "String",
+        "value": "True when Payload Complete"
+      },
+      "cfgTagPath": {
+        "dataType": "String",
+        "value": "B33:6/0"
+      }
+    },
+    "tagType": "UdtInstance",
+    "typeId": "Batching/DerivedUDTs/DigitalPoint",
+    "tags": [
+      {
+        "alarmEvalEnabled": false,
+        "name": "value",
+        "tagType": "AtomicTag",
+        "value": false
+      }
+    ]
+  },
+  {
+    "name": "G2Delivered",
+    "parameters": {
+      "Description": {
+        "dataType": "String",
+        "value": "True when Payload Complete"
+      },
+      "cfgTagPath": {
+        "dataType": "String",
+        "value": "B33:6/1"
+      }
+    },
+    "tagType": "UdtInstance",
+    "typeId": "Batching/DerivedUDTs/DigitalPoint",
+    "tags": [
+      {
+        "alarmEvalEnabled": false,
+        "name": "value",
+        "tagType": "AtomicTag",
+        "value": true
+      }
+    ]
+  },
+  {
+    "name": "Silo1DeliveredWeight",
+    "parameters": {
+      "Description": {
+        "dataType": "String",
+        "value": "Silo 1 Weight Delivered"
+      },
+      "EngMax": {
+        "dataType": "Float",
+        "value": 10000.0
+      },
+      "EngUnits": {
+        "dataType": "String",
+        "value": "Kg"
+      },
+      "cfgTagPath": {
+        "dataType": "String",
+        "value": "F31:4"
+      }
+    },
+    "tagType": "UdtInstance",
+    "typeId": "Batching/DerivedUDTs/AnaloguePoint",
+    "tags": [
+      {
+        "alarmEvalEnabled": false,
+        "name": "value",
+        "tagType": "AtomicTag"
+      }
+    ]
+  },
+  {
+    "name": "Silo2DeliveredWeight",
+    "parameters": {
+      "Description": {
+        "dataType": "String",
+        "value": "Silo 2 Weight Delivered"
+      },
+      "EngMax": {
+        "dataType": "Float",
+        "value": 10000.0
+      },
+      "EngUnits": {
+        "dataType": "String",
+        "value": "Kg"
+      },
+      "cfgTagPath": {
+        "dataType": "String",
+        "value": "F31:5"
+      }
+    },
+    "tagType": "UdtInstance",
+    "typeId": "Batching/DerivedUDTs/AnaloguePoint",
+    "tags": [
+      {
+        "alarmEvalEnabled": false,
+        "name": "value",
+        "tagType": "AtomicTag"
+      }
+    ]
+  },
+  {
+    "name": "Silo3DeliveredWeight",
+    "parameters": {
+      "Description": {
+        "dataType": "String",
+        "value": "Silo 3 Weight Delivered"
+      },
+      "EngMax": {
+        "dataType": "Float",
+        "value": 10000.0
+      },
+      "EngUnits": {
+        "dataType": "String",
+        "value": "Kg"
+      },
+      "cfgTagPath": {
+        "dataType": "String",
+        "value": "F31:54"
+      }
+    },
+    "tagType": "UdtInstance",
+    "typeId": "Batching/DerivedUDTs/AnaloguePoint",
+    "tags": [
+      {
+        "alarmEvalEnabled": false,
+        "name": "value",
+        "tagType": "AtomicTag"
+      }
+    ]
+  },
+  {
+    "name": "Silo4DeliveredWeight",
+    "parameters": {
+      "Description": {
+        "dataType": "String",
+        "value": "Silo 4 Weight Delivered"
+      },
+      "EngMax": {
+        "dataType": "Float",
+        "value": 10000.0
+      },
+      "EngUnits": {
+        "dataType": "String",
+        "value": "Kg"
+      },
+      "cfgTagPath": {
+        "dataType": "String",
+        "value": "F31:55"
+      }
+    },
+    "tagType": "UdtInstance",
+    "typeId": "Batching/DerivedUDTs/AnaloguePoint",
+    "tags": [
+      {
+        "alarmEvalEnabled": false,
+        "name": "value",
+        "tagType": "AtomicTag"
+      }
+    ]
+  }
+]

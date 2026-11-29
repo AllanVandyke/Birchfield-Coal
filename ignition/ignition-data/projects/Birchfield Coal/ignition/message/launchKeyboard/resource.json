@@ -1,0 +1,18 @@
+{
+  "scope": "A",
+  "version": 1,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "handleMessage.py"
+  ],
+  "attributes": {
+    "lastModification": {
+      "actor": "allan.vandyke",
+      "timestamp": "2026-04-02T03:46:17Z"
+    },
+    "threadType": "Shared",
+    "lastModificationSignature": "538f5f95a7daadeb3310704700d242ebd143ceab0b1ef7c00c4f3c3d704c1f89",
+    "enabled": true
+  }
+}

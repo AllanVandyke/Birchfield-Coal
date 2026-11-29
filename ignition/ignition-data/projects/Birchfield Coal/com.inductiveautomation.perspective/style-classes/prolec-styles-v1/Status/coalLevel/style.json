@@ -1,0 +1,12 @@
+{
+  "base": {
+    "style": {
+      "backgroundColor": "var(--coal)",
+      "borderStyle": "none",
+      "borderTopLeftRadius": "3px",
+      "borderTopRightRadius": "3px",
+      "borderBottomLeftRadius": "3px",
+      "borderBottomRightRadius": "3px"
+    }
+  }
+}

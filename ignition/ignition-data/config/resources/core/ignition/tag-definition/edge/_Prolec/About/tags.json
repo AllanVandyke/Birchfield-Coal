@@ -1,0 +1,51 @@
+[
+  {
+    "valueSource": "memory",
+    "dataType": "String",
+    "name": "Email",
+    "defaultValue": "service@prolec.co.nz",
+    "tagType": "AtomicTag"
+  },
+  {
+    "valueSource": "memory",
+    "dataType": "String",
+    "name": "Website",
+    "defaultValue": "www.prolec.co.nz",
+    "tagType": "AtomicTag"
+  },
+  {
+    "valueSource": "memory",
+    "dataType": "String",
+    "name": "Version",
+    "defaultValue": "Ignition Edge 8.3.4",
+    "tagType": "AtomicTag"
+  },
+  {
+    "valueSource": "memory",
+    "dataType": "String",
+    "name": "Address",
+    "defaultValue": "5 Vulcan Place",
+    "tagType": "AtomicTag"
+  },
+  {
+    "valueSource": "memory",
+    "dataType": "String",
+    "name": "JobNumber",
+    "defaultValue": "JN: 83347",
+    "tagType": "AtomicTag"
+  },
+  {
+    "valueSource": "memory",
+    "dataType": "String",
+    "name": "Name",
+    "defaultValue": "Professional Electrics Limited",
+    "tagType": "AtomicTag"
+  },
+  {
+    "valueSource": "memory",
+    "dataType": "String",
+    "name": "Number",
+    "defaultValue": "+64 (03) 348 8096",
+    "tagType": "AtomicTag"
+  }
+]

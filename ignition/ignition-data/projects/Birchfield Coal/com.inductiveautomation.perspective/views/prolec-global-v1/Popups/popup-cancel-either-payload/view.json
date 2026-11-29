@@ -1,0 +1,335 @@
+{
+  "custom": {},
+  "params": {
+    "g1CancelTagPath": "[edge]Batching/Controls/G1Cancel/value",
+    "g1LabelText": "Cancel G1",
+    "g2CancelTagPath": "[edge]Batching/Controls/G2Cancel/value",
+    "g2LabelText": "Cancel G2"
+  },
+  "propConfig": {
+    "params.g1CancelTagPath": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.g1LabelText": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.g2CancelTagPath": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.g2LabelText": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 300,
+      "width": 400
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "FlexContainer"
+                },
+                "position": {
+                  "basis": "25%"
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "Label"
+                    },
+                    "position": {
+                      "basis": "100%"
+                    },
+                    "propConfig": {
+                      "props.text": {
+                        "binding": {
+                          "config": {
+                            "path": "view.params.g1LabelText"
+                          },
+                          "type": "property"
+                        }
+                      }
+                    },
+                    "type": "ia.display.label"
+                  }
+                ],
+                "meta": {
+                  "name": "FlexContainer_0"
+                },
+                "position": {
+                  "basis": "50%"
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "meta": {
+                  "name": "FlexContainer_1"
+                },
+                "position": {
+                  "basis": "25%"
+                },
+                "type": "ia.container.flex"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer-label"
+            },
+            "position": {
+              "basis": "40%"
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "FlexContainer"
+                },
+                "position": {
+                  "basis": "28%"
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "events": {
+                      "dom": {
+                        "onClick": {
+                          "config": {
+                            "script": "\ttagPath \u003d self.view.params.g1CancelTagPath\n\tqv \u003d system.tag.readBlocking([tagPath])[0]\n\tif qv.quality.isGood():\n\t\tsystem.tag.writeBlocking([tagPath], [1])\n\tsystem.perspective.closePopup(\u0027\u0027)"
+                          },
+                          "scope": "G",
+                          "type": "script"
+                        }
+                      }
+                    },
+                    "meta": {
+                      "name": "Button"
+                    },
+                    "position": {
+                      "basis": "100%"
+                    },
+                    "props": {
+                      "style": {
+                        "classes": "prolec-styles-v1/Buttons/btn-cancel"
+                      },
+                      "text": "CONFIRM"
+                    },
+                    "type": "ia.input.button"
+                  }
+                ],
+                "meta": {
+                  "name": "FlexContainer_0"
+                },
+                "position": {
+                  "basis": "44%"
+                },
+                "props": {
+                  "style": {
+                    "marginBottom": "3%"
+                  }
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "meta": {
+                  "name": "FlexContainer_1"
+                },
+                "position": {
+                  "basis": "28%"
+                },
+                "type": "ia.container.flex"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer-button"
+            },
+            "position": {
+              "basis": "50%"
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "FlexContainer-top"
+        },
+        "position": {
+          "basis": "50%"
+        },
+        "props": {
+          "direction": "column"
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "FlexContainer"
+                },
+                "position": {
+                  "basis": "25%"
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "Label"
+                    },
+                    "position": {
+                      "basis": "100%"
+                    },
+                    "propConfig": {
+                      "props.text": {
+                        "binding": {
+                          "config": {
+                            "path": "view.params.g2LabelText"
+                          },
+                          "type": "property"
+                        }
+                      }
+                    },
+                    "type": "ia.display.label"
+                  }
+                ],
+                "meta": {
+                  "name": "FlexContainer_0"
+                },
+                "position": {
+                  "basis": "50%"
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "meta": {
+                  "name": "FlexContainer_1"
+                },
+                "position": {
+                  "basis": "25%"
+                },
+                "type": "ia.container.flex"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer-label"
+            },
+            "position": {
+              "basis": "40%"
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "FlexContainer"
+                },
+                "position": {
+                  "basis": "28%"
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "events": {
+                      "dom": {
+                        "onClick": {
+                          "config": {
+                            "script": "\ttagPath \u003d self.view.params.g2CancelTagPath\n\tqv \u003d system.tag.readBlocking([tagPath])[0]\n\tif qv.quality.isGood():\n\t\tsystem.tag.writeBlocking([tagPath], [1])\n\tsystem.perspective.closePopup(\u0027\u0027)\n\t"
+                          },
+                          "scope": "G",
+                          "type": "script"
+                        }
+                      }
+                    },
+                    "meta": {
+                      "name": "Button"
+                    },
+                    "position": {
+                      "basis": "100%"
+                    },
+                    "props": {
+                      "style": {
+                        "classes": "prolec-styles-v1/Buttons/btn-cancel"
+                      },
+                      "text": "CONFIRM"
+                    },
+                    "type": "ia.input.button"
+                  }
+                ],
+                "meta": {
+                  "name": "FlexContainer_0"
+                },
+                "position": {
+                  "basis": "44%"
+                },
+                "props": {
+                  "style": {
+                    "marginBottom": "3%"
+                  }
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "meta": {
+                  "name": "FlexContainer_1"
+                },
+                "position": {
+                  "basis": "28%"
+                },
+                "type": "ia.container.flex"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer-button"
+            },
+            "position": {
+              "basis": "50%"
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "FlexContainer-bottom"
+        },
+        "position": {
+          "basis": "50%"
+        },
+        "props": {
+          "direction": "column"
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "classes": " prolec-styles-v1/Labels/bold-black-title prolec-styles-v1/Labels/background-dark"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

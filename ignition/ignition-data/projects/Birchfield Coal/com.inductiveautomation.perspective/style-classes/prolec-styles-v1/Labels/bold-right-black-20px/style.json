@@ -1,0 +1,11 @@
+{
+  "base": {
+    "style": {
+      "color": "var(--font-colour-label)",
+      "fontFamily": "var(--font-label)",
+      "fontSize": "20px",
+      "fontWeight": "bold",
+      "textAlign": "right"
+    }
+  }
+}

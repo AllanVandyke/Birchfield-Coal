@@ -1,0 +1,294 @@
+/* Direct stylesheet authoring is an advanced feature. Knowledge of CSS required.*/
+
+:root{
+	/* Views */
+	--bg-colour-view: #D5D5D5;
+	/* --bg-alarm-indication: #ebf5f5; */
+	--bg-alarm-indication: #eefbff;
+
+	/* Popups */
+	--bg-popup: #bbbbbb;
+	--font-family-popup: sans-serif;
+	--font-size-popup: 15px;
+	--font-colour-popup: #000000;
+	--text-entry-popup: 18px;
+	--bg-popup-dark: #989898;
+
+	/* Dropdowns */
+	--font-family-dropdn: sans-serif;
+	--font-size-dropdn: 16px;
+	--font-colour-dropdn: #000000;
+	--bg-colour-dropdn : # E9E4D7;
+
+	/* Status Colours */
+	--fault: #e50000;
+	--normal: #bbbbbb;
+	--running: #AAFF00;
+	--off: #5f93a0;
+	--warning: #FDFD96;
+	--active: #ffffff;
+	--drum-level: #0000FF;
+	--notification: #0000FF;
+	--plc-on: #00ff00;
+	--plc-off: #666666;
+	--coal:#333B42;
+
+	/* Buttons */
+	--font-btn: sans-serif;
+	--font-colour-btn: #000000;
+	--font-colour-cancel-btn: #FFFFFF;
+	--bg-cancel-btn: #FF2400;
+	--hover-off-bg-colour-btn: #FFFFFF;
+	--hover-off-border-colour-btn: #555555;
+	--hover-on-bg-colour-btn: #FFFFFF;
+	--hover-on-border-colour-btn: #555555;
+	--overlay-bg-coloured-btn: #D5EEFF;
+	--overlay-border-coloured-btn: #D5EEFF;
+	--overlay-bg-disable-btn: #bfbfbf;
+	--overlay-border-disable-btn: #bfbfbf;
+	--overlay-bg-neutral-btn: #AAAAAA;
+	--overlay-border-neutral-btn: #AAAAAA;
+	--font-size-btn: 17px;
+	
+	/* Analogues */
+	--display-bg-analogue: #D5D5D5;
+	--border-colour-analogue: #808080;
+	--display-txt-analogue: #323C82;
+	--font-analogue: sans-serif;
+	--disable-colour-analogue: #666666;
+	--disable-bg-colour-analogue: #A2A9B0;
+	--enable-txt-colour-analogue: #000000;
+	--enable-bg-colour-analogue: #FFFFFF;
+	--invalid-bg-colour-analogue: #FF8A8A;
+	--entry-txt-colour-analogue: #000000;
+
+	/* Labels */
+	--font-label: sans-serif;
+	--font-size: 16px;
+	--font-size-alarm: 18px;
+	--font-size-label: 15px;
+	--font-colour-label: #000000;
+	--font-colour-fault: #ffffff;
+	--font-colour-white: #ffffff;
+	--font-size-bold-15: 15px;
+	--border-colour-label: #AAAAAA;
+	--bg-colour-recessed-label: #ECECEC;
+	--bg-colour-dropdn-label: #ffffff;
+	--border-width-recessed-label: 4px;
+	--bg-titlebar-label: #f6f6f6;
+	--font-size-banner: 20px;
+	--alarm-colour: #ff4e44;
+	--alarm-stall: #ffba00;
+
+	/* Tool Tip */
+	--font-tip: sans-serif;
+	--font-colour-tip: #000000;
+	--font-size-tip: 12px;
+	--bg-colour-tip: #555555;
+	--border-radius-tip: 3px;
+
+	/* Padding */
+	--padding-2: 2px;
+	--padding-3: 3px;
+	--padding-5: 5px;
+	--padding-10: 10px;
+	--padding-45: 45px;
+	--padding-50: 50px;
+	--padding-55: 55px;
+	--padding-70: 70px;
+
+	/* Margin */
+	--margin-30: 30%;
+	--margin-25: 25%;
+	--margin-20: 20%;
+	--margin-15: 15%;
+	--margin-10: 10%;
+	--margin-5: 5%;
+	--margin-3: 3%;
+	--margin-2: 2%;
+	--margin-1: 1%;
+
+	/* Border Box */
+	--line-colour: #808080;
+	--box-bg-colour: #bfbfbf;
+}
+
+/* --------------------------------- Bespoke Classes --------------------------------- */
+
+.psc-logged-on {
+		overflow: hidden;
+	}
+
+	.psc-logged-on:hover {
+		cursor: pointer;
+	}
+
+	.psc-logged-out {
+		overflow: hidden;
+	}
+
+	.psc-logged-out:hover {
+		cursor: default;
+	}
+
+	.psc-scale-up {
+		transform: scale(1.1);
+	}
+
+	.psc-btn {
+		overflow: hidden;
+	}
+
+	.psc-btn:hover {
+		transform: scale(1.1);
+	}
+	
+	.psc-scale-dn {
+		transform: scale(0.75);
+	}
+
+/* ----------------------------------- Rotation CSS ---------------------------------- */
+
+.psc-rotate-fan {
+	animation: spin 4s linear infinite;
+ 	overflow: hidden; /* Hide scrollbars */
+}
+
+.psc-rotate-fan-counter {
+ 	animation: spin 4s linear infinite;
+ 	overflow: hidden; /* Hide scrollbars */
+ 	animation-direction: reverse; 
+}
+
+@keyframes spin {
+	to {
+		transform: rotate(360deg);
+ 	 }
+}
+
+/* ------------------------ Root Containers Background Colour ------------------------ */
+
+.ia_container--root {
+	background-color: var(--bg-colour-view);
+}
+
+/* ---------------------------- Alarm Table Custom Colours ---------------------------- */
+
+.ia_alarmStatusTableComponent__emptyMessage, 
+.ia_alarmTableComponent__toolbar,
+.ia_alarmTableComponent__toolbar__filter__preFilterContainer,
+.ia_container--secondary,
+.ia_table__body {
+	background-color: var(--bg-colour-view);
+}
+
+
+.ia_alarmTableComponent__preFilterPill,
+.ia_table__headContainer,
+.ia_button--secondary,
+.ia_pager__pageSizeChooser,
+.iaSelectCommon_select {
+	background-color: var(--bg-alarm-indication);
+}
+
+
+.alarmPreFilterPillClose svg path {
+    fill: #0047ab;
+}
+
+/* -------------------------------------- Blinker ------------------------------------- */
+
+@keyframes blink {
+	0% { opacity: 1; }
+	50% { opacity: 0; }
+}
+
+.psc-flasher {
+	/* blinks on/off every 500ms if steps set to 1
+	   transition smooths out as steps value is increased */
+	animation: blink 1s infinite steps(1);
+}
+
+
+/* ----------------------------------- Flames Flicker ----------------------------------- */
+
+@keyframes switch-1 {
+	0% { opacity: 1; }
+	25% { opacity: 0; }
+	50% { opacity: 0; }
+	75% { opacity: 0; }
+}
+
+@keyframes switch-2 {
+	0% { opacity: 0; }
+	25% { opacity: 1; }
+	50% { opacity: 0; }
+	75% { opacity: 0; }
+}
+
+@keyframes switch-3 {
+	0% { opacity: 0; }
+	25% { opacity: 0; }
+	50% { opacity: 1; }
+	75% { opacity: 0; }
+}
+
+@keyframes switch-4 {
+	0% { opacity: 0; }
+	25% { opacity: 0; }
+	50% { opacity: 0; }
+	75% { opacity: 1; }
+}
+
+.psc-flame-1 {
+	animation: switch-1 1s infinite steps(1);
+}
+
+.psc-flame-2 {
+    animation: switch-2 1s infinite steps(1);
+}
+
+.psc-flame-3 {
+    animation: switch-3 1s infinite steps(1);
+}
+
+.psc-flame-4 {
+    animation: switch-4 1s infinite steps(1);
+}
+
+
+/* -------------------------------------- Conveyor -------------------------------------- */
+
+@keyframes switch-1 {
+	0%, 49.9% { opacity: 1; }
+	50%, 100% { opacity: 0; }
+}
+
+@keyframes switch-2 {
+	0%, 49.9% { opacity: 0; }
+	50%, 100% { opacity: 1; }
+}
+
+.psc-run-0 {
+	animation: switch-1 1s infinite;
+}
+
+.psc-run-1 {
+    animation: switch-2 1s infinite;
+}
+
+
+/* ------------------------------------ Heartbeat ------------------------------------- */
+
+.psc-heartBeat {
+  animation: heartbeat 1.5s infinite steps(4); 
+}
+
+@keyframes heartbeat {
+  0% { scale: 1; }
+  45% { scale: 1.1; }
+  65% { scale: 1.15; }
+  100% { scale: 1; }
+}
+
+

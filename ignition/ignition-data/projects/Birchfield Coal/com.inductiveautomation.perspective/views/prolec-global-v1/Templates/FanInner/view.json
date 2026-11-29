@@ -1,0 +1,216 @@
+{
+  "custom": {},
+  "params": {
+    "tagPath": "[edge]_Prolec/Testing/Memory/Integer"
+  },
+  "propConfig": {
+    "params.tagPath": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 400,
+      "width": 400
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "FanInner"
+        },
+        "position": {
+          "basis": "100%"
+        },
+        "propConfig": {
+          "props.elements[1].elements[0].elements[0].fill": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "indirect",
+                "references": {
+                  "tagPath": "{view.params.tagPath}"
+                },
+                "tagPath": "{tagPath}"
+              },
+              "transforms": [
+                {
+                  "fallback": "#E50000",
+                  "inputType": "scalar",
+                  "mappings": [
+                    {
+                      "input": 1,
+                      "output": "#AAFF00"
+                    }
+                  ],
+                  "outputType": "color",
+                  "type": "map"
+                }
+              ],
+              "type": "tag"
+            }
+          },
+          "props.style.classes": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "indirect",
+                "references": {
+                  "tagPath": "{view.params.tagPath}"
+                },
+                "tagPath": "{tagPath}"
+              },
+              "transforms": [
+                {
+                  "expression": "if({value}\u003d1, \"rotate-fan\", \"\")",
+                  "type": "expression"
+                }
+              ],
+              "type": "tag"
+            }
+          }
+        },
+        "props": {
+          "elements": [
+            {
+              "elements": [
+                {
+                  "elements": [
+                    {
+                      "id": "stop7",
+                      "name": "stop7",
+                      "offset": "0",
+                      "stopColor": "#000000",
+                      "stopOpacity": "1",
+                      "style": {
+                        "stopColor": "#000000",
+                        "stopOpacity": "1"
+                      },
+                      "type": "stop"
+                    }
+                  ],
+                  "id": "swatch6",
+                  "name": "swatch6",
+                  "type": "linearGradient"
+                },
+                {
+                  "gradientTransform": "matrix(0.50009499,0,0,0.50009497,115.20385,73.810459)",
+                  "gradientUnits": "userSpaceOnUse",
+                  "href": "#swatch6",
+                  "id": "linearGradient12",
+                  "name": "linearGradient12",
+                  "type": "linearGradient",
+                  "x1": "95.67012",
+                  "x2": "201.50346",
+                  "y1": "146.6657",
+                  "y2": "146.6657"
+                },
+                {
+                  "gradientUnits": "userSpaceOnUse",
+                  "href": "#swatch6",
+                  "id": "linearGradient534",
+                  "name": "linearGradient534",
+                  "type": "linearGradient",
+                  "x1": "189.51134",
+                  "x2": "189.51134",
+                  "y1": "147.15723",
+                  "y2": "147.15723"
+                }
+              ],
+              "id": "defs1",
+              "name": "defs1",
+              "type": "defs"
+            },
+            {
+              "elements": [
+                {
+                  "elements": [
+                    {
+                      "cx": "68.684929",
+                      "cy": "120.52401",
+                      "id": "circle2",
+                      "name": "circle2",
+                      "r": "26.46336",
+                      "stroke": {
+                        "dasharray": "none",
+                        "linejoin": "bevel",
+                        "opacity": "1",
+                        "paint": "#000000",
+                        "width": "2.11667"
+                      },
+                      "style": {
+                        "paintOrder": "markers stroke fill"
+                      },
+                      "type": "circle"
+                    },
+                    {
+                      "d": "m 189.51134,120.69387 v 52.92672 0 m -22.91794,-39.69504 45.83588,26.46336 v 0 m -45.83588,0 45.83588,-26.46336 v 0 m -22.91794,39.69504 v -52.92672 0 m 22.91794,39.69504 -45.83588,-26.46336 v 0 m 45.83588,0 -45.83588,26.46336 v 0",
+                      "fill": "#E50000",
+                      "id": "path533",
+                      "name": "path533",
+                      "stroke": {
+                        "dasharray": "none",
+                        "url": "url(#linearGradient534)",
+                        "width": "1"
+                      },
+                      "style": {
+                        "paintOrder": "markers stroke fill"
+                      },
+                      "transform": "translate(-120.82641,-26.63322)",
+                      "type": "path"
+                    }
+                  ],
+                  "id": "g1",
+                  "name": "g1",
+                  "type": "group"
+                }
+              ],
+              "id": "layer1",
+              "name": "layer1",
+              "transform": "translate(-41.163236,-93.002317)",
+              "type": "group"
+            }
+          ],
+          "style": {
+            "overFloq": "value"
+          },
+          "viewBox": "0 0 55.043385 55.043386"
+        },
+        "type": "ia.shapes.svg"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "propConfig": {
+      "meta.visible": {
+        "binding": {
+          "config": {
+            "fallbackDelay": 2.5,
+            "mode": "indirect",
+            "references": {
+              "tagPath": "{view.params.tagPath}"
+            },
+            "tagPath": "{tagPath}"
+          },
+          "transforms": [
+            {
+              "expression": "{value}\u003e0",
+              "type": "expression"
+            }
+          ],
+          "type": "tag"
+        }
+      }
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "overflow": "hidden"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

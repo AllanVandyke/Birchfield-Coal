@@ -1,0 +1,139 @@
+{
+  "custom": {
+    "endDate": "2024-06-10 21:56:51",
+    "filter": "",
+    "startDate": "2024-06-06 19:15:01"
+  },
+  "params": {},
+  "propConfig": {
+    "custom.endDate": {
+      "binding": {
+        "config": {
+          "expression": "dateFormat(now(5000),\"YYYY-MM-dd HH:mm:ss\")"
+        },
+        "type": "expr"
+      },
+      "persistent": true
+    },
+    "custom.filter": {
+      "binding": {
+        "config": {
+          "path": "/root/Body/Filter/TextField.props.text"
+        },
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "custom.startDate": {
+      "binding": {
+        "config": {
+          "expression": "dateFormat(now(5000),\"YYYY-MM-dd HH:mm:ss\")"
+        },
+        "enabled": false,
+        "type": "expr"
+      },
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 1080,
+      "width": 1920
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "AlarmStatusTable"
+                },
+                "position": {
+                  "basis": "100%",
+                  "grow": 1
+                },
+                "props": {
+                  "dateFormat": "DD/MM/YYYY HH:mm:ss"
+                },
+                "type": "ia.display.alarmstatustable"
+              }
+            ],
+            "meta": {
+              "name": "Table"
+            },
+            "position": {
+              "basis": "1620px"
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Header"
+                },
+                "position": {
+                  "basis": "35px"
+                },
+                "props": {
+                  "params": {
+                    "align": "left",
+                    "style": "Labels/normal-black-20px",
+                    "text": "Hello World!"
+                  },
+                  "path": "Templates/Common/Labels/Label"
+                },
+                "type": "ia.display.view"
+              },
+              {
+                "meta": {
+                  "name": "TextField"
+                },
+                "position": {
+                  "basis": "40px"
+                },
+                "type": "ia.input.text-field"
+              }
+            ],
+            "meta": {
+              "name": "Filter"
+            },
+            "position": {
+              "basis": "300px"
+            },
+            "props": {
+              "direction": "column"
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "Body"
+        },
+        "position": {
+          "basis": "980px"
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "meta": {
+          "name": "Footer"
+        },
+        "position": {
+          "basis": "100px"
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column"
+    },
+    "type": "ia.container.flex"
+  }
+}

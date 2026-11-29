@@ -1,0 +1,20 @@
+{
+  "scope": "A",
+  "version": 1,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "id_card.png"
+  ],
+  "attributes": {
+    "width": 16,
+    "format": "PNG",
+    "lastModification": {
+      "actor": "8.3-migration",
+      "timestamp": "2026-03-30T23:45:23Z"
+    },
+    "size": 300,
+    "lastModificationSignature": "80a85ac1e151726aea18dde8ef257f84d73b1ca5effea145e4a8b2d20932eec1",
+    "height": 16
+  }
+}

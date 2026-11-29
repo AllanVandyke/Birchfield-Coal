@@ -1,0 +1,9 @@
+[
+  {
+    "valueSource": "expr",
+    "expression": "dateExtract(now(), \"second\") % 2 \u003d 0",
+    "dataType": "Boolean",
+    "name": "1Hz",
+    "tagType": "AtomicTag"
+  }
+]

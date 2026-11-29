@@ -1,0 +1,87 @@
+{
+  "custom": {},
+  "params": {
+    "UDTpath": "[edge]_Prolec/Testing/UDT/TestLabel"
+  },
+  "propConfig": {
+    "params.UDTpath": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 50,
+      "width": 400
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Label"
+        },
+        "position": {
+          "basis": "100%"
+        },
+        "propConfig": {
+          "props.style.classes": {
+            "binding": {
+              "config": {
+                "expression": "isGood(tag({view.params.UDTpath}+\"/StatusNumber\"))"
+              },
+              "transforms": [
+                {
+                  "fallback": "prolec-styles-v1/Labels/recessed-box prolec-styles-v1/Status/banner",
+                  "inputType": "scalar",
+                  "mappings": [
+                    {
+                      "input": false,
+                      "output": "prolec-styles-v1/Labels/recessed-box prolec-styles-v1/Status/badQuality"
+                    },
+                    {
+                      "input": true,
+                      "output": "prolec-styles-v1/Labels/recessed-box prolec-styles-v1/Status/banner"
+                    }
+                  ],
+                  "outputType": "style-list",
+                  "type": "map"
+                }
+              ],
+              "type": "expr"
+            }
+          },
+          "props.text": {
+            "binding": {
+              "config": {
+                "struct": {
+                  "DataSet": "tag({view.params.UDTpath}+\"/LabelText\")",
+                  "StatusNumber": "tag({view.params.UDTpath}+\"/StatusNumber\")"
+                },
+                "waitOnAll": true
+              },
+              "transforms": [
+                {
+                  "expression": "lookup({value}[\"DataSet\"], {value}[\"StatusNumber\"], \"BAD\")",
+                  "type": "expression"
+                }
+              ],
+              "type": "expr-struct"
+            }
+          }
+        },
+        "props": {
+          "style": {}
+        },
+        "type": "ia.display.label"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column"
+    },
+    "type": "ia.container.flex"
+  }
+}

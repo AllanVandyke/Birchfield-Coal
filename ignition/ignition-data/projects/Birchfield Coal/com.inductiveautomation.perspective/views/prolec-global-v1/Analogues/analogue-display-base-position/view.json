@@ -1,0 +1,136 @@
+{
+  "custom": {},
+  "params": {
+    "decimalPlaces": 2,
+    "tagPath": "[edge]Boiler/Devices/SecondaryFanDamperBottom/Position",
+    "textAlign": "right",
+    "transparent": false,
+    "useToolTip": true
+  },
+  "propConfig": {
+    "params.decimalPlaces": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.tagPath": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.textAlign": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.transparent": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.useToolTip": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 35,
+      "width": 150
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Value"
+        },
+        "position": {
+          "basis": "100%",
+          "grow": 1
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "indirect",
+                "references": {
+                  "tagPath": "{view.params.tagPath}"
+                },
+                "tagPath": "{tagPath}"
+              },
+              "transforms": [
+                {
+                  "expression": "numberFormat(\r\n    {value},\r\n    if(\r\n        {view.params.decimalPlaces} \u003d 0,\r\n        \"#\",\r\n        \"##0.\" + repeat(\"0\", {view.params.decimalPlaces})\r\n    )\r\n) + \" \" + tag({view.params.tagPath} + \".EngUnit\")\r\n",
+                  "type": "expression"
+                }
+              ],
+              "type": "tag"
+            }
+          },
+          "props.textStyle.textAlign": {
+            "binding": {
+              "config": {
+                "path": "view.params.textAlign"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "classes": "prolec-styles-v1/Analogues/display-background"
+          },
+          "textStyle": {
+            "classes": "prolec-styles-v1/Analogues/display-text"
+          }
+        },
+        "type": "ia.display.label"
+      }
+    ],
+    "custom": {
+      "key": "value"
+    },
+    "meta": {
+      "name": "root",
+      "tooltip": {
+        "style": {
+          "classes": "prolec-styles-v1/ToolTip/toolTip"
+        }
+      }
+    },
+    "propConfig": {
+      "meta.tooltip.enabled": {
+        "binding": {
+          "config": {
+            "path": "view.params.useToolTip"
+          },
+          "type": "property"
+        }
+      },
+      "meta.tooltip.text": {
+        "binding": {
+          "config": {
+            "struct": {
+              "ignTagPath": "replace({view.params.tagPath}, \"/_Meta\", \"\")",
+              "plcTagPath": "tag(replace({view.params.tagPath}, \"Position\", \"_Meta/plcTagPath\"))\r\n",
+              "tagPath": "replace({view.params.tagPath}, \"/Position\", \"\")"
+            },
+            "waitOnAll": true
+          },
+          "transforms": [
+            {
+              "code": "\treturn value[\"tagPath\"][6:] + \" \" + value[\"plcTagPath\"]\n\t\n\t\n\t",
+              "type": "script"
+            }
+          ],
+          "type": "expr-struct"
+        }
+      }
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "overflow": "hidden"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

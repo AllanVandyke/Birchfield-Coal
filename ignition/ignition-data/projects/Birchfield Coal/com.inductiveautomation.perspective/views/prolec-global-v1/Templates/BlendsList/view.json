@@ -1,0 +1,3546 @@
+{
+  "custom": {
+    "Blends": [
+      [
+        "Blend 01",
+        "Giles Peas",
+        60,
+        "Strongman Peas",
+        40
+      ],
+      [
+        "Blend 02",
+        "Giles Peas",
+        70,
+        "Strongman Peas",
+        30
+      ],
+      [
+        "Blend 03",
+        "Giles Nuts",
+        50,
+        "Strongman Nuts",
+        50
+      ],
+      [
+        "Blend 04",
+        "Giles Chip",
+        55,
+        "Strongman Chip",
+        45
+      ],
+      [
+        "Blend 05",
+        "Giles Chip",
+        60,
+        "Strongman Chip",
+        40
+      ],
+      [
+        "Blend 06",
+        "WMG",
+        70,
+        "Strongman Peas",
+        30
+      ],
+      [
+        "Blend 07",
+        "Heaphy Chip",
+        75,
+        "Strongman Chip",
+        25
+      ],
+      [
+        "Blend 09",
+        "Heaphy Peas",
+        75,
+        "Strongman Peas",
+        25
+      ],
+      [
+        "Blend 11",
+        "Strongman Peas",
+        75,
+        "Giles Peas",
+        25
+      ],
+      [
+        "Blend 12",
+        "Strongman Peas",
+        70,
+        "Giles Peas",
+        30
+      ],
+      [
+        "Blend 13",
+        "Strongman Peas",
+        60,
+        "Giles Peas",
+        40
+      ],
+      [
+        "Blend 14",
+        "Strongman Peas",
+        50,
+        "Giles Peas",
+        50
+      ],
+      [
+        "Blend 31",
+        "Strongman Chip",
+        55,
+        "Giles Chip",
+        45
+      ],
+      [
+        "Blend 32",
+        "Strongman Chip",
+        50,
+        "Giles Chip",
+        50
+      ],
+      [
+        "Blend 33",
+        "Strongman Chip",
+        50,
+        "Giles Peas",
+        50
+      ],
+      [
+        "Blend 37",
+        "Giles Nuts",
+        70,
+        "StrongMan Nuts",
+        30
+      ],
+      [
+        "Blend 38",
+        "Strongman Nuts",
+        60,
+        "Giles Nuts",
+        40
+      ],
+      [
+        "Blend 39",
+        "Giles Nuts",
+        50,
+        "Strongman Nuts",
+        25
+      ],
+      [
+        "Blend 39_1",
+        "Strongman Chip",
+        25,
+        "",
+        0
+      ],
+      [
+        "Blend 52",
+        "Giles Chip",
+        70,
+        "Strongman Chip",
+        30
+      ],
+      [
+        "Giles Peas",
+        "Giles Peas",
+        100,
+        "",
+        0
+      ],
+      [
+        "Giles Nuts",
+        "Giles Nuts",
+        100,
+        "",
+        0
+      ],
+      [
+        "Strongman Nuts",
+        "Strongman Nuts",
+        100,
+        "",
+        0
+      ]
+    ]
+  },
+  "params": {},
+  "propConfig": {
+    "custom.Blends": {
+      "binding": {
+        "config": {
+          "expression": "now(60000)"
+        },
+        "transforms": [
+          {
+            "code": "\tblends \u003d v1.utils.Blends.blends_list()\n\treturn blends",
+            "type": "script"
+          }
+        ],
+        "type": "expr"
+      },
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "width": 880
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Label"
+            },
+            "position": {
+              "basis": "35%"
+            },
+            "props": {
+              "style": {
+                "classes": "prolec-styles-v1/Labels/bold-black-18px\nprolec-styles-v1/Labels/whiteSmokeBG-margin-top-bottom\nprolec-styles-v1/Labels/text-align-center\n"
+              },
+              "text": "Blend Name"
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Label_0"
+            },
+            "position": {
+              "basis": "21.5%"
+            },
+            "props": {
+              "style": {
+                "classes": "prolec-styles-v1/Labels/bold-black-18px\nprolec-styles-v1/Labels/whiteSmokeBG-margin-top-bottom\nprolec-styles-v1/Labels/text-align-center"
+              },
+              "text": "Blend 1"
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Label_1"
+            },
+            "position": {
+              "basis": "11%"
+            },
+            "props": {
+              "style": {
+                "classes": "prolec-styles-v1/Labels/bold-black-18px\nprolec-styles-v1/Labels/whiteSmokeBG-margin-top-bottom\nprolec-styles-v1/Labels/text-align-center",
+                "paddingLeft": "1%"
+              },
+              "text": "%"
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Label_2"
+            },
+            "position": {
+              "basis": "21.5%"
+            },
+            "props": {
+              "style": {
+                "classes": "prolec-styles-v1/Labels/bold-black-18px\nprolec-styles-v1/Labels/whiteSmokeBG-margin-top-bottom\nprolec-styles-v1/Labels/text-align-center"
+              },
+              "text": "Blend 2"
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Label_3"
+            },
+            "position": {
+              "basis": "11%"
+            },
+            "props": {
+              "style": {
+                "classes": "prolec-styles-v1/Labels/bold-black-18px\nprolec-styles-v1/Labels/whiteSmokeBG-margin-top-bottom\nprolec-styles-v1/Labels/text-align-center",
+                "paddingLeft": "1%"
+              },
+              "text": "%"
+            },
+            "type": "ia.display.label"
+          }
+        ],
+        "meta": {
+          "name": "FlexContainer-spacer-top"
+        },
+        "position": {
+          "basis": "6%"
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "blendsListItems"
+            },
+            "position": {
+              "basis": "5%"
+            },
+            "propConfig": {
+              "custom.blendsList": {
+                "binding": {
+                  "config": {
+                    "expression": "now(60000)"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\tblends \u003d v1.utils.Blends.blends_list()\n\treturn blends",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "expr"
+                }
+              },
+              "props.params.blendName": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "blendName": "{view.custom.Blends}",
+                      "rowNumber": "{this.props.params.rowNumber}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "expression": "{value}[\u0027blendName\u0027][{value}[\u0027rowNumber\u0027]]",
+                      "type": "expression"
+                    },
+                    {
+                      "expression": "{value}[0]",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              },
+              "props.params.product1": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "blendName": "{view.custom.Blends}",
+                      "rowNumber": "{this.props.params.rowNumber}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "expression": "{value}[\u0027blendName\u0027][{value}[\u0027rowNumber\u0027]]",
+                      "type": "expression"
+                    },
+                    {
+                      "expression": "{value}[1]",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              },
+              "props.params.product1Percent": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "blendName": "{view.custom.Blends}",
+                      "rowNumber": "{this.props.params.rowNumber}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "expression": "{value}[\u0027blendName\u0027][{value}[\u0027rowNumber\u0027]]",
+                      "type": "expression"
+                    },
+                    {
+                      "expression": "{value}[2]",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              },
+              "props.params.product2": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "blendName": "{view.custom.Blends}",
+                      "rowNumber": "{this.props.params.rowNumber}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "expression": "{value}[\u0027blendName\u0027][{value}[\u0027rowNumber\u0027]]",
+                      "type": "expression"
+                    },
+                    {
+                      "expression": "{value}[3]",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              },
+              "props.params.product2Percent": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "blendName": "{view.custom.Blends}",
+                      "rowNumber": "{this.props.params.rowNumber}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "expression": "{value}[\u0027blendName\u0027][{value}[\u0027rowNumber\u0027]]",
+                      "type": "expression"
+                    },
+                    {
+                      "expression": "{value}[4]",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              }
+            },
+            "props": {
+              "params": {
+                "rowNumber": 0
+              },
+              "path": "prolec-global-v1/Labels/blendsListItems"
+            },
+            "type": "ia.display.view"
+          },
+          {
+            "meta": {
+              "name": "blendsListItems_0"
+            },
+            "position": {
+              "basis": "5%"
+            },
+            "propConfig": {
+              "custom.blendsList": {
+                "binding": {
+                  "config": {
+                    "expression": "now(60000)"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\tblends \u003d v1.utils.Blends.blends_list()\n\treturn blends",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "expr"
+                }
+              },
+              "props.params.blendName": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "blendName": "{view.custom.Blends}",
+                      "rowNumber": "{this.props.params.rowNumber}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "expression": "{value}[\u0027blendName\u0027][{value}[\u0027rowNumber\u0027]]",
+                      "type": "expression"
+                    },
+                    {
+                      "expression": "{value}[0]",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              },
+              "props.params.product1": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "blendName": "{view.custom.Blends}",
+                      "rowNumber": "{this.props.params.rowNumber}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "expression": "{value}[\u0027blendName\u0027][{value}[\u0027rowNumber\u0027]]",
+                      "type": "expression"
+                    },
+                    {
+                      "expression": "{value}[1]",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              },
+              "props.params.product1Percent": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "blendName": "{view.custom.Blends}",
+                      "rowNumber": "{this.props.params.rowNumber}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "expression": "{value}[\u0027blendName\u0027][{value}[\u0027rowNumber\u0027]]",
+                      "type": "expression"
+                    },
+                    {
+                      "expression": "{value}[2]",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              },
+              "props.params.product2": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "blendName": "{view.custom.Blends}",
+                      "rowNumber": "{this.props.params.rowNumber}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "expression": "{value}[\u0027blendName\u0027][{value}[\u0027rowNumber\u0027]]",
+                      "type": "expression"
+                    },
+                    {
+                      "expression": "{value}[3]",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              },
+              "props.params.product2Percent": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "blendName": "{view.custom.Blends}",
+                      "rowNumber": "{this.props.params.rowNumber}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "expression": "{value}[\u0027blendName\u0027][{value}[\u0027rowNumber\u0027]]",
+                      "type": "expression"
+                    },
+                    {
+                      "expression": "{value}[4]",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              }
+            },
+            "props": {
+              "params": {
+                "rowNumber": 1
+              },
+              "path": "prolec-global-v1/Labels/blendsListItems"
+            },
+            "type": "ia.display.view"
+          },
+          {
+            "meta": {
+              "name": "blendsListItems_1"
+            },
+            "position": {
+              "basis": "5%"
+            },
+            "propConfig": {
+              "custom.blendsList": {
+                "binding": {
+                  "config": {
+                    "expression": "now(60000)"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\tblends \u003d v1.utils.Blends.blends_list()\n\treturn blends",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "expr"
+                }
+              },
+              "props.params.blendName": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "blendName": "{view.custom.Blends}",
+                      "rowNumber": "{this.props.params.rowNumber}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "expression": "{value}[\u0027blendName\u0027][{value}[\u0027rowNumber\u0027]]",
+                      "type": "expression"
+                    },
+                    {
+                      "expression": "{value}[0]",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              },
+              "props.params.product1": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "blendName": "{view.custom.Blends}",
+                      "rowNumber": "{this.props.params.rowNumber}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "expression": "{value}[\u0027blendName\u0027][{value}[\u0027rowNumber\u0027]]",
+                      "type": "expression"
+                    },
+                    {
+                      "expression": "{value}[1]",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              },
+              "props.params.product1Percent": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "blendName": "{view.custom.Blends}",
+                      "rowNumber": "{this.props.params.rowNumber}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "expression": "{value}[\u0027blendName\u0027][{value}[\u0027rowNumber\u0027]]",
+                      "type": "expression"
+                    },
+                    {
+                      "expression": "{value}[2]",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              },
+              "props.params.product2": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "blendName": "{view.custom.Blends}",
+                      "rowNumber": "{this.props.params.rowNumber}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "expression": "{value}[\u0027blendName\u0027][{value}[\u0027rowNumber\u0027]]",
+                      "type": "expression"
+                    },
+                    {
+                      "expression": "{value}[3]",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              },
+              "props.params.product2Percent": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "blendName": "{view.custom.Blends}",
+                      "rowNumber": "{this.props.params.rowNumber}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "expression": "{value}[\u0027blendName\u0027][{value}[\u0027rowNumber\u0027]]",
+                      "type": "expression"
+                    },
+                    {
+                      "expression": "{value}[4]",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              }
+            },
+            "props": {
+              "params": {
+                "rowNumber": 2
+              },
+              "path": "prolec-global-v1/Labels/blendsListItems"
+            },
+            "type": "ia.display.view"
+          },
+          {
+            "meta": {
+              "name": "blendsListItems_2"
+            },
+            "position": {
+              "basis": "5%"
+            },
+            "propConfig": {
+              "custom.blendsList": {
+                "binding": {
+                  "config": {
+                    "expression": "now(60000)"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\tblends \u003d v1.utils.Blends.blends_list()\n\treturn blends",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "expr"
+                }
+              },
+              "props.params.blendName": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "blendName": "{view.custom.Blends}",
+                      "rowNumber": "{this.props.params.rowNumber}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "expression": "{value}[\u0027blendName\u0027][{value}[\u0027rowNumber\u0027]]",
+                      "type": "expression"
+                    },
+                    {
+                      "expression": "{value}[0]",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              },
+              "props.params.product1": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "blendName": "{view.custom.Blends}",
+                      "rowNumber": "{this.props.params.rowNumber}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "expression": "{value}[\u0027blendName\u0027][{value}[\u0027rowNumber\u0027]]",
+                      "type": "expression"
+                    },
+                    {
+                      "expression": "{value}[1]",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              },
+              "props.params.product1Percent": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "blendName": "{view.custom.Blends}",
+                      "rowNumber": "{this.props.params.rowNumber}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "expression": "{value}[\u0027blendName\u0027][{value}[\u0027rowNumber\u0027]]",
+                      "type": "expression"
+                    },
+                    {
+                      "expression": "{value}[2]",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              },
+              "props.params.product2": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "blendName": "{view.custom.Blends}",
+                      "rowNumber": "{this.props.params.rowNumber}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "expression": "{value}[\u0027blendName\u0027][{value}[\u0027rowNumber\u0027]]",
+                      "type": "expression"
+                    },
+                    {
+                      "expression": "{value}[3]",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              },
+              "props.params.product2Percent": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "blendName": "{view.custom.Blends}",
+                      "rowNumber": "{this.props.params.rowNumber}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "expression": "{value}[\u0027blendName\u0027][{value}[\u0027rowNumber\u0027]]",
+                      "type": "expression"
+                    },
+                    {
+                      "expression": "{value}[4]",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              }
+            },
+            "props": {
+              "params": {
+                "rowNumber": 3
+              },
+              "path": "prolec-global-v1/Labels/blendsListItems"
+            },
+            "type": "ia.display.view"
+          },
+          {
+            "meta": {
+              "name": "blendsListItems_3"
+            },
+            "position": {
+              "basis": "5%"
+            },
+            "propConfig": {
+              "custom.blendsList": {
+                "binding": {
+                  "config": {
+                    "expression": "now(60000)"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\tblends \u003d v1.utils.Blends.blends_list()\n\treturn blends",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "expr"
+                }
+              },
+              "props.params.blendName": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "blendName": "{view.custom.Blends}",
+                      "rowNumber": "{this.props.params.rowNumber}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "expression": "{value}[\u0027blendName\u0027][{value}[\u0027rowNumber\u0027]]",
+                      "type": "expression"
+                    },
+                    {
+                      "expression": "{value}[0]",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              },
+              "props.params.product1": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "blendName": "{view.custom.Blends}",
+                      "rowNumber": "{this.props.params.rowNumber}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "expression": "{value}[\u0027blendName\u0027][{value}[\u0027rowNumber\u0027]]",
+                      "type": "expression"
+                    },
+                    {
+                      "expression": "{value}[1]",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              },
+              "props.params.product1Percent": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "blendName": "{view.custom.Blends}",
+                      "rowNumber": "{this.props.params.rowNumber}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "expression": "{value}[\u0027blendName\u0027][{value}[\u0027rowNumber\u0027]]",
+                      "type": "expression"
+                    },
+                    {
+                      "expression": "{value}[2]",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              },
+              "props.params.product2": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "blendName": "{view.custom.Blends}",
+                      "rowNumber": "{this.props.params.rowNumber}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "expression": "{value}[\u0027blendName\u0027][{value}[\u0027rowNumber\u0027]]",
+                      "type": "expression"
+                    },
+                    {
+                      "expression": "{value}[3]",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              },
+              "props.params.product2Percent": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "blendName": "{view.custom.Blends}",
+                      "rowNumber": "{this.props.params.rowNumber}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "expression": "{value}[\u0027blendName\u0027][{value}[\u0027rowNumber\u0027]]",
+                      "type": "expression"
+                    },
+                    {
+                      "expression": "{value}[4]",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              }
+            },
+            "props": {
+              "params": {
+                "rowNumber": 4
+              },
+              "path": "prolec-global-v1/Labels/blendsListItems"
+            },
+            "type": "ia.display.view"
+          },
+          {
+            "meta": {
+              "name": "blendsListItems_4"
+            },
+            "position": {
+              "basis": "5%"
+            },
+            "propConfig": {
+              "custom.blendsList": {
+                "binding": {
+                  "config": {
+                    "expression": "now(60000)"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\tblends \u003d v1.utils.Blends.blends_list()\n\treturn blends",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "expr"
+                }
+              },
+              "props.params.blendName": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "blendName": "{view.custom.Blends}",
+                      "rowNumber": "{this.props.params.rowNumber}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "expression": "{value}[\u0027blendName\u0027][{value}[\u0027rowNumber\u0027]]",
+                      "type": "expression"
+                    },
+                    {
+                      "expression": "{value}[0]",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              },
+              "props.params.product1": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "blendName": "{view.custom.Blends}",
+                      "rowNumber": "{this.props.params.rowNumber}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "expression": "{value}[\u0027blendName\u0027][{value}[\u0027rowNumber\u0027]]",
+                      "type": "expression"
+                    },
+                    {
+                      "expression": "{value}[1]",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              },
+              "props.params.product1Percent": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "blendName": "{view.custom.Blends}",
+                      "rowNumber": "{this.props.params.rowNumber}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "expression": "{value}[\u0027blendName\u0027][{value}[\u0027rowNumber\u0027]]",
+                      "type": "expression"
+                    },
+                    {
+                      "expression": "{value}[2]",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              },
+              "props.params.product2": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "blendName": "{view.custom.Blends}",
+                      "rowNumber": "{this.props.params.rowNumber}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "expression": "{value}[\u0027blendName\u0027][{value}[\u0027rowNumber\u0027]]",
+                      "type": "expression"
+                    },
+                    {
+                      "expression": "{value}[3]",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              },
+              "props.params.product2Percent": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "blendName": "{view.custom.Blends}",
+                      "rowNumber": "{this.props.params.rowNumber}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "expression": "{value}[\u0027blendName\u0027][{value}[\u0027rowNumber\u0027]]",
+                      "type": "expression"
+                    },
+                    {
+                      "expression": "{value}[4]",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              }
+            },
+            "props": {
+              "params": {
+                "rowNumber": 5
+              },
+              "path": "prolec-global-v1/Labels/blendsListItems"
+            },
+            "type": "ia.display.view"
+          },
+          {
+            "meta": {
+              "name": "blendsListItems_5"
+            },
+            "position": {
+              "basis": "5%"
+            },
+            "propConfig": {
+              "custom.blendsList": {
+                "binding": {
+                  "config": {
+                    "expression": "now(60000)"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\tblends \u003d v1.utils.Blends.blends_list()\n\treturn blends",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "expr"
+                }
+              },
+              "props.params.blendName": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "blendName": "{view.custom.Blends}",
+                      "rowNumber": "{this.props.params.rowNumber}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "expression": "{value}[\u0027blendName\u0027][{value}[\u0027rowNumber\u0027]]",
+                      "type": "expression"
+                    },
+                    {
+                      "expression": "{value}[0]",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              },
+              "props.params.product1": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "blendName": "{view.custom.Blends}",
+                      "rowNumber": "{this.props.params.rowNumber}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "expression": "{value}[\u0027blendName\u0027][{value}[\u0027rowNumber\u0027]]",
+                      "type": "expression"
+                    },
+                    {
+                      "expression": "{value}[1]",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              },
+              "props.params.product1Percent": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "blendName": "{view.custom.Blends}",
+                      "rowNumber": "{this.props.params.rowNumber}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "expression": "{value}[\u0027blendName\u0027][{value}[\u0027rowNumber\u0027]]",
+                      "type": "expression"
+                    },
+                    {
+                      "expression": "{value}[2]",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              },
+              "props.params.product2": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "blendName": "{view.custom.Blends}",
+                      "rowNumber": "{this.props.params.rowNumber}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "expression": "{value}[\u0027blendName\u0027][{value}[\u0027rowNumber\u0027]]",
+                      "type": "expression"
+                    },
+                    {
+                      "expression": "{value}[3]",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              },
+              "props.params.product2Percent": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "blendName": "{view.custom.Blends}",
+                      "rowNumber": "{this.props.params.rowNumber}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "expression": "{value}[\u0027blendName\u0027][{value}[\u0027rowNumber\u0027]]",
+                      "type": "expression"
+                    },
+                    {
+                      "expression": "{value}[4]",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              }
+            },
+            "props": {
+              "params": {
+                "rowNumber": 6
+              },
+              "path": "prolec-global-v1/Labels/blendsListItems"
+            },
+            "type": "ia.display.view"
+          },
+          {
+            "meta": {
+              "name": "blendsListItems_6"
+            },
+            "position": {
+              "basis": "5%"
+            },
+            "propConfig": {
+              "custom.blendsList": {
+                "binding": {
+                  "config": {
+                    "expression": "now(60000)"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\tblends \u003d v1.utils.Blends.blends_list()\n\treturn blends",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "expr"
+                }
+              },
+              "props.params.blendName": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "blendName": "{view.custom.Blends}",
+                      "rowNumber": "{this.props.params.rowNumber}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "expression": "{value}[\u0027blendName\u0027][{value}[\u0027rowNumber\u0027]]",
+                      "type": "expression"
+                    },
+                    {
+                      "expression": "{value}[0]",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              },
+              "props.params.product1": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "blendName": "{view.custom.Blends}",
+                      "rowNumber": "{this.props.params.rowNumber}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "expression": "{value}[\u0027blendName\u0027][{value}[\u0027rowNumber\u0027]]",
+                      "type": "expression"
+                    },
+                    {
+                      "expression": "{value}[1]",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              },
+              "props.params.product1Percent": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "blendName": "{view.custom.Blends}",
+                      "rowNumber": "{this.props.params.rowNumber}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "expression": "{value}[\u0027blendName\u0027][{value}[\u0027rowNumber\u0027]]",
+                      "type": "expression"
+                    },
+                    {
+                      "expression": "{value}[2]",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              },
+              "props.params.product2": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "blendName": "{view.custom.Blends}",
+                      "rowNumber": "{this.props.params.rowNumber}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "expression": "{value}[\u0027blendName\u0027][{value}[\u0027rowNumber\u0027]]",
+                      "type": "expression"
+                    },
+                    {
+                      "expression": "{value}[3]",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              },
+              "props.params.product2Percent": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "blendName": "{view.custom.Blends}",
+                      "rowNumber": "{this.props.params.rowNumber}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "expression": "{value}[\u0027blendName\u0027][{value}[\u0027rowNumber\u0027]]",
+                      "type": "expression"
+                    },
+                    {
+                      "expression": "{value}[4]",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              }
+            },
+            "props": {
+              "params": {
+                "rowNumber": 7
+              },
+              "path": "prolec-global-v1/Labels/blendsListItems"
+            },
+            "type": "ia.display.view"
+          },
+          {
+            "meta": {
+              "name": "blendsListItems_7"
+            },
+            "position": {
+              "basis": "5%"
+            },
+            "propConfig": {
+              "custom.blendsList": {
+                "binding": {
+                  "config": {
+                    "expression": "now(60000)"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\tblends \u003d v1.utils.Blends.blends_list()\n\treturn blends",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "expr"
+                }
+              },
+              "props.params.blendName": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "blendName": "{view.custom.Blends}",
+                      "rowNumber": "{this.props.params.rowNumber}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "expression": "{value}[\u0027blendName\u0027][{value}[\u0027rowNumber\u0027]]",
+                      "type": "expression"
+                    },
+                    {
+                      "expression": "{value}[0]",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              },
+              "props.params.product1": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "blendName": "{view.custom.Blends}",
+                      "rowNumber": "{this.props.params.rowNumber}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "expression": "{value}[\u0027blendName\u0027][{value}[\u0027rowNumber\u0027]]",
+                      "type": "expression"
+                    },
+                    {
+                      "expression": "{value}[1]",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              },
+              "props.params.product1Percent": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "blendName": "{view.custom.Blends}",
+                      "rowNumber": "{this.props.params.rowNumber}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "expression": "{value}[\u0027blendName\u0027][{value}[\u0027rowNumber\u0027]]",
+                      "type": "expression"
+                    },
+                    {
+                      "expression": "{value}[2]",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              },
+              "props.params.product2": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "blendName": "{view.custom.Blends}",
+                      "rowNumber": "{this.props.params.rowNumber}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "expression": "{value}[\u0027blendName\u0027][{value}[\u0027rowNumber\u0027]]",
+                      "type": "expression"
+                    },
+                    {
+                      "expression": "{value}[3]",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              },
+              "props.params.product2Percent": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "blendName": "{view.custom.Blends}",
+                      "rowNumber": "{this.props.params.rowNumber}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "expression": "{value}[\u0027blendName\u0027][{value}[\u0027rowNumber\u0027]]",
+                      "type": "expression"
+                    },
+                    {
+                      "expression": "{value}[4]",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              }
+            },
+            "props": {
+              "params": {
+                "rowNumber": 8
+              },
+              "path": "prolec-global-v1/Labels/blendsListItems"
+            },
+            "type": "ia.display.view"
+          },
+          {
+            "meta": {
+              "name": "blendsListItems_8"
+            },
+            "position": {
+              "basis": "5%"
+            },
+            "propConfig": {
+              "custom.blendsList": {
+                "binding": {
+                  "config": {
+                    "expression": "now(60000)"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\tblends \u003d v1.utils.Blends.blends_list()\n\treturn blends",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "expr"
+                }
+              },
+              "props.params.blendName": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "blendName": "{view.custom.Blends}",
+                      "rowNumber": "{this.props.params.rowNumber}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "expression": "{value}[\u0027blendName\u0027][{value}[\u0027rowNumber\u0027]]",
+                      "type": "expression"
+                    },
+                    {
+                      "expression": "{value}[0]",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              },
+              "props.params.product1": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "blendName": "{view.custom.Blends}",
+                      "rowNumber": "{this.props.params.rowNumber}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "expression": "{value}[\u0027blendName\u0027][{value}[\u0027rowNumber\u0027]]",
+                      "type": "expression"
+                    },
+                    {
+                      "expression": "{value}[1]",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              },
+              "props.params.product1Percent": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "blendName": "{view.custom.Blends}",
+                      "rowNumber": "{this.props.params.rowNumber}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "expression": "{value}[\u0027blendName\u0027][{value}[\u0027rowNumber\u0027]]",
+                      "type": "expression"
+                    },
+                    {
+                      "expression": "{value}[2]",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              },
+              "props.params.product2": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "blendName": "{view.custom.Blends}",
+                      "rowNumber": "{this.props.params.rowNumber}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "expression": "{value}[\u0027blendName\u0027][{value}[\u0027rowNumber\u0027]]",
+                      "type": "expression"
+                    },
+                    {
+                      "expression": "{value}[3]",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              },
+              "props.params.product2Percent": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "blendName": "{view.custom.Blends}",
+                      "rowNumber": "{this.props.params.rowNumber}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "expression": "{value}[\u0027blendName\u0027][{value}[\u0027rowNumber\u0027]]",
+                      "type": "expression"
+                    },
+                    {
+                      "expression": "{value}[4]",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              }
+            },
+            "props": {
+              "params": {
+                "rowNumber": 9
+              },
+              "path": "prolec-global-v1/Labels/blendsListItems"
+            },
+            "type": "ia.display.view"
+          },
+          {
+            "meta": {
+              "name": "blendsListItems_9"
+            },
+            "position": {
+              "basis": "5%"
+            },
+            "propConfig": {
+              "custom.blendsList": {
+                "binding": {
+                  "config": {
+                    "expression": "now(60000)"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\tblends \u003d v1.utils.Blends.blends_list()\n\treturn blends",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "expr"
+                }
+              },
+              "props.params.blendName": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "blendName": "{view.custom.Blends}",
+                      "rowNumber": "{this.props.params.rowNumber}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "expression": "{value}[\u0027blendName\u0027][{value}[\u0027rowNumber\u0027]]",
+                      "type": "expression"
+                    },
+                    {
+                      "expression": "{value}[0]",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              },
+              "props.params.product1": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "blendName": "{view.custom.Blends}",
+                      "rowNumber": "{this.props.params.rowNumber}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "expression": "{value}[\u0027blendName\u0027][{value}[\u0027rowNumber\u0027]]",
+                      "type": "expression"
+                    },
+                    {
+                      "expression": "{value}[1]",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              },
+              "props.params.product1Percent": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "blendName": "{view.custom.Blends}",
+                      "rowNumber": "{this.props.params.rowNumber}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "expression": "{value}[\u0027blendName\u0027][{value}[\u0027rowNumber\u0027]]",
+                      "type": "expression"
+                    },
+                    {
+                      "expression": "{value}[2]",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              },
+              "props.params.product2": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "blendName": "{view.custom.Blends}",
+                      "rowNumber": "{this.props.params.rowNumber}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "expression": "{value}[\u0027blendName\u0027][{value}[\u0027rowNumber\u0027]]",
+                      "type": "expression"
+                    },
+                    {
+                      "expression": "{value}[3]",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              },
+              "props.params.product2Percent": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "blendName": "{view.custom.Blends}",
+                      "rowNumber": "{this.props.params.rowNumber}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "expression": "{value}[\u0027blendName\u0027][{value}[\u0027rowNumber\u0027]]",
+                      "type": "expression"
+                    },
+                    {
+                      "expression": "{value}[4]",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              }
+            },
+            "props": {
+              "params": {
+                "rowNumber": 10
+              },
+              "path": "prolec-global-v1/Labels/blendsListItems"
+            },
+            "type": "ia.display.view"
+          },
+          {
+            "meta": {
+              "name": "blendsListItems_10"
+            },
+            "position": {
+              "basis": "5%"
+            },
+            "propConfig": {
+              "custom.blendsList": {
+                "binding": {
+                  "config": {
+                    "expression": "now(60000)"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\tblends \u003d v1.utils.Blends.blends_list()\n\treturn blends",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "expr"
+                }
+              },
+              "props.params.blendName": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "blendName": "{view.custom.Blends}",
+                      "rowNumber": "{this.props.params.rowNumber}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "expression": "{value}[\u0027blendName\u0027][{value}[\u0027rowNumber\u0027]]",
+                      "type": "expression"
+                    },
+                    {
+                      "expression": "{value}[0]",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              },
+              "props.params.product1": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "blendName": "{view.custom.Blends}",
+                      "rowNumber": "{this.props.params.rowNumber}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "expression": "{value}[\u0027blendName\u0027][{value}[\u0027rowNumber\u0027]]",
+                      "type": "expression"
+                    },
+                    {
+                      "expression": "{value}[1]",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              },
+              "props.params.product1Percent": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "blendName": "{view.custom.Blends}",
+                      "rowNumber": "{this.props.params.rowNumber}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "expression": "{value}[\u0027blendName\u0027][{value}[\u0027rowNumber\u0027]]",
+                      "type": "expression"
+                    },
+                    {
+                      "expression": "{value}[2]",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              },
+              "props.params.product2": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "blendName": "{view.custom.Blends}",
+                      "rowNumber": "{this.props.params.rowNumber}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "expression": "{value}[\u0027blendName\u0027][{value}[\u0027rowNumber\u0027]]",
+                      "type": "expression"
+                    },
+                    {
+                      "expression": "{value}[3]",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              },
+              "props.params.product2Percent": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "blendName": "{view.custom.Blends}",
+                      "rowNumber": "{this.props.params.rowNumber}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "expression": "{value}[\u0027blendName\u0027][{value}[\u0027rowNumber\u0027]]",
+                      "type": "expression"
+                    },
+                    {
+                      "expression": "{value}[4]",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              }
+            },
+            "props": {
+              "params": {
+                "rowNumber": 11
+              },
+              "path": "prolec-global-v1/Labels/blendsListItems"
+            },
+            "type": "ia.display.view"
+          },
+          {
+            "meta": {
+              "name": "blendsListItems_11"
+            },
+            "position": {
+              "basis": "5%"
+            },
+            "propConfig": {
+              "custom.blendsList": {
+                "binding": {
+                  "config": {
+                    "expression": "now(60000)"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\tblends \u003d v1.utils.Blends.blends_list()\n\treturn blends",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "expr"
+                }
+              },
+              "props.params.blendName": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "blendName": "{view.custom.Blends}",
+                      "rowNumber": "{this.props.params.rowNumber}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "expression": "{value}[\u0027blendName\u0027][{value}[\u0027rowNumber\u0027]]",
+                      "type": "expression"
+                    },
+                    {
+                      "expression": "{value}[0]",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              },
+              "props.params.product1": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "blendName": "{view.custom.Blends}",
+                      "rowNumber": "{this.props.params.rowNumber}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "expression": "{value}[\u0027blendName\u0027][{value}[\u0027rowNumber\u0027]]",
+                      "type": "expression"
+                    },
+                    {
+                      "expression": "{value}[1]",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              },
+              "props.params.product1Percent": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "blendName": "{view.custom.Blends}",
+                      "rowNumber": "{this.props.params.rowNumber}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "expression": "{value}[\u0027blendName\u0027][{value}[\u0027rowNumber\u0027]]",
+                      "type": "expression"
+                    },
+                    {
+                      "expression": "{value}[2]",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              },
+              "props.params.product2": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "blendName": "{view.custom.Blends}",
+                      "rowNumber": "{this.props.params.rowNumber}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "expression": "{value}[\u0027blendName\u0027][{value}[\u0027rowNumber\u0027]]",
+                      "type": "expression"
+                    },
+                    {
+                      "expression": "{value}[3]",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              },
+              "props.params.product2Percent": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "blendName": "{view.custom.Blends}",
+                      "rowNumber": "{this.props.params.rowNumber}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "expression": "{value}[\u0027blendName\u0027][{value}[\u0027rowNumber\u0027]]",
+                      "type": "expression"
+                    },
+                    {
+                      "expression": "{value}[4]",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              }
+            },
+            "props": {
+              "params": {
+                "rowNumber": 12
+              },
+              "path": "prolec-global-v1/Labels/blendsListItems"
+            },
+            "type": "ia.display.view"
+          },
+          {
+            "meta": {
+              "name": "blendsListItems_12"
+            },
+            "position": {
+              "basis": "5%"
+            },
+            "propConfig": {
+              "custom.blendsList": {
+                "binding": {
+                  "config": {
+                    "expression": "now(60000)"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\tblends \u003d v1.utils.Blends.blends_list()\n\treturn blends",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "expr"
+                }
+              },
+              "props.params.blendName": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "blendName": "{view.custom.Blends}",
+                      "rowNumber": "{this.props.params.rowNumber}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "expression": "{value}[\u0027blendName\u0027][{value}[\u0027rowNumber\u0027]]",
+                      "type": "expression"
+                    },
+                    {
+                      "expression": "{value}[0]",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              },
+              "props.params.product1": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "blendName": "{view.custom.Blends}",
+                      "rowNumber": "{this.props.params.rowNumber}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "expression": "{value}[\u0027blendName\u0027][{value}[\u0027rowNumber\u0027]]",
+                      "type": "expression"
+                    },
+                    {
+                      "expression": "{value}[1]",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              },
+              "props.params.product1Percent": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "blendName": "{view.custom.Blends}",
+                      "rowNumber": "{this.props.params.rowNumber}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "expression": "{value}[\u0027blendName\u0027][{value}[\u0027rowNumber\u0027]]",
+                      "type": "expression"
+                    },
+                    {
+                      "expression": "{value}[2]",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              },
+              "props.params.product2": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "blendName": "{view.custom.Blends}",
+                      "rowNumber": "{this.props.params.rowNumber}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "expression": "{value}[\u0027blendName\u0027][{value}[\u0027rowNumber\u0027]]",
+                      "type": "expression"
+                    },
+                    {
+                      "expression": "{value}[3]",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              },
+              "props.params.product2Percent": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "blendName": "{view.custom.Blends}",
+                      "rowNumber": "{this.props.params.rowNumber}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "expression": "{value}[\u0027blendName\u0027][{value}[\u0027rowNumber\u0027]]",
+                      "type": "expression"
+                    },
+                    {
+                      "expression": "{value}[4]",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              }
+            },
+            "props": {
+              "params": {
+                "rowNumber": 13
+              },
+              "path": "prolec-global-v1/Labels/blendsListItems"
+            },
+            "type": "ia.display.view"
+          },
+          {
+            "meta": {
+              "name": "blendsListItems_13"
+            },
+            "position": {
+              "basis": "5%"
+            },
+            "propConfig": {
+              "custom.blendsList": {
+                "binding": {
+                  "config": {
+                    "expression": "now(60000)"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\tblends \u003d v1.utils.Blends.blends_list()\n\treturn blends",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "expr"
+                }
+              },
+              "props.params.blendName": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "blendName": "{view.custom.Blends}",
+                      "rowNumber": "{this.props.params.rowNumber}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "expression": "{value}[\u0027blendName\u0027][{value}[\u0027rowNumber\u0027]]",
+                      "type": "expression"
+                    },
+                    {
+                      "expression": "{value}[0]",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              },
+              "props.params.product1": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "blendName": "{view.custom.Blends}",
+                      "rowNumber": "{this.props.params.rowNumber}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "expression": "{value}[\u0027blendName\u0027][{value}[\u0027rowNumber\u0027]]",
+                      "type": "expression"
+                    },
+                    {
+                      "expression": "{value}[1]",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              },
+              "props.params.product1Percent": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "blendName": "{view.custom.Blends}",
+                      "rowNumber": "{this.props.params.rowNumber}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "expression": "{value}[\u0027blendName\u0027][{value}[\u0027rowNumber\u0027]]",
+                      "type": "expression"
+                    },
+                    {
+                      "expression": "{value}[2]",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              },
+              "props.params.product2": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "blendName": "{view.custom.Blends}",
+                      "rowNumber": "{this.props.params.rowNumber}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "expression": "{value}[\u0027blendName\u0027][{value}[\u0027rowNumber\u0027]]",
+                      "type": "expression"
+                    },
+                    {
+                      "expression": "{value}[3]",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              },
+              "props.params.product2Percent": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "blendName": "{view.custom.Blends}",
+                      "rowNumber": "{this.props.params.rowNumber}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "expression": "{value}[\u0027blendName\u0027][{value}[\u0027rowNumber\u0027]]",
+                      "type": "expression"
+                    },
+                    {
+                      "expression": "{value}[4]",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              }
+            },
+            "props": {
+              "params": {
+                "rowNumber": 14
+              },
+              "path": "prolec-global-v1/Labels/blendsListItems"
+            },
+            "type": "ia.display.view"
+          },
+          {
+            "meta": {
+              "name": "blendsListItems_14"
+            },
+            "position": {
+              "basis": "5%"
+            },
+            "propConfig": {
+              "custom.blendsList": {
+                "binding": {
+                  "config": {
+                    "expression": "now(60000)"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\tblends \u003d v1.utils.Blends.blends_list()\n\treturn blends",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "expr"
+                }
+              },
+              "props.params.blendName": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "blendName": "{view.custom.Blends}",
+                      "rowNumber": "{this.props.params.rowNumber}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "expression": "{value}[\u0027blendName\u0027][{value}[\u0027rowNumber\u0027]]",
+                      "type": "expression"
+                    },
+                    {
+                      "expression": "{value}[0]",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              },
+              "props.params.product1": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "blendName": "{view.custom.Blends}",
+                      "rowNumber": "{this.props.params.rowNumber}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "expression": "{value}[\u0027blendName\u0027][{value}[\u0027rowNumber\u0027]]",
+                      "type": "expression"
+                    },
+                    {
+                      "expression": "{value}[1]",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              },
+              "props.params.product1Percent": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "blendName": "{view.custom.Blends}",
+                      "rowNumber": "{this.props.params.rowNumber}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "expression": "{value}[\u0027blendName\u0027][{value}[\u0027rowNumber\u0027]]",
+                      "type": "expression"
+                    },
+                    {
+                      "expression": "{value}[2]",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              },
+              "props.params.product2": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "blendName": "{view.custom.Blends}",
+                      "rowNumber": "{this.props.params.rowNumber}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "expression": "{value}[\u0027blendName\u0027][{value}[\u0027rowNumber\u0027]]",
+                      "type": "expression"
+                    },
+                    {
+                      "expression": "{value}[3]",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              },
+              "props.params.product2Percent": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "blendName": "{view.custom.Blends}",
+                      "rowNumber": "{this.props.params.rowNumber}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "expression": "{value}[\u0027blendName\u0027][{value}[\u0027rowNumber\u0027]]",
+                      "type": "expression"
+                    },
+                    {
+                      "expression": "{value}[4]",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              }
+            },
+            "props": {
+              "params": {
+                "rowNumber": 15
+              },
+              "path": "prolec-global-v1/Labels/blendsListItems"
+            },
+            "type": "ia.display.view"
+          },
+          {
+            "meta": {
+              "name": "blendsListItems_15"
+            },
+            "position": {
+              "basis": "5%"
+            },
+            "propConfig": {
+              "custom.blendsList": {
+                "binding": {
+                  "config": {
+                    "expression": "now(60000)"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\tblends \u003d v1.utils.Blends.blends_list()\n\treturn blends",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "expr"
+                }
+              },
+              "props.params.blendName": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "blendName": "{view.custom.Blends}",
+                      "rowNumber": "{this.props.params.rowNumber}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "expression": "{value}[\u0027blendName\u0027][{value}[\u0027rowNumber\u0027]]",
+                      "type": "expression"
+                    },
+                    {
+                      "expression": "{value}[0]",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              },
+              "props.params.product1": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "blendName": "{view.custom.Blends}",
+                      "rowNumber": "{this.props.params.rowNumber}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "expression": "{value}[\u0027blendName\u0027][{value}[\u0027rowNumber\u0027]]",
+                      "type": "expression"
+                    },
+                    {
+                      "expression": "{value}[1]",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              },
+              "props.params.product1Percent": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "blendName": "{view.custom.Blends}",
+                      "rowNumber": "{this.props.params.rowNumber}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "expression": "{value}[\u0027blendName\u0027][{value}[\u0027rowNumber\u0027]]",
+                      "type": "expression"
+                    },
+                    {
+                      "expression": "{value}[2]",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              },
+              "props.params.product2": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "blendName": "{view.custom.Blends}",
+                      "rowNumber": "{this.props.params.rowNumber}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "expression": "{value}[\u0027blendName\u0027][{value}[\u0027rowNumber\u0027]]",
+                      "type": "expression"
+                    },
+                    {
+                      "expression": "{value}[3]",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              },
+              "props.params.product2Percent": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "blendName": "{view.custom.Blends}",
+                      "rowNumber": "{this.props.params.rowNumber}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "expression": "{value}[\u0027blendName\u0027][{value}[\u0027rowNumber\u0027]]",
+                      "type": "expression"
+                    },
+                    {
+                      "expression": "{value}[4]",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              }
+            },
+            "props": {
+              "params": {
+                "rowNumber": 16
+              },
+              "path": "prolec-global-v1/Labels/blendsListItems"
+            },
+            "type": "ia.display.view"
+          },
+          {
+            "meta": {
+              "name": "blendsListItems_16"
+            },
+            "position": {
+              "basis": "5%"
+            },
+            "propConfig": {
+              "custom.blendsList": {
+                "binding": {
+                  "config": {
+                    "expression": "now(60000)"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\tblends \u003d v1.utils.Blends.blends_list()\n\treturn blends",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "expr"
+                }
+              },
+              "props.params.blendName": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "blendName": "{view.custom.Blends}",
+                      "rowNumber": "{this.props.params.rowNumber}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "expression": "{value}[\u0027blendName\u0027][{value}[\u0027rowNumber\u0027]]",
+                      "type": "expression"
+                    },
+                    {
+                      "expression": "{value}[0]",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              },
+              "props.params.product1": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "blendName": "{view.custom.Blends}",
+                      "rowNumber": "{this.props.params.rowNumber}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "expression": "{value}[\u0027blendName\u0027][{value}[\u0027rowNumber\u0027]]",
+                      "type": "expression"
+                    },
+                    {
+                      "expression": "{value}[1]",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              },
+              "props.params.product1Percent": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "blendName": "{view.custom.Blends}",
+                      "rowNumber": "{this.props.params.rowNumber}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "expression": "{value}[\u0027blendName\u0027][{value}[\u0027rowNumber\u0027]]",
+                      "type": "expression"
+                    },
+                    {
+                      "expression": "{value}[2]",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              },
+              "props.params.product2": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "blendName": "{view.custom.Blends}",
+                      "rowNumber": "{this.props.params.rowNumber}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "expression": "{value}[\u0027blendName\u0027][{value}[\u0027rowNumber\u0027]]",
+                      "type": "expression"
+                    },
+                    {
+                      "expression": "{value}[3]",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              },
+              "props.params.product2Percent": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "blendName": "{view.custom.Blends}",
+                      "rowNumber": "{this.props.params.rowNumber}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "expression": "{value}[\u0027blendName\u0027][{value}[\u0027rowNumber\u0027]]",
+                      "type": "expression"
+                    },
+                    {
+                      "expression": "{value}[4]",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              }
+            },
+            "props": {
+              "params": {
+                "rowNumber": 17
+              },
+              "path": "prolec-global-v1/Labels/blendsListItems"
+            },
+            "type": "ia.display.view"
+          },
+          {
+            "meta": {
+              "name": "blendsListItems_17"
+            },
+            "position": {
+              "basis": "5%"
+            },
+            "propConfig": {
+              "custom.blendsList": {
+                "binding": {
+                  "config": {
+                    "expression": "now(60000)"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\tblends \u003d v1.utils.Blends.blends_list()\n\treturn blends",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "expr"
+                }
+              },
+              "props.params.blendName": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "blendName": "{view.custom.Blends}",
+                      "rowNumber": "{this.props.params.rowNumber}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "expression": "{value}[\u0027blendName\u0027][{value}[\u0027rowNumber\u0027]]",
+                      "type": "expression"
+                    },
+                    {
+                      "expression": "{value}[0]",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              },
+              "props.params.product1": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "blendName": "{view.custom.Blends}",
+                      "rowNumber": "{this.props.params.rowNumber}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "expression": "{value}[\u0027blendName\u0027][{value}[\u0027rowNumber\u0027]]",
+                      "type": "expression"
+                    },
+                    {
+                      "expression": "{value}[1]",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              },
+              "props.params.product1Percent": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "blendName": "{view.custom.Blends}",
+                      "rowNumber": "{this.props.params.rowNumber}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "expression": "{value}[\u0027blendName\u0027][{value}[\u0027rowNumber\u0027]]",
+                      "type": "expression"
+                    },
+                    {
+                      "expression": "{value}[2]",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              },
+              "props.params.product2": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "blendName": "{view.custom.Blends}",
+                      "rowNumber": "{this.props.params.rowNumber}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "expression": "{value}[\u0027blendName\u0027][{value}[\u0027rowNumber\u0027]]",
+                      "type": "expression"
+                    },
+                    {
+                      "expression": "{value}[3]",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              },
+              "props.params.product2Percent": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "blendName": "{view.custom.Blends}",
+                      "rowNumber": "{this.props.params.rowNumber}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "expression": "{value}[\u0027blendName\u0027][{value}[\u0027rowNumber\u0027]]",
+                      "type": "expression"
+                    },
+                    {
+                      "expression": "{value}[4]",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              }
+            },
+            "props": {
+              "params": {
+                "rowNumber": 18
+              },
+              "path": "prolec-global-v1/Labels/blendsListItems"
+            },
+            "type": "ia.display.view"
+          },
+          {
+            "meta": {
+              "name": "blendsListItems_18"
+            },
+            "position": {
+              "basis": "5%"
+            },
+            "propConfig": {
+              "custom.blendsList": {
+                "binding": {
+                  "config": {
+                    "expression": "now(60000)"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\tblends \u003d v1.utils.Blends.blends_list()\n\treturn blends",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "expr"
+                }
+              },
+              "props.params.blendName": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "blendName": "{view.custom.Blends}",
+                      "rowNumber": "{this.props.params.rowNumber}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "expression": "{value}[\u0027blendName\u0027][{value}[\u0027rowNumber\u0027]]",
+                      "type": "expression"
+                    },
+                    {
+                      "expression": "{value}[0]",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              },
+              "props.params.product1": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "blendName": "{view.custom.Blends}",
+                      "rowNumber": "{this.props.params.rowNumber}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "expression": "{value}[\u0027blendName\u0027][{value}[\u0027rowNumber\u0027]]",
+                      "type": "expression"
+                    },
+                    {
+                      "expression": "{value}[1]",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              },
+              "props.params.product1Percent": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "blendName": "{view.custom.Blends}",
+                      "rowNumber": "{this.props.params.rowNumber}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "expression": "{value}[\u0027blendName\u0027][{value}[\u0027rowNumber\u0027]]",
+                      "type": "expression"
+                    },
+                    {
+                      "expression": "{value}[2]",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              },
+              "props.params.product2": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "blendName": "{view.custom.Blends}",
+                      "rowNumber": "{this.props.params.rowNumber}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "expression": "{value}[\u0027blendName\u0027][{value}[\u0027rowNumber\u0027]]",
+                      "type": "expression"
+                    },
+                    {
+                      "expression": "{value}[3]",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              },
+              "props.params.product2Percent": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "blendName": "{view.custom.Blends}",
+                      "rowNumber": "{this.props.params.rowNumber}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "expression": "{value}[\u0027blendName\u0027][{value}[\u0027rowNumber\u0027]]",
+                      "type": "expression"
+                    },
+                    {
+                      "expression": "{value}[4]",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              }
+            },
+            "props": {
+              "params": {
+                "rowNumber": 19
+              },
+              "path": "prolec-global-v1/Labels/blendsListItems"
+            },
+            "type": "ia.display.view"
+          },
+          {
+            "meta": {
+              "name": "blendsListItems_19"
+            },
+            "position": {
+              "basis": "5%"
+            },
+            "propConfig": {
+              "custom.blendsList": {
+                "binding": {
+                  "config": {
+                    "expression": "now(60000)"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\tblends \u003d v1.utils.Blends.blends_list()\n\treturn blends",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "expr"
+                }
+              },
+              "props.params.blendName": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "blendName": "{view.custom.Blends}",
+                      "rowNumber": "{this.props.params.rowNumber}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "expression": "{value}[\u0027blendName\u0027][{value}[\u0027rowNumber\u0027]]",
+                      "type": "expression"
+                    },
+                    {
+                      "expression": "{value}[0]",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              },
+              "props.params.product1": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "blendName": "{view.custom.Blends}",
+                      "rowNumber": "{this.props.params.rowNumber}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "expression": "{value}[\u0027blendName\u0027][{value}[\u0027rowNumber\u0027]]",
+                      "type": "expression"
+                    },
+                    {
+                      "expression": "{value}[1]",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              },
+              "props.params.product1Percent": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "blendName": "{view.custom.Blends}",
+                      "rowNumber": "{this.props.params.rowNumber}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "expression": "{value}[\u0027blendName\u0027][{value}[\u0027rowNumber\u0027]]",
+                      "type": "expression"
+                    },
+                    {
+                      "expression": "{value}[2]",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              },
+              "props.params.product2": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "blendName": "{view.custom.Blends}",
+                      "rowNumber": "{this.props.params.rowNumber}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "expression": "{value}[\u0027blendName\u0027][{value}[\u0027rowNumber\u0027]]",
+                      "type": "expression"
+                    },
+                    {
+                      "expression": "{value}[3]",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              },
+              "props.params.product2Percent": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "blendName": "{view.custom.Blends}",
+                      "rowNumber": "{this.props.params.rowNumber}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "expression": "{value}[\u0027blendName\u0027][{value}[\u0027rowNumber\u0027]]",
+                      "type": "expression"
+                    },
+                    {
+                      "expression": "{value}[4]",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              }
+            },
+            "props": {
+              "params": {
+                "rowNumber": 20
+              },
+              "path": "prolec-global-v1/Labels/blendsListItems"
+            },
+            "type": "ia.display.view"
+          },
+          {
+            "meta": {
+              "name": "blendsListItems_20"
+            },
+            "position": {
+              "basis": "5%"
+            },
+            "propConfig": {
+              "custom.blendsList": {
+                "binding": {
+                  "config": {
+                    "expression": "now(60000)"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\tblends \u003d v1.utils.Blends.blends_list()\n\treturn blends",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "expr"
+                }
+              },
+              "props.params.blendName": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "blendName": "{view.custom.Blends}",
+                      "rowNumber": "{this.props.params.rowNumber}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "expression": "{value}[\u0027blendName\u0027][{value}[\u0027rowNumber\u0027]]",
+                      "type": "expression"
+                    },
+                    {
+                      "expression": "{value}[0]",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              },
+              "props.params.product1": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "blendName": "{view.custom.Blends}",
+                      "rowNumber": "{this.props.params.rowNumber}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "expression": "{value}[\u0027blendName\u0027][{value}[\u0027rowNumber\u0027]]",
+                      "type": "expression"
+                    },
+                    {
+                      "expression": "{value}[1]",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              },
+              "props.params.product1Percent": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "blendName": "{view.custom.Blends}",
+                      "rowNumber": "{this.props.params.rowNumber}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "expression": "{value}[\u0027blendName\u0027][{value}[\u0027rowNumber\u0027]]",
+                      "type": "expression"
+                    },
+                    {
+                      "expression": "{value}[2]",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              },
+              "props.params.product2": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "blendName": "{view.custom.Blends}",
+                      "rowNumber": "{this.props.params.rowNumber}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "expression": "{value}[\u0027blendName\u0027][{value}[\u0027rowNumber\u0027]]",
+                      "type": "expression"
+                    },
+                    {
+                      "expression": "{value}[3]",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              },
+              "props.params.product2Percent": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "blendName": "{view.custom.Blends}",
+                      "rowNumber": "{this.props.params.rowNumber}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "expression": "{value}[\u0027blendName\u0027][{value}[\u0027rowNumber\u0027]]",
+                      "type": "expression"
+                    },
+                    {
+                      "expression": "{value}[4]",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              }
+            },
+            "props": {
+              "params": {
+                "rowNumber": 21
+              },
+              "path": "prolec-global-v1/Labels/blendsListItems"
+            },
+            "type": "ia.display.view"
+          },
+          {
+            "meta": {
+              "name": "blendsListItems_21"
+            },
+            "position": {
+              "basis": "5%"
+            },
+            "propConfig": {
+              "custom.blendsList": {
+                "binding": {
+                  "config": {
+                    "expression": "now(60000)"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\tblends \u003d v1.utils.Blends.blends_list()\n\treturn blends",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "expr"
+                }
+              },
+              "props.params.blendName": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "blendName": "{view.custom.Blends}",
+                      "rowNumber": "{this.props.params.rowNumber}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "expression": "{value}[\u0027blendName\u0027][{value}[\u0027rowNumber\u0027]]",
+                      "type": "expression"
+                    },
+                    {
+                      "expression": "{value}[0]",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              },
+              "props.params.product1": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "blendName": "{view.custom.Blends}",
+                      "rowNumber": "{this.props.params.rowNumber}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "expression": "{value}[\u0027blendName\u0027][{value}[\u0027rowNumber\u0027]]",
+                      "type": "expression"
+                    },
+                    {
+                      "expression": "{value}[1]",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              },
+              "props.params.product1Percent": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "blendName": "{view.custom.Blends}",
+                      "rowNumber": "{this.props.params.rowNumber}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "expression": "{value}[\u0027blendName\u0027][{value}[\u0027rowNumber\u0027]]",
+                      "type": "expression"
+                    },
+                    {
+                      "expression": "{value}[2]",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              },
+              "props.params.product2": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "blendName": "{view.custom.Blends}",
+                      "rowNumber": "{this.props.params.rowNumber}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "expression": "{value}[\u0027blendName\u0027][{value}[\u0027rowNumber\u0027]]",
+                      "type": "expression"
+                    },
+                    {
+                      "expression": "{value}[3]",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              },
+              "props.params.product2Percent": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "blendName": "{view.custom.Blends}",
+                      "rowNumber": "{this.props.params.rowNumber}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "expression": "{value}[\u0027blendName\u0027][{value}[\u0027rowNumber\u0027]]",
+                      "type": "expression"
+                    },
+                    {
+                      "expression": "{value}[4]",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              }
+            },
+            "props": {
+              "params": {
+                "rowNumber": 22
+              },
+              "path": "prolec-global-v1/Labels/blendsListItems"
+            },
+            "type": "ia.display.view"
+          }
+        ],
+        "meta": {
+          "name": "FlexContainer-blends"
+        },
+        "position": {
+          "basis": "92%"
+        },
+        "props": {
+          "direction": "column"
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column"
+    },
+    "type": "ia.container.flex"
+  }
+}

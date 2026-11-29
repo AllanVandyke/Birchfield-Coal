@@ -1,0 +1,21 @@
+[
+  {
+    "name": "TDSValve",
+    "parameters": {
+      "Description": {
+        "dataType": "String",
+        "value": "TDS Valve"
+      },
+      "cfgTagPath": {
+        "dataType": "String",
+        "value": "N20:116"
+      },
+      "popupTemplate": {
+        "dataType": "String",
+        "value": "popup-valve-control"
+      }
+    },
+    "tagType": "UdtInstance",
+    "typeId": "Batching/DerivedUDTs/ValveDigital"
+  }
+]

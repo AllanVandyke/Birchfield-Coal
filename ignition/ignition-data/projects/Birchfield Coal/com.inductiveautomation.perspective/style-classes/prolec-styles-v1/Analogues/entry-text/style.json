@@ -1,0 +1,9 @@
+{
+  "base": {
+    "style": {
+      "color": "var(--entry-txt-colour-analogue)",
+      "fontSize": "var(--text-entry-popup)",
+      "fontWeight": "bold"
+    }
+  }
+}

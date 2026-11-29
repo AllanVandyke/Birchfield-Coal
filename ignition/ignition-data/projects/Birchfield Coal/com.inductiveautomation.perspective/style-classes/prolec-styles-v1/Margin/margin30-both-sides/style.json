@@ -1,0 +1,8 @@
+{
+  "base": {
+    "style": {
+      "marginLeft": "var(--margin-30)",
+      "marginRight": "var(--margin-30)"
+    }
+  }
+}

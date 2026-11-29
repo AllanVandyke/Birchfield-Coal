@@ -1,0 +1,98 @@
+{
+  "custom": {},
+  "params": {
+    "buttonClass": "exchange/keypad/button",
+    "buttonText": 0,
+    "textClass": "exchange/keypad/button-text"
+  },
+  "propConfig": {
+    "params.buttonClass": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.buttonText": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.style.button_style": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.style.text_style": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.textClass": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 50,
+      "width": 50
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "events": {
+          "component": {
+            "onActionPerformed": {
+              "config": {
+                "script": "\tsystem.perspective.sendMessage(\u0027buttonPressed\u0027, payload\u003d{\u0027value\u0027:self.props.text}, scope\u003d\u0027page\u0027)"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "Button"
+        },
+        "position": {
+          "basis": "50px",
+          "grow": 1
+        },
+        "propConfig": {
+          "props.style.classes": {
+            "binding": {
+              "config": {
+                "path": "view.params.buttonClass"
+              },
+              "type": "property"
+            }
+          },
+          "props.text": {
+            "binding": {
+              "config": {
+                "path": "view.params.buttonText"
+              },
+              "type": "property"
+            }
+          },
+          "props.textStyle.classes": {
+            "binding": {
+              "config": {
+                "path": "view.params.textClass"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "style": {},
+          "textStyle": {}
+        },
+        "type": "ia.input.button"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column"
+    },
+    "type": "ia.container.flex"
+  }
+}

@@ -1,0 +1,442 @@
+[
+  {
+    "name": "DigIn00",
+    "parameters": {
+      "Description": {
+        "dataType": "String",
+        "value": "Spare"
+      },
+      "cfgTagPath": {
+        "dataType": "String",
+        "value": "B100:0/0"
+      }
+    },
+    "tagType": "UdtInstance",
+    "typeId": "Batching/DerivedUDTs/DigitalInput",
+    "tags": [
+      {
+        "alarmEvalEnabled": false,
+        "name": "value",
+        "tagType": "AtomicTag"
+      }
+    ]
+  },
+  {
+    "name": "DigIn01",
+    "parameters": {
+      "Description": {
+        "dataType": "String",
+        "value": "Spare"
+      },
+      "cfgTagPath": {
+        "dataType": "String",
+        "value": "B100:0/1"
+      }
+    },
+    "tagType": "UdtInstance",
+    "typeId": "Batching/DerivedUDTs/DigitalInput",
+    "tags": [
+      {
+        "alarmEvalEnabled": false,
+        "name": "value",
+        "tagType": "AtomicTag"
+      }
+    ]
+  },
+  {
+    "name": "DigIn02",
+    "parameters": {
+      "Description": {
+        "dataType": "String",
+        "value": "Spare"
+      },
+      "cfgTagPath": {
+        "dataType": "String",
+        "value": "B100:0/2"
+      }
+    },
+    "tagType": "UdtInstance",
+    "typeId": "Batching/DerivedUDTs/DigitalInput",
+    "tags": [
+      {
+        "alarmEvalEnabled": false,
+        "name": "value",
+        "tagType": "AtomicTag"
+      }
+    ]
+  },
+  {
+    "name": "DigIn03",
+    "parameters": {
+      "Description": {
+        "dataType": "String",
+        "value": "Spare"
+      },
+      "cfgTagPath": {
+        "dataType": "String",
+        "value": "B100:0/3"
+      }
+    },
+    "tagType": "UdtInstance",
+    "typeId": "Batching/DerivedUDTs/DigitalInput",
+    "tags": [
+      {
+        "alarmEvalEnabled": false,
+        "name": "value",
+        "tagType": "AtomicTag"
+      }
+    ]
+  },
+  {
+    "name": "DigIn04",
+    "parameters": {
+      "Description": {
+        "dataType": "String",
+        "value": "Conveyor 1 VSD Run Confirm"
+      },
+      "cfgTagPath": {
+        "dataType": "String",
+        "value": "B100:0/4"
+      }
+    },
+    "tagType": "UdtInstance",
+    "typeId": "Batching/DerivedUDTs/DigitalInput",
+    "tags": [
+      {
+        "alarmEvalEnabled": false,
+        "name": "value",
+        "tagType": "AtomicTag"
+      }
+    ]
+  },
+  {
+    "name": "DigIn05",
+    "parameters": {
+      "Description": {
+        "dataType": "String",
+        "value": "Conveyor 2 VSD Run Confirm"
+      },
+      "cfgTagPath": {
+        "dataType": "String",
+        "value": "B100:0/5"
+      }
+    },
+    "tagType": "UdtInstance",
+    "typeId": "Batching/DerivedUDTs/DigitalInput",
+    "tags": [
+      {
+        "alarmEvalEnabled": false,
+        "name": "value",
+        "tagType": "AtomicTag"
+      }
+    ]
+  },
+  {
+    "name": "DigIn06",
+    "parameters": {
+      "Description": {
+        "dataType": "String",
+        "value": "Conveyor 3 VSD Run Confirm"
+      },
+      "cfgTagPath": {
+        "dataType": "String",
+        "value": "B100:0/6"
+      }
+    },
+    "tagType": "UdtInstance",
+    "typeId": "Batching/DerivedUDTs/DigitalInput",
+    "tags": [
+      {
+        "alarmEvalEnabled": false,
+        "name": "value",
+        "tagType": "AtomicTag"
+      }
+    ]
+  },
+  {
+    "name": "DigIn07",
+    "parameters": {
+      "Description": {
+        "dataType": "String",
+        "value": "Conveyor 4 VSD Run Confirm"
+      },
+      "cfgTagPath": {
+        "dataType": "String",
+        "value": "B100:0/7"
+      }
+    },
+    "tagType": "UdtInstance",
+    "typeId": "Batching/DerivedUDTs/DigitalInput",
+    "tags": [
+      {
+        "alarmEvalEnabled": false,
+        "name": "value",
+        "tagType": "AtomicTag"
+      }
+    ]
+  },
+  {
+    "name": "DigIn08",
+    "parameters": {
+      "Description": {
+        "dataType": "String",
+        "value": "Conveyor 5 VSD Run Confirm"
+      },
+      "cfgTagPath": {
+        "dataType": "String",
+        "value": "B100:0/8"
+      }
+    },
+    "tagType": "UdtInstance",
+    "typeId": "Batching/DerivedUDTs/DigitalInput",
+    "tags": [
+      {
+        "alarmEvalEnabled": false,
+        "name": "value",
+        "tagType": "AtomicTag"
+      }
+    ]
+  },
+  {
+    "name": "DigIn09",
+    "parameters": {
+      "Description": {
+        "dataType": "String",
+        "value": "Conveyor 6 VSD Run Confirm"
+      },
+      "cfgTagPath": {
+        "dataType": "String",
+        "value": "B100:0/9"
+      }
+    },
+    "tagType": "UdtInstance",
+    "typeId": "Batching/DerivedUDTs/DigitalInput",
+    "tags": [
+      {
+        "alarmEvalEnabled": false,
+        "name": "value",
+        "tagType": "AtomicTag"
+      }
+    ]
+  },
+  {
+    "name": "DigIn10",
+    "parameters": {
+      "Description": {
+        "dataType": "String",
+        "value": "Spare"
+      },
+      "cfgTagPath": {
+        "dataType": "String",
+        "value": "B100:0/10"
+      }
+    },
+    "tagType": "UdtInstance",
+    "typeId": "Batching/DerivedUDTs/DigitalInput",
+    "tags": [
+      {
+        "alarmEvalEnabled": false,
+        "name": "value",
+        "tagType": "AtomicTag"
+      }
+    ]
+  },
+  {
+    "name": "DigIn11",
+    "parameters": {
+      "Description": {
+        "dataType": "String",
+        "value": "Spare"
+      },
+      "cfgTagPath": {
+        "dataType": "String",
+        "value": "B100:0/11"
+      }
+    },
+    "tagType": "UdtInstance",
+    "typeId": "Batching/DerivedUDTs/DigitalInput",
+    "tags": [
+      {
+        "alarmEvalEnabled": false,
+        "name": "value",
+        "tagType": "AtomicTag"
+      }
+    ]
+  },
+  {
+    "name": "DigIn12",
+    "parameters": {
+      "Description": {
+        "dataType": "String",
+        "value": "Spare"
+      },
+      "cfgTagPath": {
+        "dataType": "String",
+        "value": "B100:0/12"
+      }
+    },
+    "tagType": "UdtInstance",
+    "typeId": "Batching/DerivedUDTs/DigitalInput",
+    "tags": [
+      {
+        "alarmEvalEnabled": false,
+        "name": "value",
+        "tagType": "AtomicTag"
+      }
+    ]
+  },
+  {
+    "name": "DigIn13",
+    "parameters": {
+      "Description": {
+        "dataType": "String",
+        "value": "Spare"
+      },
+      "cfgTagPath": {
+        "dataType": "String",
+        "value": "B100:0/13"
+      }
+    },
+    "tagType": "UdtInstance",
+    "typeId": "Batching/DerivedUDTs/DigitalInput",
+    "tags": [
+      {
+        "alarmEvalEnabled": false,
+        "name": "value",
+        "tagType": "AtomicTag"
+      }
+    ]
+  },
+  {
+    "name": "DigIn14",
+    "parameters": {
+      "Description": {
+        "dataType": "String",
+        "value": "Spare"
+      },
+      "cfgTagPath": {
+        "dataType": "String",
+        "value": "B100:0/14"
+      }
+    },
+    "tagType": "UdtInstance",
+    "typeId": "Batching/DerivedUDTs/DigitalInput",
+    "tags": [
+      {
+        "alarmEvalEnabled": false,
+        "name": "value",
+        "tagType": "AtomicTag"
+      }
+    ]
+  },
+  {
+    "name": "DigIn15",
+    "parameters": {
+      "Description": {
+        "dataType": "String",
+        "value": "Spare"
+      },
+      "cfgTagPath": {
+        "dataType": "String",
+        "value": "B100:0/15"
+      }
+    },
+    "tagType": "UdtInstance",
+    "typeId": "Batching/DerivedUDTs/DigitalInput",
+    "tags": [
+      {
+        "alarmEvalEnabled": false,
+        "name": "value",
+        "tagType": "AtomicTag"
+      }
+    ]
+  },
+  {
+    "name": "DigIn16",
+    "parameters": {
+      "Description": {
+        "dataType": "String",
+        "value": "Spare"
+      },
+      "cfgTagPath": {
+        "dataType": "String",
+        "value": "B100:0/16"
+      }
+    },
+    "tagType": "UdtInstance",
+    "typeId": "Batching/DerivedUDTs/DigitalInput",
+    "tags": [
+      {
+        "alarmEvalEnabled": false,
+        "name": "value",
+        "tagType": "AtomicTag"
+      }
+    ]
+  },
+  {
+    "name": "DigIn17",
+    "parameters": {
+      "Description": {
+        "dataType": "String",
+        "value": "Spare"
+      },
+      "cfgTagPath": {
+        "dataType": "String",
+        "value": "B100:0/17"
+      }
+    },
+    "tagType": "UdtInstance",
+    "typeId": "Batching/DerivedUDTs/DigitalInput",
+    "tags": [
+      {
+        "alarmEvalEnabled": false,
+        "name": "value",
+        "tagType": "AtomicTag"
+      }
+    ]
+  },
+  {
+    "name": "DigIn18",
+    "parameters": {
+      "Description": {
+        "dataType": "String",
+        "value": "Spare"
+      },
+      "cfgTagPath": {
+        "dataType": "String",
+        "value": "B100:0/18"
+      }
+    },
+    "tagType": "UdtInstance",
+    "typeId": "Batching/DerivedUDTs/DigitalInput",
+    "tags": [
+      {
+        "alarmEvalEnabled": false,
+        "name": "value",
+        "tagType": "AtomicTag"
+      }
+    ]
+  },
+  {
+    "name": "DigIn19",
+    "parameters": {
+      "Description": {
+        "dataType": "String",
+        "value": "Spare"
+      },
+      "cfgTagPath": {
+        "dataType": "String",
+        "value": "B100:0/19"
+      }
+    },
+    "tagType": "UdtInstance",
+    "typeId": "Batching/DerivedUDTs/DigitalInput",
+    "tags": [
+      {
+        "alarmEvalEnabled": false,
+        "name": "value",
+        "tagType": "AtomicTag"
+      }
+    ]
+  }
+]

@@ -1,0 +1,19 @@
+{
+  "profile": {
+    "browsePath": "",
+    "type": "MicroLogix"
+  },
+  "settings": {
+    "advanced": {
+      "browseCacheTimeout": 240000,
+      "disableProcessorBrowse": false,
+      "useZeroTnsConnections": false
+    },
+    "connectivity": {
+      "hostname": "192.168.1.41",
+      "localAddress": "",
+      "path": "",
+      "timeout": 2000
+    }
+  }
+}

@@ -1,0 +1,203 @@
+{
+  "custom": {},
+  "params": {
+    "visibilityTagPath": "[edge]_Prolec/Testing/Memory/Boolean"
+  },
+  "propConfig": {
+    "params.visibilityTagPath": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 150,
+      "width": 150
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "HeartBeat"
+        },
+        "position": {
+          "basis": "75%"
+        },
+        "propConfig": {
+          "position.display": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "indirect",
+                "references": {
+                  "visibilityTagPath": "{view.params.visibilityTagPath}"
+                },
+                "tagPath": "{visibilityTagPath}"
+              },
+              "transforms": [
+                {
+                  "expression": "try(\r\nif({value}, True, False),\r\nTrue)",
+                  "type": "expression"
+                }
+              ],
+              "type": "tag"
+            }
+          }
+        },
+        "props": {
+          "elements": [
+            {
+              "id": "defs1",
+              "name": "defs1",
+              "type": "defs"
+            },
+            {
+              "elements": [
+                {
+                  "elements": [
+                    {
+                      "d": "m 219.16344,417.26974 c -0.3986,0.01 -0.79435,0.16733 -1.09986,0.47283 -0.60842,0.60842 -0.63027,1.57467 -0.0656,2.20881 l -0.002,0.002 0.0676,0.0676 2.1432,2.14319 0.0676,0.0676 2.14319,-2.14319 c 0.6311,-0.6311 0.6311,-1.64726 0,-2.27836 -0.58588,-0.58588 -1.50361,-0.62786 -2.13704,-0.12594 -0.317,-0.28604 -0.71847,-0.42418 -1.11707,-0.41445 z",
+                      "fill": {
+                        "opacity": "1",
+                        "paint": "#ff2a2a"
+                      },
+                      "id": "rect2",
+                      "name": "rect2",
+                      "stroke": {
+                        "dasharray": "none",
+                        "opacity": "1",
+                        "paint": "transparent",
+                        "width": "0.000731884"
+                      },
+                      "type": "path"
+                    }
+                  ],
+                  "id": "g398",
+                  "name": "g398",
+                  "transform": "matrix(18.075491,0,0,18.075491,-3867.4893,-7346.7493)",
+                  "type": "group"
+                }
+              ],
+              "id": "layer1",
+              "name": "layer1",
+              "transform": "translate(-65.561488,-195.59908)",
+              "type": "group"
+            }
+          ],
+          "style": {
+            "alignSelf": "center",
+            "classes": "heartBeat",
+            "marginTop": "15%",
+            "overflow": "hidden"
+          },
+          "viewBox": "0 0 95.811577 89.698183"
+        },
+        "type": "ia.shapes.svg"
+      },
+      {
+        "meta": {
+          "name": "HeartBeatBroken"
+        },
+        "position": {
+          "basis": "80%"
+        },
+        "propConfig": {
+          "position.display": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "indirect",
+                "references": {
+                  "visibilityTagPath": "{view.params.visibilityTagPath}"
+                },
+                "tagPath": "{visibilityTagPath}"
+              },
+              "transforms": [
+                {
+                  "expression": "try(\r\nif({value}, False, True),\r\nFalse)",
+                  "type": "expression"
+                }
+              ],
+              "type": "tag"
+            }
+          }
+        },
+        "props": {
+          "elements": [
+            {
+              "id": "defs1",
+              "name": "defs1",
+              "type": "defs"
+            },
+            {
+              "elements": [
+                {
+                  "elements": [
+                    {
+                      "d": "m 219.16344,417.26974 c -0.3986,0.01 -0.79435,0.16733 -1.09986,0.47283 -0.60842,0.60842 -0.63027,1.57467 -0.0656,2.20881 l -0.002,0.002 0.0676,0.0676 2.1432,2.14319 0.0676,0.0676 2.14319,-2.14319 c 0.6311,-0.6311 0.6311,-1.64726 0,-2.27836 -0.58588,-0.58588 -1.50361,-0.62786 -2.13704,-0.12594 -0.317,-0.28604 -0.71847,-0.42418 -1.11707,-0.41445 z",
+                      "fill": {
+                        "opacity": "1",
+                        "paint": "#b03c4e"
+                      },
+                      "id": "rect2",
+                      "name": "rect2",
+                      "stroke": {
+                        "dasharray": "none",
+                        "opacity": "1",
+                        "paint": "transparent",
+                        "width": "0.000731884"
+                      },
+                      "type": "path"
+                    },
+                    {
+                      "d": "m 219.60211,416.97865 0.30913,1.87442 0.50848,-0.2987 0.41991,2.68794 v -3.30397 l -0.70565,0.37609 -0.12541,-1.34054 z",
+                      "fill": {
+                        "opacity": "1",
+                        "paint": "#ffffff"
+                      },
+                      "id": "path1",
+                      "name": "path1",
+                      "stroke": {
+                        "opacity": "1",
+                        "paint": "transparent",
+                        "width": "0.000731884"
+                      },
+                      "type": "path"
+                    }
+                  ],
+                  "id": "g1",
+                  "name": "g1",
+                  "stroke": {
+                    "paint": "transparent"
+                  },
+                  "transform": "matrix(18.075491,0,0,18.075491,-3867.4893,-7346.7493)",
+                  "type": "group"
+                }
+              ],
+              "id": "layer1",
+              "name": "layer1",
+              "transform": "translate(-65.561488,-190.2585)",
+              "type": "group"
+            }
+          ],
+          "style": {
+            "marginTop": "10%"
+          },
+          "viewBox": "0 0 95.811577 95.038765"
+        },
+        "type": "ia.shapes.svg"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "overflow": "hidden"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

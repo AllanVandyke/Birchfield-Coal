@@ -1,0 +1,92 @@
+{
+  "custom": {},
+  "params": {
+    "UDTpath": "[edge]_Prolec/Testing/UDT/TestLabel"
+  },
+  "propConfig": {
+    "params.UDTpath": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 35,
+      "width": 200
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Label"
+        },
+        "position": {
+          "basis": "100%"
+        },
+        "propConfig": {
+          "props.style.classes": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "indirect",
+                "references": {
+                  "UDTpath": "{view.params.UDTpath}"
+                },
+                "tagPath": "{UDTpath}/StatusNumber"
+              },
+              "transforms": [
+                {
+                  "fallback": "prolec-styles-v1/Labels/raised-box prolec-styles-v1/Status/badQuality",
+                  "inputType": "scalar",
+                  "mappings": [
+                    {
+                      "input": 0,
+                      "output": "prolec-styles-v1/Labels/raised-box prolec-styles-v1/Status/active"
+                    },
+                    {
+                      "input": 1,
+                      "output": "prolec-styles-v1/Labels/raised-box prolec-styles-v1/Status/fault"
+                    }
+                  ],
+                  "outputType": "style-list",
+                  "type": "map"
+                }
+              ],
+              "type": "tag"
+            }
+          },
+          "props.text": {
+            "binding": {
+              "config": {
+                "struct": {
+                  "DataSet": "tag({view.params.UDTpath}+\"/LabelText\")",
+                  "StatusNumber": "tag({view.params.UDTpath}+\"/StatusNumber\")"
+                },
+                "waitOnAll": true
+              },
+              "transforms": [
+                {
+                  "expression": "lookup({value}[\"DataSet\"], {value}[\"StatusNumber\"], \"BAD\")",
+                  "type": "expression"
+                }
+              ],
+              "type": "expr-struct"
+            }
+          }
+        },
+        "props": {
+          "style": {}
+        },
+        "type": "ia.display.label"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column"
+    },
+    "type": "ia.container.flex"
+  }
+}

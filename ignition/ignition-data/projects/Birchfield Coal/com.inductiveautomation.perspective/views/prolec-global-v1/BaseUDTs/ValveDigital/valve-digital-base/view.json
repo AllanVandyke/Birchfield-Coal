@@ -1,0 +1,199 @@
+{
+  "custom": {},
+  "params": {
+    "UDT": {
+      "Alarming": {
+        "CriticalAlarm": false,
+        "LowAlarm": false,
+        "UnacknowledgedAlarm": false,
+        "WarningAlarm": false
+      },
+      "Faulted": false,
+      "Interlocked": false,
+      "Manual": false,
+      "OpenAuto": false,
+      "OpenManual": false,
+      "Opened": false,
+      "Reset": false,
+      "State": 0,
+      "_Meta": {
+        "Description": "Valve Control",
+        "Role": "",
+        "ignTagPath": "_Prolec/Testing/UDT/ValveDigital/_Meta",
+        "plcTagPath": null
+      }
+    },
+    "direction": true
+  },
+  "propConfig": {
+    "params.UDT": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.direction": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 45,
+      "width": 45
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Label"
+        },
+        "position": {
+          "height": 0.7778,
+          "width": 0.7778,
+          "x": 0.1,
+          "y": 0.1
+        },
+        "propConfig": {
+          "props.style.classes": {
+            "binding": {
+              "config": {
+                "expression": "{view.params.UDT.State}"
+              },
+              "transforms": [
+                {
+                  "fallback": "prolec-styles-v1/HMI/hmi-inactive",
+                  "inputType": "scalar",
+                  "mappings": [
+                    {
+                      "input": 1,
+                      "output": "prolec-styles-v1/HMI/hmi-active"
+                    },
+                    {
+                      "input": 2,
+                      "output": "prolec-styles-v1/HMI/hmi-fault"
+                    }
+                  ],
+                  "outputType": "style-list",
+                  "type": "map"
+                }
+              ],
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "style": {}
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "Horizontal"
+        },
+        "position": {
+          "height": 0.0222,
+          "rotate": {
+            "anchor": "0%"
+          },
+          "width": 0.7333,
+          "x": 0.1222,
+          "y": 0.4667
+        },
+        "propConfig": {
+          "meta.visible": {
+            "binding": {
+              "config": {
+                "expression": "if({view.params.UDT.Opened},\r\n\t(if({view.params.direction},true,false)),\r\n\t\t(if({view.params.direction},false,true)))"
+              },
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "backgroundColor": "#000000"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "Vertical"
+        },
+        "position": {
+          "height": 0.7333,
+          "rotate": {
+            "anchor": "0%"
+          },
+          "width": 0.0222,
+          "x": 0.4889,
+          "y": 0.1222
+        },
+        "propConfig": {
+          "meta.visible": {
+            "binding": {
+              "config": {
+                "expression": "if({view.params.UDT.Opened},\r\n\t(if({view.params.direction},false,true)),\r\n\t\t(if({view.params.direction},true,false)))"
+              },
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "backgroundColor": "#000000"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "Manual"
+        },
+        "position": {
+          "height": 0.3333,
+          "width": 0.3333,
+          "x": 0.6222,
+          "y": 0.6
+        },
+        "propConfig": {
+          "meta.visible": {
+            "binding": {
+              "config": {
+                "expression": "{view.params.UDT.Manual}"
+              },
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "color": "#FFFFFF",
+          "path": "material/pan_tool",
+          "style": {
+            "stroke": "#000000 ",
+            "strokeWidth": 0.8
+          }
+        },
+        "type": "ia.display.icon"
+      }
+    ],
+    "events": {
+      "dom": {
+        "onClick": {
+          "config": {
+            "script": "\tsystem.perspective.openPopup(\n\t\tid\u003d\u0027popup-valve-digital\u0027,\n\t\tview\u003d\u0027prolec-global-v1/Popups/popup-valve-digital\u0027,\n\t\tparams\u003d{\n\t\t\t\"tagPath\": self.view.params.UDT._ignTagPath\n\t\t},\n\t\ttitle\u003d\u0027\u0027,\n\t\tdraggable\u003dFalse,\n\t\tresizable\u003dFalse,\n\t\tmodal\u003dFalse,\n\t\tshowCloseIcon\u003dFalse,\n\t)\t\t"
+          },
+          "scope": "G",
+          "type": "script"
+        }
+      }
+    },
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "mode": "percent"
+    },
+    "type": "ia.container.coord"
+  }
+}

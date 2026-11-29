@@ -1,0 +1,15 @@
+{
+  "base": {
+    "style": {
+      "backgroundColor": "var(--normal)",
+      "borderColor": "var(--fault)",
+      "borderStyle": "solid",
+      "borderWidth": "3px",
+      "color": "var(--font-colour-label)",
+      "fontFamily": "var(--font-label)",
+      "fontSize": "var(--font-size-alarm)",
+      "fontWeight": "bold",
+      "textAlign": "center"
+    }
+  }
+}

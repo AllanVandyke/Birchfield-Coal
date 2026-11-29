@@ -1,0 +1,20 @@
+{
+  "scope": "A",
+  "version": 1,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "disk_green.png"
+  ],
+  "attributes": {
+    "width": 16,
+    "format": "PNG",
+    "lastModification": {
+      "actor": "8.3-migration",
+      "timestamp": "2026-03-30T23:45:23Z"
+    },
+    "size": 247,
+    "lastModificationSignature": "764af54509547a62236b66a1d5f7fd57356875bbcb003473d7dba0f4daf0d8a9",
+    "height": 16
+  }
+}

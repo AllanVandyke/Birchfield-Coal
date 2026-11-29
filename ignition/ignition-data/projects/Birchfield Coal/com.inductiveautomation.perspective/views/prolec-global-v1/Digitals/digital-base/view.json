@@ -1,0 +1,68 @@
+{
+  "custom": {},
+  "params": {
+    "Active": false,
+    "Faulted": false,
+    "LoAlarm": false,
+    "Warning": false
+  },
+  "propConfig": {
+    "params.Active": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.Faulted": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.LoAlarm": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.Warning": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 35,
+      "width": 35
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Label"
+        },
+        "position": {
+          "grow": 1
+        },
+        "propConfig": {
+          "props.style.classes": {
+            "binding": {
+              "config": {
+                "expression": "try(if({view.params.Faulted},\u0027prolec-styles-v1/Digitals/fault\u0027,\r\n\t\tif({view.params.Warning},\u0027prolec-styles-v1/Digitals/warning\u0027,\r\n\t\t\tif({view.params.LoAlarm},\u0027prolec-styles-v1/Digitals/lo-alarm\u0027,\r\n\t\t\t\tif({view.params.Active},\u0027prolec-styles-v1/Digitals/on\u0027,\r\n\t\t\t\t\t\u0027prolec-styles-v1/Digitals/off\u0027)))),\r\n\t\u0027prolec-styles-v1/Digitals/off\u0027)"
+              },
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "aspect-ratio": "1/1"
+          }
+        },
+        "type": "ia.display.label"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column"
+    },
+    "type": "ia.container.flex"
+  }
+}

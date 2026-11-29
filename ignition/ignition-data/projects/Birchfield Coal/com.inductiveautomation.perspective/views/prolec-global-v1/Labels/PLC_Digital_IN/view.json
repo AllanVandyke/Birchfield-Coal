@@ -1,0 +1,120 @@
+{
+  "custom": {},
+  "params": {
+    "digitalPointTagPath": "[edge]_Prolec/Testing/Memory/Test_PLC_DigIn",
+    "textAlign": "left"
+  },
+  "propConfig": {
+    "params.digitalPointTagPath": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.textAlign": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 45,
+      "width": 450
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "NormalLabelLeft"
+        },
+        "position": {
+          "basis": "92%",
+          "grow": 1
+        },
+        "propConfig": {
+          "props.params.text": {
+            "binding": {
+              "config": {
+                "struct": {
+                  "description": "tag({view.params.digitalPointTagPath}+\u0027/parameters.description\u0027)",
+                  "slotNo": "tag({view.params.digitalPointTagPath}+\u0027/parameters.cfgSlotNum\u0027)"
+                },
+                "waitOnAll": true
+              },
+              "transforms": [
+                {
+                  "expression": "{value}[\u0027slotNo\u0027] + \u0027  \u0027 + {value}[\u0027description\u0027]",
+                  "type": "expression"
+                }
+              ],
+              "type": "expr-struct"
+            }
+          },
+          "props.params.textAlign": {
+            "binding": {
+              "config": {
+                "path": "view.params.textAlign"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "path": "prolec-global-v1/Labels/NormalLabelGeneric16",
+          "style": {
+            "marginRight": "3%"
+          }
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "Label"
+        },
+        "position": {
+          "basis": "8%",
+          "grow": 1
+        },
+        "propConfig": {
+          "props.style.classes": {
+            "binding": {
+              "config": {
+                "expression": "tag({view.params.digitalPointTagPath} + \u0027/value\u0027)\r\n"
+              },
+              "transforms": [
+                {
+                  "fallback": "prolec-styles-v1/Labels/PLC-Indicator-Off",
+                  "inputType": "scalar",
+                  "mappings": [
+                    {
+                      "input": true,
+                      "output": "prolec-styles-v1/Labels/PLC-Indicator-On"
+                    }
+                  ],
+                  "outputType": "style-list",
+                  "type": "map"
+                }
+              ],
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "style": {}
+        },
+        "type": "ia.display.label"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "style": {
+        "classes": "prolec-styles-v1/Margin/margin1-all-sides",
+        "marginLeft": "2%",
+        "marginRight": "2%",
+        "overflow": "hidden"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

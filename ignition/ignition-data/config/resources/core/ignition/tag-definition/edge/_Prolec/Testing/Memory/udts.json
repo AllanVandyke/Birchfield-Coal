@@ -1,0 +1,160 @@
+[
+  {
+    "name": "FakeDigitalOutput",
+    "tagType": "UdtInstance",
+    "typeId": "Batching/DerivedUDTs/DigitalOutput"
+  },
+  {
+    "name": "New Instance",
+    "parameters": {
+      "cfgSlotNum": {
+        "dataType": "String",
+        "value": "Slot 02:04"
+      }
+    },
+    "tagType": "UdtInstance",
+    "typeId": "_v1/BaseUDTs/DigitalInput"
+  },
+  {
+    "name": "Test_PLC_DigIn",
+    "parameters": {
+      "Description": {
+        "dataType": "String",
+        "value": "Fake Digital Input"
+      },
+      "cfgSlotNum": {
+        "dataType": "String",
+        "value": "I: 0/0"
+      }
+    },
+    "tagType": "UdtInstance",
+    "typeId": "Batching/DerivedUDTs/DigitalInput",
+    "tags": [
+      {
+        "executionMode": "FixedRate",
+        "expression": "if({[~]Sim/1SecFlash}\u003d1,true,false)",
+        "name": "value",
+        "opcItemPath": "ns\u003d1;s\u003d[PROLEC_PLC_SIM]Random/RandomBoolean1",
+        "opcServer": "Ignition OPC UA Server",
+        "sourceTagPath": "[~]Sim/1SecFlash",
+        "tagGroup": "Default",
+        "tagType": "AtomicTag",
+        "value": true,
+        "valueSource": "opc"
+      }
+    ]
+  },
+  {
+    "name": "Test_PLC_DigIn 1",
+    "parameters": {
+      "Description": {
+        "dataType": "String",
+        "value": "Another Fake Digital Input"
+      },
+      "cfgSlotNum": {
+        "dataType": "String",
+        "value": "I: 0/1"
+      }
+    },
+    "tagType": "UdtInstance",
+    "typeId": "Batching/DerivedUDTs/DigitalInput",
+    "tags": [
+      {
+        "executionMode": "EventDriven",
+        "expression": "!{[.]../Test_PLC_DigIn/value}",
+        "name": "value",
+        "opcItemPath": "ns\u003d1;s\u003d[PROLEC_PLC_SIM]Random/RandomBoolean2",
+        "opcServer": "Ignition OPC UA Server",
+        "sourceTagPath": "[~]Sim/1SecFlash",
+        "tagGroup": "Default",
+        "tagType": "AtomicTag",
+        "value": true,
+        "valueSource": "opc"
+      }
+    ]
+  },
+  {
+    "name": "Test_PLC_DigOut",
+    "parameters": {
+      "Description": {
+        "dataType": "String",
+        "value": "Fake Digital Output"
+      },
+      "cfgSlotNum": {
+        "dataType": "String",
+        "value": "O: 0/0"
+      }
+    },
+    "tagType": "UdtInstance",
+    "typeId": "Batching/DerivedUDTs/DigitalInput",
+    "tags": [
+      {
+        "executionMode": "FixedRate",
+        "expression": "if({[~]Sim/1SecFlash}\u003d1,true,false)",
+        "name": "value",
+        "opcItemPath": "ns\u003d1;s\u003d[PROLEC_PLC_SIM]Random/RandomBoolean1",
+        "opcServer": "Ignition OPC UA Server",
+        "sourceTagPath": "[~]Sim/1SecFlash",
+        "tagGroup": "Default",
+        "tagType": "AtomicTag",
+        "value": true,
+        "valueSource": "opc"
+      }
+    ]
+  },
+  {
+    "name": "Test_PLC_DigOut 1",
+    "parameters": {
+      "Description": {
+        "dataType": "String",
+        "value": "Another Fake Digital Output"
+      },
+      "cfgSlotNum": {
+        "dataType": "String",
+        "value": "O: 0/1"
+      }
+    },
+    "tagType": "UdtInstance",
+    "typeId": "Batching/DerivedUDTs/DigitalInput",
+    "tags": [
+      {
+        "executionMode": "FixedRate",
+        "expression": "if({[~]Sim/1SecFlash}\u003d1,true,false)",
+        "name": "value",
+        "opcItemPath": "ns\u003d1;s\u003d[PROLEC_PLC_SIM]Random/RandomBoolean2",
+        "opcServer": "Ignition OPC UA Server",
+        "sourceTagPath": "[~]Sim/1SecFlash",
+        "tagGroup": "Default",
+        "tagType": "AtomicTag",
+        "value": true,
+        "valueSource": "opc"
+      }
+    ]
+  },
+  {
+    "name": "TestPLC_IO",
+    "parameters": {
+      "Description": {
+        "dataType": "String",
+        "value": "Test Digital Input"
+      },
+      "cfgTagPath": {
+        "dataType": "String",
+        "value": "N6:120"
+      }
+    },
+    "tagType": "UdtInstance",
+    "typeId": "_v1/BaseUDTs/DigitalPoint",
+    "tags": [
+      {
+        "dataType": "Float8",
+        "name": "value",
+        "opcItemPath": "ns\u003d1;s\u003d[PROLEC_PLC_SIM]Random/RandomLong1",
+        "opcServer": "Ignition OPC UA Server",
+        "tagType": "AtomicTag",
+        "value": 1.0,
+        "valueSource": "opc"
+      }
+    ]
+  }
+]

@@ -1,0 +1,21 @@
+{
+  "base": {
+    "style": {
+      "backgroundColor": "unset",
+      "color": "#FFFFFF",
+      "fontSize": "14px",
+      "fontWeight": "bold",
+      "lineHeight": "16px",
+      "opacity": "1",
+      "textTransform": "uppercase"
+    }
+  },
+  "variants": [
+    {
+      "pseudo": "hover",
+      "style": {
+        "backgroundColor": "#0D72B633"
+      }
+    }
+  ]
+}

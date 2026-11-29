@@ -1,0 +1,4648 @@
+{
+  "custom": {
+    "activeControl": null,
+    "functionTitle": "",
+    "refreshRate": 1000,
+    "tagPath": "[edge]AdHocTrends/Trends"
+  },
+  "events": {
+    "system": {
+      "onStartup": {
+        "config": {
+          "script": "\t#Get tag path\n\ttagPath \u003d str(self.custom.tagPath)\n\t\n\t#Check if tag exist\n\texist \u003d system.tag.exists(tagPath)\n\t\n\t#If not exist, create new one\n\tif not exist:\n\t\t#Get config\n\t\ttagConfig \u003d system.tag.getConfiguration(tagPath,False)\n\t\ttagName \u003d tagConfig[0][\u0027name\u0027]\n\t\t#Check if tag in subfolder and delete tagName of path to get Base tag path\n\t\tif len(tagPath.split(\"/\")) \u003e1:\n\t\t\tbaseTagPath \u003d tagPath[:-(len(tagName)+1)]\n\t\telse:\n\t\t\tbaseTagPath \u003d tagPath[:-(len(tagName))]\n\t\t\t\n\t\t#Create tag config\n\t\ttag \u003d {\n\t\t    \"name\": tagName,           \n\t\t    \"tagType\" : \u0027AtomicTag\u0027,\n\t\t    \"dataType\": \u0027Document\u0027,\n\t\t    \"valueSource\": \u0027memory\u0027,\n\t\t    \"value\": {\"Trends\":[]}\n\t\t    }\n\t\tcollisionPolicy\u003d\"a\"\n\t\t\n\t\t#create tag\n\t\tsystem.tag.configure(baseTagPath, [tag], collisionPolicy)"
+        },
+        "scope": "G",
+        "type": "script"
+      }
+    }
+  },
+  "params": {},
+  "propConfig": {
+    "custom.activeControl": {
+      "persistent": true
+    },
+    "custom.functionTitle": {
+      "persistent": true
+    },
+    "custom.refreshRate": {
+      "persistent": true
+    },
+    "custom.tagPath": {
+      "onChange": {
+        "enabled": null,
+        "script": "\t#Get tag path\n\ttagPath \u003d str(currentValue.value)\n\t\n\t#Check if tag exist\n\texist \u003d system.tag.exists(tagPath)\n\t\n\t#If not exist, create new one\n\tif not exist:\n\t\t#Get config\n\t\ttagConfig \u003d system.tag.getConfiguration(tagPath,False)\n\t\ttagName \u003d tagConfig[0][\u0027name\u0027]\n\t\t#Check if tag in subfolder and delete tagName of path to get Base tag path\n\t\tif len(tagPath.split(\"/\")) \u003e1:\n\t\t\tbaseTagPath \u003d tagPath[:-(len(tagName)+1)]\n\t\telse:\n\t\t\tbaseTagPath \u003d tagPath[:-(len(tagName))]\n\t\t\t\n\t\t#Create tag config\n\t\ttag \u003d {\n\t\t    \"name\": tagName,           \n\t\t    \"tagType\" : \u0027AtomicTag\u0027,\n\t\t    \"dataType\": \u0027Document\u0027,\n\t\t    \"valueSource\": \u0027memory\u0027,\n\t\t    \"value\": {\"Trends\":[]}\n\t\t    }\n\t\tcollisionPolicy\u003d\"a\"\n\t\t\n\t\t#create tag\n\t\tsystem.tag.configure(baseTagPath, [tag], collisionPolicy)"
+      },
+      "persistent": true
+    }
+  },
+  "props": {},
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "Icon"
+                    },
+                    "position": {
+                      "basis": "30px",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "path": "material/trending_up"
+                    },
+                    "type": "ia.display.icon"
+                  },
+                  {
+                    "meta": {
+                      "name": "TitleSpacer"
+                    },
+                    "position": {
+                      "basis": "15px"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "AdHocTrends"
+                    },
+                    "position": {
+                      "shrink": 0
+                    },
+                    "props": {
+                      "style": {
+                        "classes": "AdHocTrends/HeaderTitle"
+                      },
+                      "text": "Ad Hoc Trends"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "FunctionTitle"
+                    },
+                    "position": {
+                      "basis": "15px",
+                      "grow": 1
+                    },
+                    "propConfig": {
+                      "props.text": {
+                        "binding": {
+                          "config": {
+                            "path": "view.custom.functionTitle"
+                          },
+                          "type": "property"
+                        }
+                      }
+                    },
+                    "props": {
+                      "style": {
+                        "classes": "AdHocTrends/FunctionTitle",
+                        "textAlign": "right"
+                      }
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "FunctionTitleSpacer"
+                    },
+                    "position": {
+                      "basis": "8px"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "custom": {
+                      "title": "Load from Tag"
+                    },
+                    "events": {
+                      "component": {
+                        "onActionPerformed": {
+                          "config": {
+                            "script": "\tself.view.rootContainer.toggleFunction(self.meta.name, None, self.custom.title)"
+                          },
+                          "scope": "G",
+                          "type": "script"
+                        }
+                      }
+                    },
+                    "meta": {
+                      "name": "LoadFromTag"
+                    },
+                    "position": {
+                      "basis": "50px"
+                    },
+                    "propConfig": {
+                      "position.display": {
+                        "binding": {
+                          "config": {
+                            "struct": {
+                              "admin": "isAuthorized(true, \u0027Authenticated/Roles/Administrator\u0027)",
+                              "databases": "{view.custom.databases}"
+                            },
+                            "waitOnAll": true
+                          },
+                          "transforms": [
+                            {
+                              "code": "\treturn value.admin or bool(filter(lambda x: x[\u0027Enabled\u0027], value.databases))",
+                              "type": "script"
+                            }
+                          ],
+                          "type": "expr-struct"
+                        }
+                      }
+                    },
+                    "props": {
+                      "image": {
+                        "icon": {
+                          "color": "var(--neutral-70)",
+                          "path": "material/playlist_play"
+                        }
+                      },
+                      "primary": false,
+                      "style": {
+                        "classes": "AdHocTrends/Control AdHocTrends/LeftRadius"
+                      },
+                      "text": ""
+                    },
+                    "type": "ia.input.button"
+                  },
+                  {
+                    "custom": {
+                      "title": "Save to Tag"
+                    },
+                    "events": {
+                      "component": {
+                        "onActionPerformed": {
+                          "config": {
+                            "script": "\tself.view.rootContainer.toggleFunction(self.meta.name, None, self.custom.title)"
+                          },
+                          "scope": "G",
+                          "type": "script"
+                        }
+                      }
+                    },
+                    "meta": {
+                      "name": "SaveToTag"
+                    },
+                    "position": {
+                      "basis": "50px"
+                    },
+                    "propConfig": {
+                      "position.display": {
+                        "binding": {
+                          "config": {
+                            "struct": {
+                              "admin": "isAuthorized(true, \u0027Authenticated/Roles/Administrator\u0027)",
+                              "databases": "{view.custom.databases}"
+                            },
+                            "waitOnAll": true
+                          },
+                          "transforms": [
+                            {
+                              "code": "\treturn value.admin or bool(filter(lambda x: x[\u0027Enabled\u0027], value.databases))",
+                              "type": "script"
+                            }
+                          ],
+                          "type": "expr-struct"
+                        }
+                      }
+                    },
+                    "props": {
+                      "image": {
+                        "icon": {
+                          "color": "var(--neutral-70)",
+                          "path": "material/playlist_add"
+                        },
+                        "width": 23
+                      },
+                      "primary": false,
+                      "style": {
+                        "borderLeftWidth": "0px",
+                        "classes": "AdHocTrends/Control AdHocTrends/NoRadius"
+                      },
+                      "text": ""
+                    },
+                    "type": "ia.input.button"
+                  },
+                  {
+                    "custom": {
+                      "title": "Delete from Tag"
+                    },
+                    "events": {
+                      "component": {
+                        "onActionPerformed": {
+                          "config": {
+                            "script": "\tself.view.rootContainer.toggleFunction(self.meta.name, None, self.custom.title)"
+                          },
+                          "scope": "G",
+                          "type": "script"
+                        }
+                      }
+                    },
+                    "meta": {
+                      "name": "DelFromTag"
+                    },
+                    "position": {
+                      "basis": "25px"
+                    },
+                    "propConfig": {
+                      "position.display": {
+                        "binding": {
+                          "config": {
+                            "struct": {
+                              "admin": "isAuthorized(true, \u0027Authenticated/Roles/Administrator\u0027)",
+                              "databases": "{view.custom.databases}"
+                            },
+                            "waitOnAll": true
+                          },
+                          "transforms": [
+                            {
+                              "code": "\treturn value.admin or bool(filter(lambda x: x[\u0027Enabled\u0027], value.databases))",
+                              "type": "script"
+                            }
+                          ],
+                          "type": "expr-struct"
+                        }
+                      }
+                    },
+                    "props": {
+                      "image": {
+                        "icon": {
+                          "color": "var(--neutral-70)",
+                          "path": "material/delete_sweep"
+                        },
+                        "width": 23
+                      },
+                      "primary": false,
+                      "style": {
+                        "borderLeftWidth": "0px",
+                        "classes": "AdHocTrends/Control AdHocTrends/RightRadius"
+                      },
+                      "text": ""
+                    },
+                    "type": "ia.input.button"
+                  },
+                  {
+                    "meta": {
+                      "name": "SaveFileSpacer"
+                    },
+                    "position": {
+                      "basis": "8px"
+                    },
+                    "propConfig": {
+                      "position.display": {
+                        "binding": {
+                          "config": {
+                            "struct": {
+                              "admin": "isAuthorized(true, \u0027Authenticated/Roles/Administrator\u0027)",
+                              "databases": "{view.custom.databases}"
+                            },
+                            "waitOnAll": true
+                          },
+                          "transforms": [
+                            {
+                              "code": "\treturn value.admin or bool(filter(lambda x: x[\u0027Enabled\u0027], value.databases))",
+                              "type": "script"
+                            }
+                          ],
+                          "type": "expr-struct"
+                        }
+                      }
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "custom": {
+                      "title": "Load File"
+                    },
+                    "events": {
+                      "component": {
+                        "onActionPerformed": {
+                          "config": {
+                            "script": "\tself.view.rootContainer.toggleFunction(self.meta.name, None, self.custom.title)"
+                          },
+                          "scope": "G",
+                          "type": "script"
+                        }
+                      }
+                    },
+                    "meta": {
+                      "name": "LoadFromFile",
+                      "visible": false
+                    },
+                    "position": {
+                      "basis": "25px"
+                    },
+                    "props": {
+                      "image": {
+                        "icon": {
+                          "color": "var(--neutral-70)",
+                          "path": "material/folder_open"
+                        }
+                      },
+                      "primary": false,
+                      "style": {
+                        "classes": "AdHocTrends/Control AdHocTrends/LeftRadius"
+                      },
+                      "text": ""
+                    },
+                    "type": "ia.input.button"
+                  },
+                  {
+                    "custom": {
+                      "title": "Save File"
+                    },
+                    "events": {
+                      "component": {
+                        "onActionPerformed": {
+                          "config": {
+                            "script": "\tself.view.rootContainer.toggleFunction(self.meta.name, None, self.custom.title)"
+                          },
+                          "scope": "G",
+                          "type": "script"
+                        }
+                      }
+                    },
+                    "meta": {
+                      "name": "SaveToFile",
+                      "visible": false
+                    },
+                    "position": {
+                      "basis": "25px"
+                    },
+                    "props": {
+                      "image": {
+                        "icon": {
+                          "color": "var(--neutral-70)",
+                          "path": "material/save"
+                        },
+                        "width": 23
+                      },
+                      "primary": false,
+                      "style": {
+                        "borderLeftWidth": "0px",
+                        "classes": "AdHocTrends/Control AdHocTrends/RightRadius"
+                      },
+                      "text": ""
+                    },
+                    "type": "ia.input.button"
+                  },
+                  {
+                    "meta": {
+                      "name": "SetRefreshRateSpacer"
+                    },
+                    "position": {
+                      "basis": "8px"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "custom": {
+                      "title": "Set Real-Time Refresh Rate"
+                    },
+                    "events": {
+                      "component": {
+                        "onActionPerformed": {
+                          "config": {
+                            "script": "\tself.view.rootContainer.toggleFunction(self.meta.name, \u0027root/MainTopControls/HeaderLarge/SetRefreshRate/Rate\u0027, self.custom.title)"
+                          },
+                          "scope": "G",
+                          "type": "script"
+                        }
+                      }
+                    },
+                    "meta": {
+                      "name": "SetRefreshRate",
+                      "visible": false
+                    },
+                    "position": {
+                      "basis": "25px"
+                    },
+                    "props": {
+                      "image": {
+                        "icon": {
+                          "color": "var(--neutral-70)",
+                          "path": "material/access_time"
+                        }
+                      },
+                      "primary": false,
+                      "style": {
+                        "classes": "AdHocTrends/Control AdHocTrends/LeftRadius"
+                      },
+                      "text": ""
+                    },
+                    "type": "ia.input.button"
+                  },
+                  {
+                    "events": {
+                      "component": {
+                        "onActionPerformed": {
+                          "config": {
+                            "script": "\tself.view.rootContainer.togglePause()"
+                          },
+                          "scope": "G",
+                          "type": "script"
+                        }
+                      }
+                    },
+                    "meta": {
+                      "name": "Pause",
+                      "visible": false
+                    },
+                    "position": {
+                      "basis": "25px"
+                    },
+                    "propConfig": {
+                      "props.image.icon.color": {
+                        "binding": {
+                          "config": {
+                            "expression": "if({this.props.primary}, \u0027var(--neutral-20)\u0027, \u0027var(--neutral-70)\u0027)"
+                          },
+                          "type": "expr"
+                        }
+                      },
+                      "props.primary": {
+                        "binding": {
+                          "config": {
+                            "expression": "{...../PowerChart.props.config.refreshRate} \u003d 0"
+                          },
+                          "type": "expr"
+                        }
+                      }
+                    },
+                    "props": {
+                      "image": {
+                        "icon": {
+                          "path": "material/pause_circle_outline"
+                        },
+                        "width": 23
+                      },
+                      "style": {
+                        "borderLeftWidth": "0px",
+                        "classes": "AdHocTrends/Control AdHocTrends/RightRadius"
+                      },
+                      "text": ""
+                    },
+                    "type": "ia.input.button"
+                  },
+                  {
+                    "meta": {
+                      "name": "SetTitleSpacer"
+                    },
+                    "position": {
+                      "basis": "8px"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "custom": {
+                      "title": "Set Title"
+                    },
+                    "events": {
+                      "component": {
+                        "onActionPerformed": {
+                          "config": {
+                            "script": "\tself.view.rootContainer.toggleFunction(self.meta.name, \u0027root/MainTopControls/HeaderLarge/SetTitle/Title\u0027, self.custom.title)"
+                          },
+                          "scope": "G",
+                          "type": "script"
+                        }
+                      }
+                    },
+                    "meta": {
+                      "name": "SetTitle",
+                      "visible": false
+                    },
+                    "position": {
+                      "basis": "26px",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "image": {
+                        "icon": {
+                          "color": "var(--neutral-70)",
+                          "path": "material/text_fields"
+                        }
+                      },
+                      "primary": false,
+                      "style": {
+                        "classes": "AdHocTrends/Control AdHocTrends/FullRadius"
+                      },
+                      "text": ""
+                    },
+                    "type": "ia.input.button"
+                  }
+                ],
+                "meta": {
+                  "name": "Controls"
+                },
+                "position": {
+                  "basis": "50px",
+                  "shrink": 0
+                },
+                "props": {
+                  "style": {
+                    "classes": "AdHocTrends/ControlBar",
+                    "overflow": "visible"
+                  }
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "events": {
+                      "dom": {
+                        "onKeyPress": {
+                          "config": {
+                            "script": "\tself.view.rootContainer.setTitle(self.props.text)\n\tif event.key \u003d\u003d \u0027Enter\u0027:\n\t\tself.view.rootContainer.closeFunction()\n\t\t# clearing own text during key press will not work\n\t\t# must be cleared it after this event\n\t\timport threading\n\t\tdef resetText():\n\t\t\tself.props.text \u003d \u0027\u0027\n\t\tthreading.Timer(0.3, resetText).start()\n\t\t"
+                          },
+                          "scope": "G",
+                          "type": "script"
+                        }
+                      }
+                    },
+                    "meta": {
+                      "name": "Title"
+                    },
+                    "position": {
+                      "basis": "350px"
+                    },
+                    "props": {
+                      "deferUpdates": false,
+                      "placeholder": "Enter a new title or leave blank to clear...",
+                      "rejectUpdatesWhileFocused": false
+                    },
+                    "type": "ia.input.text-field"
+                  },
+                  {
+                    "meta": {
+                      "name": "InputSpacer"
+                    },
+                    "position": {
+                      "basis": "8px"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "events": {
+                      "component": {
+                        "onActionPerformed": {
+                          "config": {
+                            "script": "\tself.view.rootContainer.closeFunction()\n\tself.getSibling(\u0027Title\u0027).props.text \u003d \u0027\u0027"
+                          },
+                          "scope": "G",
+                          "type": "script"
+                        }
+                      }
+                    },
+                    "meta": {
+                      "name": "Cancel"
+                    },
+                    "position": {
+                      "basis": "80px",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "primary": false,
+                      "style": {
+                        "classes": "AdHocTrends/CancelButton"
+                      },
+                      "text": "Cancel"
+                    },
+                    "type": "ia.input.button"
+                  },
+                  {
+                    "events": {
+                      "component": {
+                        "onActionPerformed": {
+                          "config": {
+                            "script": "\tnewTitle \u003d self.getSibling(\u0027Title\u0027).props.text\n\tself.getSibling(\u0027Title\u0027).props.text \u003d \u0027\u0027\n\t\n\tself.view.rootContainer.closeFunction()\n\tself.view.rootContainer.setTitle(newTitle)"
+                          },
+                          "scope": "G",
+                          "type": "script"
+                        }
+                      }
+                    },
+                    "meta": {
+                      "name": "Save"
+                    },
+                    "position": {
+                      "basis": "80px",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "style": {
+                        "classes": "AdHocTrends/SaveLoadButton"
+                      },
+                      "text": "Save"
+                    },
+                    "type": "ia.input.button"
+                  }
+                ],
+                "meta": {
+                  "name": "SetTitle"
+                },
+                "position": {
+                  "basis": "40px",
+                  "display": false,
+                  "shrink": 0
+                },
+                "propConfig": {
+                  "position.display": {
+                    "binding": {
+                      "config": {
+                        "expression": "{view.custom.activeControl} \u003d {this.meta.name}"
+                      },
+                      "type": "expr"
+                    },
+                    "persistent": true
+                  }
+                },
+                "props": {
+                  "justify": "flex-end",
+                  "style": {
+                    "classes": "AdHocTrends/FunctionBar",
+                    "overflow": "visible"
+                  }
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "events": {
+                      "dom": {
+                        "onKeyDown": {
+                          "config": {
+                            "script": "\tif event.key \u003d\u003d \u0027Enter\u0027:\n\t\tself.view.rootContainer.closeFunction()\n\t\t# the value entered will not yet be availble\n\t\t# must trigger the new rate after this event is done\n\t\timport threading\n\t\tdef setNewRate():\n\t\t\tself.view.rootContainer.setRate(self.props.value)\n\t\tthreading.Timer(0.3, setNewRate).start()\n\t\t\n\t\t"
+                          },
+                          "scope": "G",
+                          "type": "script"
+                        }
+                      }
+                    },
+                    "meta": {
+                      "name": "Rate"
+                    },
+                    "position": {
+                      "basis": "150px"
+                    },
+                    "props": {
+                      "align": "left",
+                      "format": "0,0",
+                      "inputBounds": {
+                        "minimum": 0
+                      },
+                      "placeholder": "Enter a new rate for real-time mode...",
+                      "value": 5000
+                    },
+                    "type": "ia.input.numeric-entry-field"
+                  },
+                  {
+                    "meta": {
+                      "name": "Units"
+                    },
+                    "position": {
+                      "shrink": 0
+                    },
+                    "props": {
+                      "text": "(ms)"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "InputSpacer"
+                    },
+                    "position": {
+                      "basis": "8px"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "events": {
+                      "component": {
+                        "onActionPerformed": {
+                          "config": {
+                            "script": "\tself.view.rootContainer.closeFunction()"
+                          },
+                          "scope": "G",
+                          "type": "script"
+                        }
+                      }
+                    },
+                    "meta": {
+                      "name": "Cancel"
+                    },
+                    "position": {
+                      "basis": "80px",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "primary": false,
+                      "style": {
+                        "classes": "AdHocTrends/CancelButton"
+                      },
+                      "text": "Cancel"
+                    },
+                    "type": "ia.input.button"
+                  },
+                  {
+                    "events": {
+                      "component": {
+                        "onActionPerformed": {
+                          "config": {
+                            "script": "\tnewRate \u003d self.getSibling(\u0027Rate\u0027).props.value\n\t\n\tself.view.rootContainer.closeFunction()\n\tself.view.rootContainer.setRate(newRate)"
+                          },
+                          "scope": "G",
+                          "type": "script"
+                        }
+                      }
+                    },
+                    "meta": {
+                      "name": "Save"
+                    },
+                    "position": {
+                      "basis": "80px",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "style": {
+                        "classes": "AdHocTrends/SaveLoadButton"
+                      },
+                      "text": "Save"
+                    },
+                    "type": "ia.input.button"
+                  }
+                ],
+                "meta": {
+                  "name": "SetRefreshRate"
+                },
+                "position": {
+                  "basis": "40px",
+                  "display": false,
+                  "shrink": 0
+                },
+                "propConfig": {
+                  "position.display": {
+                    "binding": {
+                      "config": {
+                        "expression": "{view.custom.activeControl} \u003d {this.meta.name}"
+                      },
+                      "type": "expr"
+                    },
+                    "persistent": true
+                  }
+                },
+                "props": {
+                  "justify": "flex-end",
+                  "style": {
+                    "classes": "AdHocTrends/FunctionBar",
+                    "overflow": "visible"
+                  }
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "Plots"
+                    },
+                    "position": {
+                      "shrink": 0
+                    },
+                    "props": {
+                      "checkedIcon": {
+                        "style": {
+                          "width": "16px"
+                        }
+                      },
+                      "selected": true,
+                      "text": "Plots",
+                      "uncheckedIcon": {
+                        "style": {
+                          "width": "16px"
+                        }
+                      }
+                    },
+                    "type": "ia.input.checkbox"
+                  },
+                  {
+                    "meta": {
+                      "name": "OptionsSpacer"
+                    },
+                    "position": {
+                      "basis": "8px"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "Display"
+                    },
+                    "position": {
+                      "shrink": 0
+                    },
+                    "props": {
+                      "checkedIcon": {
+                        "style": {
+                          "width": "16px"
+                        }
+                      },
+                      "selected": true,
+                      "text": "Display Settings",
+                      "uncheckedIcon": {
+                        "style": {
+                          "width": "16px"
+                        }
+                      }
+                    },
+                    "type": "ia.input.checkbox"
+                  },
+                  {
+                    "meta": {
+                      "name": "InputSpacer"
+                    },
+                    "position": {
+                      "basis": "8px"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "events": {
+                      "component": {
+                        "onActionPerformed": {
+                          "config": {
+                            "script": "\tself.view.rootContainer.closeFunction()\n"
+                          },
+                          "scope": "G",
+                          "type": "script"
+                        }
+                      }
+                    },
+                    "meta": {
+                      "name": "Cancel"
+                    },
+                    "position": {
+                      "basis": "80px",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "primary": false,
+                      "style": {
+                        "classes": "AdHocTrends/CancelButton"
+                      },
+                      "text": "Cancel"
+                    },
+                    "type": "ia.input.button"
+                  },
+                  {
+                    "events": {
+                      "component": {
+                        "onActionPerformed": {
+                          "config": {
+                            "script": "\tincludePlots \u003d self.getSibling(\u0027Plots\u0027).props.selected\n\tincludeDisplay \u003d self.getSibling(\u0027Display\u0027).props.selected\n\t\n\tself.view.rootContainer.closeFunction()\n\tself.view.rootContainer.saveToFile(includePlots, includeDisplay)\n\t"
+                          },
+                          "scope": "G",
+                          "type": "script"
+                        }
+                      }
+                    },
+                    "meta": {
+                      "name": "Save"
+                    },
+                    "position": {
+                      "basis": "80px",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "style": {
+                        "classes": "AdHocTrends/SaveLoadButton"
+                      },
+                      "text": "Save"
+                    },
+                    "type": "ia.input.button"
+                  }
+                ],
+                "meta": {
+                  "name": "SaveToFile"
+                },
+                "position": {
+                  "basis": "40px",
+                  "display": false,
+                  "shrink": 0
+                },
+                "propConfig": {
+                  "position.display": {
+                    "binding": {
+                      "config": {
+                        "expression": "{view.custom.activeControl} \u003d {this.meta.name}"
+                      },
+                      "type": "expr"
+                    },
+                    "persistent": true
+                  }
+                },
+                "props": {
+                  "justify": "flex-end",
+                  "style": {
+                    "classes": "AdHocTrends/FunctionBar",
+                    "overflow": "visible"
+                  }
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "Plots"
+                    },
+                    "position": {
+                      "shrink": 0
+                    },
+                    "props": {
+                      "checkedIcon": {
+                        "style": {
+                          "width": "16px"
+                        }
+                      },
+                      "selected": true,
+                      "text": "Plots",
+                      "uncheckedIcon": {
+                        "style": {
+                          "width": "16px"
+                        }
+                      }
+                    },
+                    "type": "ia.input.checkbox"
+                  },
+                  {
+                    "meta": {
+                      "name": "OptionsSpacer"
+                    },
+                    "position": {
+                      "basis": "8px"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "Display"
+                    },
+                    "position": {
+                      "shrink": 0
+                    },
+                    "props": {
+                      "checkedIcon": {
+                        "style": {
+                          "width": "16px"
+                        }
+                      },
+                      "selected": true,
+                      "text": "Display Settings",
+                      "uncheckedIcon": {
+                        "style": {
+                          "width": "16px"
+                        }
+                      }
+                    },
+                    "type": "ia.input.checkbox"
+                  },
+                  {
+                    "meta": {
+                      "name": "BrowseSpacer"
+                    },
+                    "position": {
+                      "basis": "8px"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "custom": {
+                      "configJson": ""
+                    },
+                    "events": {
+                      "component": {
+                        "onFileReceived": {
+                          "config": {
+                            "script": "\tself.custom.configJson \u003d event.file.getString()\n"
+                          },
+                          "scope": "G",
+                          "type": "script"
+                        }
+                      }
+                    },
+                    "meta": {
+                      "name": "FileUpload"
+                    },
+                    "position": {
+                      "basis": "60px",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "fileUploadIcon": {
+                        "path": "material/folder_open",
+                        "style": {
+                          "cursor": "pointer"
+                        }
+                      },
+                      "maxUploads": 1,
+                      "supportedFileTypes": [
+                        "JSON"
+                      ]
+                    },
+                    "type": "ia.input.fileupload"
+                  },
+                  {
+                    "meta": {
+                      "name": "BrowseLabel"
+                    },
+                    "position": {
+                      "shrink": 0
+                    },
+                    "props": {
+                      "text": "Browse (10 MB max)"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "InputSpacer"
+                    },
+                    "position": {
+                      "basis": "8px"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "events": {
+                      "component": {
+                        "onActionPerformed": {
+                          "config": {
+                            "script": "\tself.view.rootContainer.closeFunction()\n\tself.getSibling(\u0027FileUpload\u0027).custom.configJson \u003d \u0027\u0027"
+                          },
+                          "scope": "G",
+                          "type": "script"
+                        }
+                      }
+                    },
+                    "meta": {
+                      "name": "Cancel"
+                    },
+                    "position": {
+                      "basis": "80px",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "primary": false,
+                      "style": {
+                        "classes": "AdHocTrends/CancelButton"
+                      },
+                      "text": "Cancel"
+                    },
+                    "type": "ia.input.button"
+                  },
+                  {
+                    "events": {
+                      "component": {
+                        "onActionPerformed": {
+                          "config": {
+                            "script": "\tincludePlots \u003d self.getSibling(\u0027Plots\u0027).props.selected\n\tincludeDisplay \u003d self.getSibling(\u0027Display\u0027).props.selected\n\t\n\tself.view.rootContainer.closeFunction()\n\t\n\tself.view.rootContainer.loadFromFile(self.getSibling(\u0027FileUpload\u0027).custom.configJson, includePlots, includeDisplay)\n\tself.getSibling(\u0027FileUpload\u0027).custom.configJson \u003d \u0027\u0027"
+                          },
+                          "scope": "G",
+                          "type": "script"
+                        }
+                      }
+                    },
+                    "meta": {
+                      "name": "Load"
+                    },
+                    "position": {
+                      "basis": "80px",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "style": {
+                        "classes": "AdHocTrends/SaveLoadButton"
+                      },
+                      "text": "Load"
+                    },
+                    "type": "ia.input.button"
+                  }
+                ],
+                "meta": {
+                  "name": "LoadFromFile"
+                },
+                "position": {
+                  "basis": "40px",
+                  "display": false,
+                  "shrink": 0
+                },
+                "propConfig": {
+                  "position.display": {
+                    "binding": {
+                      "config": {
+                        "expression": "{view.custom.activeControl} \u003d {this.meta.name}"
+                      },
+                      "type": "expr"
+                    },
+                    "persistent": true
+                  }
+                },
+                "props": {
+                  "justify": "flex-end",
+                  "style": {
+                    "classes": "AdHocTrends/FunctionBar",
+                    "overflow": "visible"
+                  }
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "Plots"
+                    },
+                    "position": {
+                      "shrink": 0
+                    },
+                    "props": {
+                      "checkedIcon": {
+                        "style": {
+                          "width": "16px"
+                        }
+                      },
+                      "selected": true,
+                      "text": "Plots",
+                      "uncheckedIcon": {
+                        "style": {
+                          "width": "16px"
+                        }
+                      }
+                    },
+                    "type": "ia.input.checkbox"
+                  },
+                  {
+                    "meta": {
+                      "name": "OptionsSpacer"
+                    },
+                    "position": {
+                      "basis": "8px"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "Display"
+                    },
+                    "position": {
+                      "shrink": 0
+                    },
+                    "props": {
+                      "checkedIcon": {
+                        "style": {
+                          "width": "16px"
+                        }
+                      },
+                      "selected": true,
+                      "text": "Display Settings",
+                      "uncheckedIcon": {
+                        "style": {
+                          "width": "16px"
+                        }
+                      }
+                    },
+                    "type": "ia.input.checkbox"
+                  },
+                  {
+                    "meta": {
+                      "name": "ChartSpacer"
+                    },
+                    "position": {
+                      "basis": "8px"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "Charts"
+                    },
+                    "position": {
+                      "basis": "256px"
+                    },
+                    "propConfig": {
+                      "props.options": {
+                        "binding": {
+                          "config": {
+                            "fallbackDelay": 2.5,
+                            "mode": "indirect",
+                            "references": {
+                              "1": "{view.custom.tagPath}"
+                            },
+                            "tagPath": "{1}"
+                          },
+                          "transforms": [
+                            {
+                              "code": "\treturn self.view.rootContainer.getListOfTrendsDropdown(value)",
+                              "type": "script"
+                            }
+                          ],
+                          "type": "tag"
+                        }
+                      }
+                    },
+                    "props": {
+                      "placeholder": {
+                        "text": "Select a chart..."
+                      },
+                      "search": {
+                        "noResultsText": "No charts found..."
+                      },
+                      "showClearIcon": true,
+                      "style": {
+                        "classes": "AdHocTrends/DropDown"
+                      },
+                      "value": null
+                    },
+                    "type": "ia.input.dropdown"
+                  },
+                  {
+                    "meta": {
+                      "name": "InputSpacer"
+                    },
+                    "position": {
+                      "basis": "8px"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "events": {
+                      "component": {
+                        "onActionPerformed": {
+                          "config": {
+                            "script": "\tself.view.rootContainer.closeFunction()\n\tself.getSibling(\u0027Charts\u0027).props.value \u003d None"
+                          },
+                          "scope": "G",
+                          "type": "script"
+                        }
+                      }
+                    },
+                    "meta": {
+                      "name": "Cancel"
+                    },
+                    "position": {
+                      "basis": "80px",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "primary": false,
+                      "style": {
+                        "classes": "AdHocTrends/CancelButton"
+                      },
+                      "text": "Cancel"
+                    },
+                    "type": "ia.input.button"
+                  },
+                  {
+                    "events": {
+                      "component": {
+                        "onActionPerformed": {
+                          "config": {
+                            "script": "\tincludePlots \u003d self.getSibling(\u0027Plots\u0027).props.selected\n\tincludeDisplay \u003d self.getSibling(\u0027Display\u0027).props.selected\n\tconfigId \u003d self.getSibling(\u0027Charts\u0027).props.value\n\ttagPath \u003d self.view.custom.tagPath\n\tself.view.rootContainer.closeFunction()\n\t\n\tself.view.rootContainer.loadFromTag(tagPath, configId, includePlots, includeDisplay)\n\tself.getSibling(\u0027Charts\u0027).props.value \u003d None"
+                          },
+                          "scope": "G",
+                          "type": "script"
+                        }
+                      }
+                    },
+                    "meta": {
+                      "name": "Load"
+                    },
+                    "position": {
+                      "basis": "80px",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "style": {
+                        "classes": "AdHocTrends/SaveLoadButton"
+                      },
+                      "text": "Load"
+                    },
+                    "type": "ia.input.button"
+                  }
+                ],
+                "meta": {
+                  "name": "LoadFromTag"
+                },
+                "position": {
+                  "basis": "40px",
+                  "display": false,
+                  "shrink": 0
+                },
+                "propConfig": {
+                  "position.display": {
+                    "binding": {
+                      "config": {
+                        "expression": "{view.custom.activeControl} \u003d {this.meta.name}"
+                      },
+                      "type": "expr"
+                    },
+                    "persistent": true
+                  }
+                },
+                "props": {
+                  "justify": "flex-end",
+                  "style": {
+                    "classes": "AdHocTrends/FunctionBar",
+                    "overflow": "visible"
+                  }
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "Plots"
+                    },
+                    "position": {
+                      "shrink": 0
+                    },
+                    "props": {
+                      "checkedIcon": {
+                        "style": {
+                          "width": "16px"
+                        }
+                      },
+                      "selected": true,
+                      "text": "Plots",
+                      "uncheckedIcon": {
+                        "style": {
+                          "width": "16px"
+                        }
+                      }
+                    },
+                    "type": "ia.input.checkbox"
+                  },
+                  {
+                    "meta": {
+                      "name": "OptionsSpacer"
+                    },
+                    "position": {
+                      "basis": "8px"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "Display"
+                    },
+                    "position": {
+                      "shrink": 0
+                    },
+                    "props": {
+                      "checkedIcon": {
+                        "style": {
+                          "width": "16px"
+                        }
+                      },
+                      "selected": true,
+                      "text": "Display Settings",
+                      "uncheckedIcon": {
+                        "style": {
+                          "width": "16px"
+                        }
+                      }
+                    },
+                    "type": "ia.input.checkbox"
+                  },
+                  {
+                    "meta": {
+                      "name": "DefaultSpacer"
+                    },
+                    "position": {
+                      "basis": "8px"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "Default"
+                    },
+                    "position": {
+                      "shrink": 0
+                    },
+                    "props": {
+                      "checkedIcon": {
+                        "style": {
+                          "width": "16px"
+                        }
+                      },
+                      "text": "Default",
+                      "uncheckedIcon": {
+                        "style": {
+                          "width": "16px"
+                        }
+                      }
+                    },
+                    "type": "ia.input.checkbox"
+                  },
+                  {
+                    "meta": {
+                      "name": "PrivateSpacer"
+                    },
+                    "position": {
+                      "basis": "8px"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "Private"
+                    },
+                    "position": {
+                      "shrink": 0
+                    },
+                    "propConfig": {
+                      "position.display": {
+                        "binding": {
+                          "config": {
+                            "expression": "{session.props.auth.authenticated}"
+                          },
+                          "type": "expr"
+                        }
+                      }
+                    },
+                    "props": {
+                      "checkedIcon": {
+                        "style": {
+                          "width": "16px"
+                        }
+                      },
+                      "text": "Store Privately",
+                      "uncheckedIcon": {
+                        "style": {
+                          "width": "16px"
+                        }
+                      }
+                    },
+                    "type": "ia.input.checkbox"
+                  },
+                  {
+                    "meta": {
+                      "name": "ChartSpacer"
+                    },
+                    "position": {
+                      "basis": "8px"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "custom": {
+                      "key": "value"
+                    },
+                    "meta": {
+                      "name": "Charts"
+                    },
+                    "position": {
+                      "basis": "256px"
+                    },
+                    "propConfig": {
+                      "props.options": {
+                        "binding": {
+                          "config": {
+                            "fallbackDelay": 2.5,
+                            "mode": "indirect",
+                            "references": {
+                              "1": "{view.custom.tagPath}"
+                            },
+                            "tagPath": "{1}"
+                          },
+                          "transforms": [
+                            {
+                              "code": "\treturn self.view.rootContainer.getListOfTrendsDropdown(value)",
+                              "type": "script"
+                            }
+                          ],
+                          "type": "tag"
+                        }
+                      }
+                    },
+                    "props": {
+                      "allowCustomOptions": true,
+                      "placeholder": {
+                        "text": "Select or create a chart..."
+                      },
+                      "search": {
+                        "noResultsText": "No charts found..."
+                      },
+                      "showClearIcon": true,
+                      "style": {
+                        "classes": "AdHocTrends/DropDown"
+                      },
+                      "value": null
+                    },
+                    "type": "ia.input.dropdown"
+                  },
+                  {
+                    "meta": {
+                      "name": "InputSpacer"
+                    },
+                    "position": {
+                      "basis": "8px"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "events": {
+                      "component": {
+                        "onActionPerformed": {
+                          "config": {
+                            "script": "\tself.view.rootContainer.closeFunction()\n\tself.getSibling(\u0027Charts\u0027).props.value \u003d None"
+                          },
+                          "scope": "G",
+                          "type": "script"
+                        }
+                      }
+                    },
+                    "meta": {
+                      "name": "Cancel"
+                    },
+                    "position": {
+                      "basis": "80px",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "primary": false,
+                      "style": {
+                        "classes": "AdHocTrends/CancelButton"
+                      },
+                      "text": "Cancel"
+                    },
+                    "type": "ia.input.button"
+                  },
+                  {
+                    "events": {
+                      "component": {
+                        "onActionPerformed": {
+                          "config": {
+                            "script": "\tincludePlots \u003d self.getSibling(\u0027Plots\u0027).props.selected\n\tincludeDisplay \u003d self.getSibling(\u0027Display\u0027).props.selected\n\tprivate \u003d self.session.props.auth.authenticated and self.getSibling(\u0027Private\u0027).props.selected\n\tdefault \u003d self.getSibling(\"Default\").props.selected\n\tconfigId \u003d self.getSibling(\u0027Charts\u0027).props.value\n\ttagPath \u003d self.view.custom.tagPath\n\tself.view.rootContainer.closeFunction()\n\t\n\tself.view.rootContainer.saveToTag(tagPath, configId, includePlots, includeDisplay, private, default)\n\tself.getSibling(\u0027Charts\u0027).props.value \u003d None\n"
+                          },
+                          "scope": "G",
+                          "type": "script"
+                        }
+                      }
+                    },
+                    "meta": {
+                      "name": "Save"
+                    },
+                    "position": {
+                      "basis": "80px",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "style": {
+                        "classes": "AdHocTrends/SaveLoadButton"
+                      },
+                      "text": "Save"
+                    },
+                    "type": "ia.input.button"
+                  }
+                ],
+                "meta": {
+                  "name": "SaveToTag"
+                },
+                "position": {
+                  "basis": "40px",
+                  "display": false,
+                  "shrink": 0
+                },
+                "propConfig": {
+                  "position.display": {
+                    "binding": {
+                      "config": {
+                        "expression": "{view.custom.activeControl} \u003d {this.meta.name}"
+                      },
+                      "type": "expr"
+                    },
+                    "persistent": true
+                  }
+                },
+                "props": {
+                  "justify": "flex-end",
+                  "style": {
+                    "classes": "AdHocTrends/FunctionBar",
+                    "overflow": "visible"
+                  }
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "Charts"
+                    },
+                    "position": {
+                      "basis": "256px"
+                    },
+                    "propConfig": {
+                      "props.options": {
+                        "binding": {
+                          "config": {
+                            "fallbackDelay": 2.5,
+                            "mode": "indirect",
+                            "references": {
+                              "1": "{view.custom.tagPath}"
+                            },
+                            "tagPath": "{1}"
+                          },
+                          "transforms": [
+                            {
+                              "code": "\treturn self.view.rootContainer.getListOfTrendsDropdown(value)",
+                              "type": "script"
+                            }
+                          ],
+                          "type": "tag"
+                        }
+                      }
+                    },
+                    "props": {
+                      "placeholder": {
+                        "text": "Select a chart..."
+                      },
+                      "search": {
+                        "noResultsText": "No charts found..."
+                      },
+                      "showClearIcon": true,
+                      "style": {
+                        "classes": "AdHocTrends/DropDown"
+                      },
+                      "value": null
+                    },
+                    "type": "ia.input.dropdown"
+                  },
+                  {
+                    "meta": {
+                      "name": "InputSpacer"
+                    },
+                    "position": {
+                      "basis": "8px"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "events": {
+                      "component": {
+                        "onActionPerformed": {
+                          "config": {
+                            "script": "\tself.view.rootContainer.closeFunction()\n\tself.getSibling(\u0027Charts\u0027).props.value \u003d None"
+                          },
+                          "scope": "G",
+                          "type": "script"
+                        }
+                      }
+                    },
+                    "meta": {
+                      "name": "Cancel"
+                    },
+                    "position": {
+                      "basis": "80px",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "primary": false,
+                      "style": {
+                        "classes": "AdHocTrends/CancelButton"
+                      },
+                      "text": "Cancel"
+                    },
+                    "type": "ia.input.button"
+                  },
+                  {
+                    "events": {
+                      "component": {
+                        "onActionPerformed": {
+                          "config": {
+                            "script": "\tconfigId \u003d self.getSibling(\u0027Charts\u0027).props.value\n\ttagPath \u003d self.view.custom.tagPath\n\tself.view.rootContainer.closeFunction()\n\t\n\tself.view.rootContainer.delFromTag(tagPath, configId)\n\tself.getSibling(\u0027Charts\u0027).props.value \u003d None"
+                          },
+                          "scope": "G",
+                          "type": "script"
+                        }
+                      }
+                    },
+                    "meta": {
+                      "name": "Delete"
+                    },
+                    "position": {
+                      "basis": "80px",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "style": {
+                        "classes": "AdHocTrends/SaveLoadButton"
+                      },
+                      "text": "Delete"
+                    },
+                    "type": "ia.input.button"
+                  }
+                ],
+                "meta": {
+                  "name": "DelFromTag"
+                },
+                "position": {
+                  "basis": "40px",
+                  "display": false,
+                  "shrink": 0
+                },
+                "propConfig": {
+                  "position.display": {
+                    "binding": {
+                      "config": {
+                        "expression": "{view.custom.activeControl} \u003d {this.meta.name}"
+                      },
+                      "type": "expr"
+                    },
+                    "persistent": true
+                  }
+                },
+                "props": {
+                  "justify": "flex-end",
+                  "style": {
+                    "classes": "AdHocTrends/FunctionBar",
+                    "overflow": "visible"
+                  }
+                },
+                "type": "ia.container.flex"
+              }
+            ],
+            "meta": {
+              "name": "HeaderLarge"
+            },
+            "position": {
+              "size": "large"
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "classes": "AdHocTrends/Header",
+                "overflow": "visible"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "Icon"
+                    },
+                    "position": {
+                      "basis": "30px",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "path": "material/trending_up"
+                    },
+                    "type": "ia.display.icon"
+                  },
+                  {
+                    "meta": {
+                      "name": "TitleSpacer"
+                    },
+                    "position": {
+                      "basis": "15px"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "AdHocTrends"
+                    },
+                    "position": {
+                      "shrink": 0
+                    },
+                    "props": {
+                      "style": {
+                        "classes": "AdHocTrends/HeaderTitle"
+                      },
+                      "text": "Ad Hoc Trends"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "FunctionTitle"
+                    },
+                    "position": {
+                      "basis": "15px",
+                      "grow": 1
+                    },
+                    "propConfig": {
+                      "props.text": {
+                        "binding": {
+                          "config": {
+                            "path": "view.custom.functionTitle"
+                          },
+                          "type": "property"
+                        }
+                      }
+                    },
+                    "props": {
+                      "style": {
+                        "classes": "AdHocTrends/FunctionTitle"
+                      }
+                    },
+                    "type": "ia.display.label"
+                  }
+                ],
+                "meta": {
+                  "name": "Controls"
+                },
+                "position": {
+                  "basis": "50px",
+                  "shrink": 0
+                },
+                "props": {
+                  "style": {
+                    "classes": "AdHocTrends/ControlBar",
+                    "overflow": "visible"
+                  }
+                },
+                "type": "ia.container.flex"
+              }
+            ],
+            "meta": {
+              "name": "HeaderSmall"
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "classes": "AdHocTrends/Header",
+                "overflow": "visible"
+              }
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "MainTopControls"
+        },
+        "position": {
+          "shrink": 0
+        },
+        "propConfig": {
+          "props.breakpoint": {
+            "binding": {
+              "config": {
+                "expression": "{../PowerChart.props.config.responsiveDesignWidth}+2"
+              },
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "currentBreakpoint": "large",
+          "style": {
+            "maxHeight": "50px",
+            "zIndex": 1
+          }
+        },
+        "type": "ia.container.breakpt"
+      },
+      {
+        "meta": {
+          "name": "PowerChart"
+        },
+        "position": {
+          "basis": "500px",
+          "grow": 1
+        },
+        "props": {
+          "axes": [
+            {
+              "color": "#757A7F",
+              "dataFormat": "0,0.##",
+              "grid": {
+                "color": "#757A7F",
+                "dashArray": 0,
+                "opacity": 0.9,
+                "style": {
+                  "classes": ""
+                },
+                "visible": false
+              },
+              "label": {
+                "font": {
+                  "color": "#757A7F",
+                  "size": 10
+                },
+                "offset": 0,
+                "style": {
+                  "classes": ""
+                },
+                "text": "Bar"
+              },
+              "name": "Default",
+              "position": "left",
+              "range": {
+                "auto": false,
+                "max": 16,
+                "min": 0
+              },
+              "style": {
+                "classes": ""
+              },
+              "tick": {
+                "color": "#757A7F",
+                "count": "Auto",
+                "label": {
+                  "font": {
+                    "color": "#757A7F",
+                    "size": 10
+                  },
+                  "format": "Auto",
+                  "style": {
+                    "classes": ""
+                  }
+                },
+                "style": {
+                  "classes": ""
+                }
+              },
+              "width": 50
+            },
+            {
+              "color": "#757A7F",
+              "dataFormat": "0,0.##",
+              "grid": {
+                "color": "#757A7F",
+                "dashArray": 0,
+                "opacity": 0.9,
+                "style": {
+                  "classes": ""
+                },
+                "visible": false
+              },
+              "label": {
+                "font": {
+                  "color": "#757A7F",
+                  "size": 10
+                },
+                "offset": 0,
+                "style": {
+                  "classes": ""
+                },
+                "text": "%"
+              },
+              "name": "Percent",
+              "position": "left",
+              "range": {
+                "auto": false,
+                "max": 95,
+                "min": 0
+              },
+              "style": {
+                "classes": ""
+              },
+              "tick": {
+                "color": "#757A7F",
+                "count": "Auto",
+                "label": {
+                  "font": {
+                    "color": "#757A7F",
+                    "size": 10
+                  },
+                  "format": "Auto",
+                  "style": {
+                    "classes": ""
+                  }
+                },
+                "style": {
+                  "classes": ""
+                }
+              },
+              "width": 60
+            },
+            {
+              "color": "#757A7F",
+              "dataFormat": "0,0.##",
+              "grid": {
+                "color": "#757A7F",
+                "dashArray": 0,
+                "opacity": 0.9,
+                "style": {
+                  "classes": ""
+                },
+                "visible": false
+              },
+              "label": {
+                "font": {
+                  "color": "#757A7F",
+                  "size": 10
+                },
+                "offset": 0,
+                "style": {
+                  "classes": ""
+                },
+                "text": "kg/hr"
+              },
+              "name": "kg_hr",
+              "position": "left",
+              "range": {
+                "auto": true,
+                "max": null,
+                "min": null
+              },
+              "style": {
+                "classes": ""
+              },
+              "tick": {
+                "color": "#757A7F",
+                "count": "Auto",
+                "label": {
+                  "font": {
+                    "color": "#757A7F",
+                    "size": 10
+                  },
+                  "format": "Auto",
+                  "style": {
+                    "classes": ""
+                  }
+                },
+                "style": {
+                  "classes": ""
+                }
+              },
+              "width": 55
+            },
+            {
+              "color": "#757A7F",
+              "dataFormat": "0,0.##",
+              "grid": {
+                "color": "#757A7F",
+                "dashArray": 0,
+                "opacity": 0.9,
+                "style": {
+                  "classes": ""
+                },
+                "visible": false
+              },
+              "label": {
+                "font": {
+                  "color": "#757A7F",
+                  "size": 10
+                },
+                "offset": 0,
+                "style": {
+                  "classes": ""
+                },
+                "text": "°C"
+              },
+              "name": "Temperature",
+              "position": "left",
+              "range": {
+                "auto": true,
+                "max": "",
+                "min": ""
+              },
+              "style": {
+                "classes": ""
+              },
+              "tick": {
+                "color": "#757A7F",
+                "count": "Auto",
+                "label": {
+                  "font": {
+                    "color": "#757A7F",
+                    "size": 10
+                  },
+                  "format": "Auto",
+                  "style": {
+                    "classes": ""
+                  }
+                },
+                "style": {
+                  "classes": ""
+                }
+              },
+              "width": 60
+            }
+          ],
+          "config": {
+            "measureOfTime": "minutes",
+            "rangeEndDate": {
+              "$": [
+                "ts",
+                0,
+                1783382329974
+              ],
+              "$ts": 1783382323952
+            },
+            "rangeStartDate": {
+              "$": [
+                "ts",
+                0,
+                1783382329974
+              ],
+              "$ts": 1783380529952
+            },
+            "unitOfTime": 30
+          },
+          "interaction": {
+            "chartZoomLevel": 1,
+            "rangeZoomLevel": 1
+          },
+          "legend": {
+            "visible": true
+          },
+          "pens": [
+            {
+              "axis": "",
+              "data": {
+                "aggregateMode": "default",
+                "source": "histprov:Edge Historian:/sys:Ignition-STXHEC-3KPK1OCB:/prov:edge:/tag:Boiler/Devices/SteamPressure/value"
+              },
+              "display": {
+                "breakLine": true,
+                "interpolation": "curveLinear",
+                "radius": 3,
+                "styles": {
+                  "highlighted": {
+                    "fill": {
+                      "color": "#63BEA2",
+                      "opacity": 1
+                    },
+                    "stroke": {
+                      "color": "#e2080d",
+                      "dashArray": 0,
+                      "opacity": 1,
+                      "width": 1
+                    }
+                  },
+                  "muted": {
+                    "fill": {
+                      "color": "#63BEA2",
+                      "opacity": 0.4
+                    },
+                    "stroke": {
+                      "color": "#e2080d",
+                      "dashArray": 0,
+                      "opacity": 0.4,
+                      "width": 1
+                    }
+                  },
+                  "normal": {
+                    "fill": {
+                      "color": "#63BEA2",
+                      "opacity": 0.8
+                    },
+                    "stroke": {
+                      "color": "#e2080d",
+                      "dashArray": 0,
+                      "opacity": 0.8,
+                      "width": 1
+                    }
+                  },
+                  "selected": {
+                    "fill": {
+                      "color": "#63BEA2",
+                      "opacity": 1
+                    },
+                    "stroke": {
+                      "color": "#e2080d",
+                      "dashArray": 0,
+                      "opacity": 1,
+                      "width": 1
+                    }
+                  }
+                },
+                "type": "line"
+              },
+              "enabled": true,
+              "name": "Steam Pressure",
+              "plot": 0,
+              "selectable": true,
+              "visible": true
+            },
+            {
+              "axis": "",
+              "data": {
+                "aggregateMode": "default",
+                "source": "histprov:Edge Historian:/sys:Ignition-STXHEC-3KPK1OCB:/prov:edge:/tag:Boiler/Setpoints/PressureCapacity/SP1/value"
+              },
+              "display": {
+                "breakLine": true,
+                "interpolation": "curveLinear",
+                "radius": 3,
+                "styles": {
+                  "highlighted": {
+                    "fill": {
+                      "color": "#FC8D62",
+                      "opacity": 1
+                    },
+                    "stroke": {
+                      "color": "#235274",
+                      "dashArray": 0,
+                      "opacity": 1,
+                      "width": 1
+                    }
+                  },
+                  "muted": {
+                    "fill": {
+                      "color": "#FC8D62",
+                      "opacity": 0.4
+                    },
+                    "stroke": {
+                      "color": "#235274",
+                      "dashArray": 0,
+                      "opacity": 0.4,
+                      "width": 1
+                    }
+                  },
+                  "normal": {
+                    "fill": {
+                      "color": "#FC8D62",
+                      "opacity": 0.8
+                    },
+                    "stroke": {
+                      "color": "#235274",
+                      "dashArray": 0,
+                      "opacity": 0.8,
+                      "width": 1
+                    }
+                  },
+                  "selected": {
+                    "fill": {
+                      "color": "#FC8D62",
+                      "opacity": 1
+                    },
+                    "stroke": {
+                      "color": "#235274",
+                      "dashArray": 0,
+                      "opacity": 1,
+                      "width": 1
+                    }
+                  }
+                },
+                "type": "line"
+              },
+              "enabled": true,
+              "name": "Steam Pressure SP",
+              "plot": 0,
+              "selectable": true,
+              "visible": true
+            },
+            {
+              "axis": "Percent",
+              "data": {
+                "aggregateMode": "default",
+                "source": "histprov:Edge Historian:/sys:Ignition-STXHEC-3KPK1OCB:/prov:edge:/tag:Boiler/Common/FiringRate/value"
+              },
+              "display": {
+                "breakLine": true,
+                "interpolation": "curveLinear",
+                "radius": 3,
+                "styles": {
+                  "highlighted": {
+                    "fill": {
+                      "color": "#8DA0CB",
+                      "opacity": 1
+                    },
+                    "stroke": {
+                      "color": "#b2b923",
+                      "dashArray": 0,
+                      "opacity": 1,
+                      "width": 1
+                    }
+                  },
+                  "muted": {
+                    "fill": {
+                      "color": "#8DA0CB",
+                      "opacity": 0.4
+                    },
+                    "stroke": {
+                      "color": "#b2b923",
+                      "dashArray": 0,
+                      "opacity": 0.4,
+                      "width": 1
+                    }
+                  },
+                  "normal": {
+                    "fill": {
+                      "color": "#8DA0CB",
+                      "opacity": 0.8
+                    },
+                    "stroke": {
+                      "color": "#b2b923",
+                      "dashArray": 0,
+                      "opacity": 0.8,
+                      "width": 1
+                    }
+                  },
+                  "selected": {
+                    "fill": {
+                      "color": "#8DA0CB",
+                      "opacity": 1
+                    },
+                    "stroke": {
+                      "color": "#b2b923",
+                      "dashArray": 0,
+                      "opacity": 1,
+                      "width": 1
+                    }
+                  }
+                },
+                "type": "line"
+              },
+              "enabled": true,
+              "name": "Firing Rate",
+              "plot": 0,
+              "selectable": true,
+              "visible": true
+            },
+            {
+              "axis": "kg_hr",
+              "data": {
+                "aggregateMode": "default",
+                "source": "histprov:Edge Historian:/sys:Ignition-STXHEC-3KPK1OCB:/prov:edge:/tag:Boiler/Devices/Inputs/SteamFlowInput/Eng"
+              },
+              "display": {
+                "breakLine": true,
+                "interpolation": "curveLinear",
+                "radius": 3,
+                "styles": {
+                  "highlighted": {
+                    "fill": {
+                      "color": "#A6D854",
+                      "opacity": 1
+                    },
+                    "stroke": {
+                      "color": "#94ccf0",
+                      "dashArray": 0,
+                      "opacity": 1,
+                      "width": 1
+                    }
+                  },
+                  "muted": {
+                    "fill": {
+                      "color": "#A6D854",
+                      "opacity": 0.4
+                    },
+                    "stroke": {
+                      "color": "#94ccf0",
+                      "dashArray": 0,
+                      "opacity": 0.4,
+                      "width": 1
+                    }
+                  },
+                  "normal": {
+                    "fill": {
+                      "color": "#A6D854",
+                      "opacity": 0.8
+                    },
+                    "stroke": {
+                      "color": "#94ccf0",
+                      "dashArray": 0,
+                      "opacity": 0.8,
+                      "width": 1
+                    }
+                  },
+                  "selected": {
+                    "fill": {
+                      "color": "#A6D854",
+                      "opacity": 1
+                    },
+                    "stroke": {
+                      "color": "#94ccf0",
+                      "dashArray": 0,
+                      "opacity": 1,
+                      "width": 1
+                    }
+                  }
+                },
+                "type": "line"
+              },
+              "enabled": true,
+              "name": "Steam Flow",
+              "plot": 0,
+              "selectable": true,
+              "visible": true
+            },
+            {
+              "axis": "Temperature",
+              "data": {
+                "aggregateMode": "default",
+                "source": "histprov:Edge Historian:/sys:Ignition-STXHEC-3KPK1OCB:/prov:edge:/tag:Boiler/Common/BackendTemperature/value"
+              },
+              "display": {
+                "breakLine": true,
+                "interpolation": "curveLinear",
+                "radius": 3,
+                "styles": {
+                  "highlighted": {
+                    "fill": {
+                      "color": "#FFD930",
+                      "opacity": 1
+                    },
+                    "stroke": {
+                      "color": "#dea957",
+                      "dashArray": 0,
+                      "opacity": 1,
+                      "width": 1
+                    }
+                  },
+                  "muted": {
+                    "fill": {
+                      "color": "#FFD930",
+                      "opacity": 0.4
+                    },
+                    "stroke": {
+                      "color": "#dea957",
+                      "dashArray": 0,
+                      "opacity": 0.4,
+                      "width": 1
+                    }
+                  },
+                  "normal": {
+                    "fill": {
+                      "color": "#FFD930",
+                      "opacity": 0.8
+                    },
+                    "stroke": {
+                      "color": "#dea957",
+                      "dashArray": 0,
+                      "opacity": 0.8,
+                      "width": 1
+                    }
+                  },
+                  "selected": {
+                    "fill": {
+                      "color": "#FFD930",
+                      "opacity": 1
+                    },
+                    "stroke": {
+                      "color": "#dea957",
+                      "dashArray": 0,
+                      "opacity": 1,
+                      "width": 1
+                    }
+                  }
+                },
+                "type": "line"
+              },
+              "enabled": true,
+              "name": "Backend Temperature",
+              "plot": 0,
+              "selectable": true,
+              "visible": true
+            },
+            {
+              "axis": "Percent",
+              "data": {
+                "aggregateMode": "default",
+                "source": "histprov:Edge Historian:/sys:Ignition-STXHEC-3KPK1OCB:/prov:edge:/tag:Boiler/Devices/Inputs/OpacityInput/Eng"
+              },
+              "display": {
+                "breakLine": true,
+                "interpolation": "curveLinear",
+                "radius": 3,
+                "styles": {
+                  "highlighted": {
+                    "fill": {
+                      "color": "#E5C494",
+                      "opacity": 1
+                    },
+                    "stroke": {
+                      "color": "#2fad46",
+                      "dashArray": 0,
+                      "opacity": 1,
+                      "width": 1
+                    }
+                  },
+                  "muted": {
+                    "fill": {
+                      "color": "#E5C494",
+                      "opacity": 0.4
+                    },
+                    "stroke": {
+                      "color": "#2fad46",
+                      "dashArray": 0,
+                      "opacity": 0.4,
+                      "width": 1
+                    }
+                  },
+                  "normal": {
+                    "fill": {
+                      "color": "#E5C494",
+                      "opacity": 0.8
+                    },
+                    "stroke": {
+                      "color": "#2fad46",
+                      "dashArray": 0,
+                      "opacity": 0.8,
+                      "width": 1
+                    }
+                  },
+                  "selected": {
+                    "fill": {
+                      "color": "#E5C494",
+                      "opacity": 1
+                    },
+                    "stroke": {
+                      "color": "#2fad46",
+                      "dashArray": 0,
+                      "opacity": 1,
+                      "width": 1
+                    }
+                  }
+                },
+                "type": "line"
+              },
+              "enabled": true,
+              "name": "Opacity",
+              "plot": 0,
+              "selectable": true,
+              "visible": true
+            },
+            {
+              "axis": "Percent",
+              "data": {
+                "aggregateMode": "default",
+                "source": "histprov:Edge Historian:/sys:Ignition-STXHEC-3KPK1OCB:/prov:edge:/tag:Boiler/Common/O2/value"
+              },
+              "display": {
+                "breakLine": true,
+                "interpolation": "curveLinear",
+                "radius": 3,
+                "styles": {
+                  "highlighted": {
+                    "fill": {
+                      "color": "#E5C494",
+                      "opacity": 1
+                    },
+                    "stroke": {
+                      "color": "#a61891",
+                      "dashArray": 0,
+                      "opacity": 1,
+                      "width": 1
+                    }
+                  },
+                  "muted": {
+                    "fill": {
+                      "color": "#E5C494",
+                      "opacity": 0.4
+                    },
+                    "stroke": {
+                      "color": "#a61891",
+                      "dashArray": 0,
+                      "opacity": 0.4,
+                      "width": 1
+                    }
+                  },
+                  "normal": {
+                    "fill": {
+                      "color": "#E5C494",
+                      "opacity": 0.8
+                    },
+                    "stroke": {
+                      "color": "#a61891",
+                      "dashArray": 0,
+                      "opacity": 0.8,
+                      "width": 1
+                    }
+                  },
+                  "selected": {
+                    "fill": {
+                      "color": "#E5C494",
+                      "opacity": 1
+                    },
+                    "stroke": {
+                      "color": "#a61891",
+                      "dashArray": 0,
+                      "opacity": 1,
+                      "width": 1
+                    }
+                  }
+                },
+                "type": "line"
+              },
+              "enabled": true,
+              "name": "Oxygen",
+              "plot": 0,
+              "selectable": true,
+              "visible": true
+            }
+          ],
+          "plots": [
+            {
+              "color": "var(--neutral-10)",
+              "markers": [],
+              "relativeWeight": 1,
+              "style": {
+                "classes": ""
+              }
+            }
+          ],
+          "timeAxis": {
+            "color": "#737676"
+          },
+          "title": {
+            "font": {
+              "color": ""
+            },
+            "text": "Combustion",
+            "visible": true
+          }
+        },
+        "type": "ia.chart.powerchart"
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "events": {
+                      "dom": {
+                        "onKeyPress": {
+                          "config": {
+                            "script": "\tself.view.rootContainer.setTitle(self.props.text)\n\tif event.key \u003d\u003d \u0027Enter\u0027:\n\t\tself.view.rootContainer.closeFunction()\n\t\t# clearing own text during key press will not work\n\t\t# must be cleared it after this event\n\t\timport threading\n\t\tdef resetText():\n\t\t\tself.props.text \u003d \u0027\u0027\n\t\tthreading.Timer(0.3, resetText).start()\n\t\t"
+                          },
+                          "scope": "G",
+                          "type": "script"
+                        }
+                      }
+                    },
+                    "meta": {
+                      "name": "Title"
+                    },
+                    "position": {
+                      "basis": "60px",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "deferUpdates": false,
+                      "placeholder": "Enter a new title or leave blank to clear...",
+                      "rejectUpdatesWhileFocused": false
+                    },
+                    "type": "ia.input.text-field"
+                  },
+                  {
+                    "meta": {
+                      "name": "SaveSpacer"
+                    },
+                    "position": {
+                      "basis": "8px",
+                      "shrink": 0
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "children": [
+                      {
+                        "events": {
+                          "component": {
+                            "onActionPerformed": {
+                              "config": {
+                                "script": "\tself.view.rootContainer.closeFunction()\n\tself.parent.getSibling(\u0027Title\u0027).props.text \u003d \u0027\u0027"
+                              },
+                              "scope": "G",
+                              "type": "script"
+                            }
+                          }
+                        },
+                        "meta": {
+                          "name": "Cancel"
+                        },
+                        "position": {
+                          "basis": "80px",
+                          "grow": 1
+                        },
+                        "props": {
+                          "primary": false,
+                          "style": {
+                            "classes": "AdHocTrends/CancelButtonMobile"
+                          },
+                          "text": "Cancel",
+                          "textStyle": {
+                            "fontSize": "20px"
+                          }
+                        },
+                        "type": "ia.input.button"
+                      },
+                      {
+                        "events": {
+                          "component": {
+                            "onActionPerformed": {
+                              "config": {
+                                "script": "\tnewTitle \u003d self.parent.getSibling(\u0027Title\u0027).props.text\n\tself.parent.getSibling(\u0027Title\u0027).props.text \u003d \u0027\u0027\n\t\n\tself.view.rootContainer.closeFunction()\n\tself.view.rootContainer.setTitle(newTitle)"
+                              },
+                              "scope": "G",
+                              "type": "script"
+                            }
+                          }
+                        },
+                        "meta": {
+                          "name": "Save"
+                        },
+                        "position": {
+                          "basis": "80px",
+                          "grow": 1
+                        },
+                        "props": {
+                          "style": {
+                            "classes": "AdHocTrends/SaveLoadButtonMobile"
+                          },
+                          "text": "Save",
+                          "textStyle": {
+                            "fontSize": "20px"
+                          }
+                        },
+                        "type": "ia.input.button"
+                      }
+                    ],
+                    "meta": {
+                      "name": "CancelSave"
+                    },
+                    "position": {
+                      "basis": "60px",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "style": {
+                        "overflow": "visible"
+                      }
+                    },
+                    "type": "ia.container.flex"
+                  }
+                ],
+                "meta": {
+                  "name": "SetTitle"
+                },
+                "position": {
+                  "display": false,
+                  "shrink": 0
+                },
+                "propConfig": {
+                  "position.display": {
+                    "binding": {
+                      "config": {
+                        "expression": "{view.custom.activeControl} \u003d {this.meta.name}"
+                      },
+                      "type": "expr"
+                    },
+                    "persistent": true
+                  }
+                },
+                "props": {
+                  "direction": "column",
+                  "justify": "flex-end",
+                  "style": {
+                    "classes": "AdHocTrends/MobileFunctionBar",
+                    "overflow": "visible"
+                  }
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "events": {
+                          "dom": {
+                            "onKeyDown": {
+                              "config": {
+                                "script": "\tif event.key \u003d\u003d \u0027Enter\u0027:\n\t\tself.view.rootContainer.closeFunction()\n\t\t# the value entered will not yet be availble\n\t\t# must trigger the new rate after this event is done\n\t\timport threading\n\t\tdef setNewRate():\n\t\t\tself.view.rootContainer.setRate(self.props.value)\n\t\tthreading.Timer(0.3, setNewRate).start()\n\t\t\n\t\t"
+                              },
+                              "scope": "G",
+                              "type": "script"
+                            }
+                          }
+                        },
+                        "meta": {
+                          "name": "Rate"
+                        },
+                        "position": {
+                          "basis": "60px",
+                          "grow": 1
+                        },
+                        "props": {
+                          "align": "left",
+                          "format": "0,0",
+                          "inputBounds": {
+                            "minimum": 0
+                          },
+                          "placeholder": "Enter a new rate for real-time mode...",
+                          "style": {
+                            "height": "60px"
+                          },
+                          "value": 5000
+                        },
+                        "type": "ia.input.numeric-entry-field"
+                      },
+                      {
+                        "meta": {
+                          "name": "Units"
+                        },
+                        "position": {
+                          "basis": "50px"
+                        },
+                        "props": {
+                          "text": "(ms)"
+                        },
+                        "type": "ia.display.label"
+                      }
+                    ],
+                    "meta": {
+                      "name": "RateInput"
+                    },
+                    "position": {
+                      "basis": "60px",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "style": {
+                        "overflow": "visible"
+                      }
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "meta": {
+                      "name": "InputSpacer"
+                    },
+                    "position": {
+                      "basis": "8px"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "children": [
+                      {
+                        "events": {
+                          "component": {
+                            "onActionPerformed": {
+                              "config": {
+                                "script": "\tself.view.rootContainer.closeFunction()\n"
+                              },
+                              "scope": "G",
+                              "type": "script"
+                            }
+                          }
+                        },
+                        "meta": {
+                          "name": "Cancel"
+                        },
+                        "position": {
+                          "basis": "80px",
+                          "grow": 1
+                        },
+                        "props": {
+                          "primary": false,
+                          "style": {
+                            "classes": "AdHocTrends/CancelButtonMobile"
+                          },
+                          "text": "Cancel",
+                          "textStyle": {
+                            "fontSize": "20px"
+                          }
+                        },
+                        "type": "ia.input.button"
+                      },
+                      {
+                        "events": {
+                          "component": {
+                            "onActionPerformed": {
+                              "config": {
+                                "script": "\tnewRate \u003d self.parent.parent.getChild(\u0027RateInput/Rate\u0027).props.value\n\t\n\tself.view.rootContainer.closeFunction()\n\tself.view.rootContainer.setRate(newRate)"
+                              },
+                              "scope": "G",
+                              "type": "script"
+                            }
+                          }
+                        },
+                        "meta": {
+                          "name": "Save"
+                        },
+                        "position": {
+                          "basis": "80px",
+                          "grow": 1
+                        },
+                        "props": {
+                          "style": {
+                            "classes": "AdHocTrends/SaveLoadButtonMobile"
+                          },
+                          "text": "Save",
+                          "textStyle": {
+                            "fontSize": "20px"
+                          }
+                        },
+                        "type": "ia.input.button"
+                      }
+                    ],
+                    "meta": {
+                      "name": "CancelSave"
+                    },
+                    "position": {
+                      "basis": "60px",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "style": {
+                        "overflow": "visible"
+                      }
+                    },
+                    "type": "ia.container.flex"
+                  }
+                ],
+                "meta": {
+                  "name": "SetRefreshRate"
+                },
+                "position": {
+                  "display": false,
+                  "shrink": 0
+                },
+                "propConfig": {
+                  "position.display": {
+                    "binding": {
+                      "config": {
+                        "expression": "{view.custom.activeControl} \u003d {this.meta.name}"
+                      },
+                      "type": "expr"
+                    },
+                    "persistent": true
+                  }
+                },
+                "props": {
+                  "direction": "column",
+                  "justify": "flex-end",
+                  "style": {
+                    "classes": "AdHocTrends/MobileFunctionBar",
+                    "overflow": "visible"
+                  }
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "Plots"
+                    },
+                    "position": {
+                      "basis": "60px",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "checkedIcon": {
+                        "style": {
+                          "width": "60px"
+                        }
+                      },
+                      "selected": true,
+                      "text": "Plots",
+                      "uncheckedIcon": {
+                        "style": {
+                          "width": "60px"
+                        }
+                      }
+                    },
+                    "type": "ia.input.checkbox"
+                  },
+                  {
+                    "meta": {
+                      "name": "Display"
+                    },
+                    "position": {
+                      "basis": "60px",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "checkedIcon": {
+                        "style": {
+                          "width": "60px"
+                        }
+                      },
+                      "selected": true,
+                      "text": "Display Settings",
+                      "uncheckedIcon": {
+                        "style": {
+                          "width": "60px"
+                        }
+                      }
+                    },
+                    "type": "ia.input.checkbox"
+                  },
+                  {
+                    "children": [
+                      {
+                        "events": {
+                          "component": {
+                            "onActionPerformed": {
+                              "config": {
+                                "script": "\tself.view.rootContainer.closeFunction()\n"
+                              },
+                              "scope": "G",
+                              "type": "script"
+                            }
+                          }
+                        },
+                        "meta": {
+                          "name": "Cancel"
+                        },
+                        "position": {
+                          "basis": "80px",
+                          "grow": 1
+                        },
+                        "props": {
+                          "primary": false,
+                          "style": {
+                            "classes": "AdHocTrends/CancelButtonMobile"
+                          },
+                          "text": "Cancel",
+                          "textStyle": {
+                            "fontSize": "20px"
+                          }
+                        },
+                        "type": "ia.input.button"
+                      },
+                      {
+                        "events": {
+                          "component": {
+                            "onActionPerformed": {
+                              "config": {
+                                "script": "\tincludePlots \u003d self.parent.getSibling(\u0027Plots\u0027).props.selected\n\tincludeDisplay \u003d self.parent.getSibling(\u0027Display\u0027).props.selected\n\t\n\tself.view.rootContainer.closeFunction()\n\tself.view.rootContainer.saveToFile(includePlots, includeDisplay)\n\t"
+                              },
+                              "scope": "G",
+                              "type": "script"
+                            }
+                          }
+                        },
+                        "meta": {
+                          "name": "Save"
+                        },
+                        "position": {
+                          "basis": "80px",
+                          "grow": 1
+                        },
+                        "props": {
+                          "style": {
+                            "classes": "AdHocTrends/SaveLoadButtonMobile"
+                          },
+                          "text": "Save",
+                          "textStyle": {
+                            "fontSize": "20px"
+                          }
+                        },
+                        "type": "ia.input.button"
+                      }
+                    ],
+                    "meta": {
+                      "name": "CancelSave"
+                    },
+                    "position": {
+                      "basis": "60px",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "style": {
+                        "overflow": "visible"
+                      }
+                    },
+                    "type": "ia.container.flex"
+                  }
+                ],
+                "meta": {
+                  "name": "SaveToFile"
+                },
+                "position": {
+                  "display": false,
+                  "shrink": 0
+                },
+                "propConfig": {
+                  "position.display": {
+                    "binding": {
+                      "config": {
+                        "expression": "{view.custom.activeControl} \u003d {this.meta.name}"
+                      },
+                      "type": "expr"
+                    },
+                    "persistent": true
+                  }
+                },
+                "props": {
+                  "direction": "column",
+                  "justify": "flex-end",
+                  "style": {
+                    "classes": "AdHocTrends/MobileFunctionBar",
+                    "overflow": "visible"
+                  }
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "Plots"
+                    },
+                    "position": {
+                      "basis": "60px",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "checkedIcon": {
+                        "style": {
+                          "width": "60px"
+                        }
+                      },
+                      "selected": true,
+                      "text": "Plots",
+                      "uncheckedIcon": {
+                        "style": {
+                          "width": "60px"
+                        }
+                      }
+                    },
+                    "type": "ia.input.checkbox"
+                  },
+                  {
+                    "meta": {
+                      "name": "Display"
+                    },
+                    "position": {
+                      "basis": "60px",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "checkedIcon": {
+                        "style": {
+                          "width": "60px"
+                        }
+                      },
+                      "selected": true,
+                      "text": "Display Settings",
+                      "uncheckedIcon": {
+                        "style": {
+                          "width": "60px"
+                        }
+                      }
+                    },
+                    "type": "ia.input.checkbox"
+                  },
+                  {
+                    "children": [
+                      {
+                        "custom": {
+                          "configJson": ""
+                        },
+                        "events": {
+                          "component": {
+                            "onFileReceived": {
+                              "config": {
+                                "script": "\tself.custom.configJson \u003d event.file.getString()\n"
+                              },
+                              "scope": "G",
+                              "type": "script"
+                            }
+                          }
+                        },
+                        "meta": {
+                          "name": "FileUpload"
+                        },
+                        "position": {
+                          "basis": "60px",
+                          "grow": 1
+                        },
+                        "props": {
+                          "fileUploadIcon": {
+                            "path": "material/folder_open",
+                            "style": {
+                              "cursor": "pointer"
+                            }
+                          },
+                          "maxUploads": 1,
+                          "supportedFileTypes": [
+                            "JSON"
+                          ]
+                        },
+                        "type": "ia.input.fileupload"
+                      },
+                      {
+                        "meta": {
+                          "name": "BrowseLabel"
+                        },
+                        "position": {
+                          "shrink": 0
+                        },
+                        "props": {
+                          "text": "Browse (10 MB max)"
+                        },
+                        "type": "ia.display.label"
+                      }
+                    ],
+                    "meta": {
+                      "name": "Browse"
+                    },
+                    "position": {
+                      "basis": "60px",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "style": {
+                        "overflow": "visible"
+                      }
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "meta": {
+                      "name": "SaveSpacer"
+                    },
+                    "position": {
+                      "basis": "8px"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "children": [
+                      {
+                        "events": {
+                          "component": {
+                            "onActionPerformed": {
+                              "config": {
+                                "script": "\tself.view.rootContainer.closeFunction()\n\tself.parent.parent.getChild(\u0027Browse/FileUpload\u0027).custom.configJson \u003d \u0027\u0027"
+                              },
+                              "scope": "G",
+                              "type": "script"
+                            }
+                          }
+                        },
+                        "meta": {
+                          "name": "Cancel"
+                        },
+                        "position": {
+                          "basis": "80px",
+                          "grow": 1
+                        },
+                        "props": {
+                          "primary": false,
+                          "style": {
+                            "classes": "AdHocTrends/CancelButtonMobile"
+                          },
+                          "text": "Cancel",
+                          "textStyle": {
+                            "fontSize": "20px"
+                          }
+                        },
+                        "type": "ia.input.button"
+                      },
+                      {
+                        "events": {
+                          "component": {
+                            "onActionPerformed": {
+                              "config": {
+                                "script": "\tincludePlots \u003d self.parent.getSibling(\u0027Plots\u0027).props.selected\n\tincludeDisplay \u003d self.parent.getSibling(\u0027Display\u0027).props.selected\n\t\n\tself.view.rootContainer.closeFunction()\n\t\n\tself.view.rootContainer.loadFromFile(self.parent.parent.getChild(\u0027Browse/FileUpload\u0027).custom.configJson, includePlots, includeDisplay)\n\tself.parent.parent.getChild(\u0027Browse/FileUpload\u0027).custom.configJson \u003d \u0027\u0027"
+                              },
+                              "scope": "G",
+                              "type": "script"
+                            }
+                          }
+                        },
+                        "meta": {
+                          "name": "Load"
+                        },
+                        "position": {
+                          "basis": "80px",
+                          "grow": 1
+                        },
+                        "props": {
+                          "style": {
+                            "classes": "AdHocTrends/SaveLoadButtonMobile"
+                          },
+                          "text": "Load",
+                          "textStyle": {
+                            "fontSize": "20px"
+                          }
+                        },
+                        "type": "ia.input.button"
+                      }
+                    ],
+                    "meta": {
+                      "name": "CancelLoad"
+                    },
+                    "position": {
+                      "basis": "60px",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "style": {
+                        "overflow": "visible"
+                      }
+                    },
+                    "type": "ia.container.flex"
+                  }
+                ],
+                "meta": {
+                  "name": "LoadFromFile"
+                },
+                "position": {
+                  "display": false,
+                  "shrink": 0
+                },
+                "propConfig": {
+                  "position.display": {
+                    "binding": {
+                      "config": {
+                        "expression": "{view.custom.activeControl} \u003d {this.meta.name}"
+                      },
+                      "type": "expr"
+                    },
+                    "persistent": true
+                  }
+                },
+                "props": {
+                  "direction": "column",
+                  "justify": "flex-end",
+                  "style": {
+                    "classes": "AdHocTrends/MobileFunctionBar",
+                    "overflow": "visible"
+                  }
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "Plots"
+                    },
+                    "position": {
+                      "basis": "60px",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "checkedIcon": {
+                        "style": {
+                          "width": "60px"
+                        }
+                      },
+                      "selected": true,
+                      "text": "Plots",
+                      "uncheckedIcon": {
+                        "style": {
+                          "width": "60px"
+                        }
+                      }
+                    },
+                    "type": "ia.input.checkbox"
+                  },
+                  {
+                    "meta": {
+                      "name": "Display"
+                    },
+                    "position": {
+                      "basis": "60px",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "checkedIcon": {
+                        "style": {
+                          "width": "60px"
+                        }
+                      },
+                      "selected": true,
+                      "text": "Display Settings",
+                      "uncheckedIcon": {
+                        "style": {
+                          "width": "60px"
+                        }
+                      }
+                    },
+                    "type": "ia.input.checkbox"
+                  },
+                  {
+                    "custom": {
+                      "key": "value"
+                    },
+                    "meta": {
+                      "name": "Charts"
+                    },
+                    "position": {
+                      "basis": "60px",
+                      "shrink": 0
+                    },
+                    "propConfig": {
+                      "props.options": {
+                        "binding": {
+                          "config": {
+                            "fallbackDelay": 2.5,
+                            "mode": "indirect",
+                            "references": {
+                              "1": "{view.custom.tagPath}"
+                            },
+                            "tagPath": "{1}"
+                          },
+                          "transforms": [
+                            {
+                              "code": "\treturn self.view.rootContainer.getListOfTrendsDropdown(value)",
+                              "type": "script"
+                            }
+                          ],
+                          "type": "tag"
+                        }
+                      }
+                    },
+                    "props": {
+                      "placeholder": {
+                        "text": "Select a chart..."
+                      },
+                      "search": {
+                        "noResultsText": "No charts found..."
+                      },
+                      "showClearIcon": true,
+                      "style": {
+                        "classes": "AdHocTrends/DropDown"
+                      },
+                      "value": null
+                    },
+                    "type": "ia.input.dropdown"
+                  },
+                  {
+                    "meta": {
+                      "name": "SaveSpacer"
+                    },
+                    "position": {
+                      "basis": "8px",
+                      "shrink": 0
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "children": [
+                      {
+                        "events": {
+                          "component": {
+                            "onActionPerformed": {
+                              "config": {
+                                "script": "\tself.view.rootContainer.closeFunction()\n\tself.parent.getSibling(\u0027Charts\u0027).props.value \u003d None"
+                              },
+                              "scope": "G",
+                              "type": "script"
+                            }
+                          }
+                        },
+                        "meta": {
+                          "name": "Cancel"
+                        },
+                        "position": {
+                          "basis": "80px",
+                          "grow": 1
+                        },
+                        "props": {
+                          "primary": false,
+                          "style": {
+                            "classes": "AdHocTrends/CancelButtonMobile"
+                          },
+                          "text": "Cancel",
+                          "textStyle": {
+                            "fontSize": "20px"
+                          }
+                        },
+                        "type": "ia.input.button"
+                      },
+                      {
+                        "events": {
+                          "component": {
+                            "onActionPerformed": {
+                              "config": {
+                                "script": "\tincludePlots \u003d self.parent.getSibling(\u0027Plots\u0027).props.selected\n\tincludeDisplay \u003d self.parent.getSibling(\u0027Display\u0027).props.selected\n\ttagPath \u003d self.view.custom.tagPath\n\tconfigId \u003d self.parent.getSibling(\u0027Charts\u0027).props.value\n\t\n\tself.view.rootContainer.closeFunction()\n\t\n\tself.view.rootContainer.loadFromTag(tagPath, configId, includePlots, includeDisplay)\n\tself.parent.getSibling(\u0027Charts\u0027).props.value \u003d None"
+                              },
+                              "scope": "G",
+                              "type": "script"
+                            }
+                          }
+                        },
+                        "meta": {
+                          "name": "Load"
+                        },
+                        "position": {
+                          "basis": "80px",
+                          "grow": 1
+                        },
+                        "props": {
+                          "style": {
+                            "classes": "AdHocTrends/SaveLoadButtonMobile"
+                          },
+                          "text": "Load",
+                          "textStyle": {
+                            "fontSize": "20px"
+                          }
+                        },
+                        "type": "ia.input.button"
+                      }
+                    ],
+                    "meta": {
+                      "name": "CancelLoad"
+                    },
+                    "position": {
+                      "basis": "60px",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "style": {
+                        "overflow": "visible"
+                      }
+                    },
+                    "type": "ia.container.flex"
+                  }
+                ],
+                "meta": {
+                  "name": "LoadFromTag"
+                },
+                "position": {
+                  "display": false,
+                  "shrink": 0
+                },
+                "propConfig": {
+                  "position.display": {
+                    "binding": {
+                      "config": {
+                        "expression": "{view.custom.activeControl} \u003d {this.meta.name}"
+                      },
+                      "type": "expr"
+                    },
+                    "persistent": true
+                  }
+                },
+                "props": {
+                  "direction": "column",
+                  "style": {
+                    "classes": "AdHocTrends/MobileFunctionBar",
+                    "overflow": "visible"
+                  }
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "Plots"
+                    },
+                    "position": {
+                      "basis": "60px",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "checkedIcon": {
+                        "style": {
+                          "width": "60px"
+                        }
+                      },
+                      "selected": true,
+                      "text": "Plots",
+                      "uncheckedIcon": {
+                        "style": {
+                          "width": "60px"
+                        }
+                      }
+                    },
+                    "type": "ia.input.checkbox"
+                  },
+                  {
+                    "meta": {
+                      "name": "Display"
+                    },
+                    "position": {
+                      "basis": "60px",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "checkedIcon": {
+                        "style": {
+                          "width": "60px"
+                        }
+                      },
+                      "selected": true,
+                      "text": "Display Settings",
+                      "uncheckedIcon": {
+                        "style": {
+                          "width": "60px"
+                        }
+                      }
+                    },
+                    "type": "ia.input.checkbox"
+                  },
+                  {
+                    "meta": {
+                      "name": "Default"
+                    },
+                    "position": {
+                      "basis": "60px",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "checkedIcon": {
+                        "style": {
+                          "width": "60px"
+                        }
+                      },
+                      "text": "Default",
+                      "uncheckedIcon": {
+                        "style": {
+                          "width": "60px"
+                        }
+                      }
+                    },
+                    "type": "ia.input.checkbox"
+                  },
+                  {
+                    "meta": {
+                      "name": "Private"
+                    },
+                    "position": {
+                      "basis": "60px",
+                      "shrink": 0
+                    },
+                    "propConfig": {
+                      "position.display": {
+                        "binding": {
+                          "config": {
+                            "expression": "{session.props.auth.authenticated}"
+                          },
+                          "type": "expr"
+                        }
+                      }
+                    },
+                    "props": {
+                      "checkedIcon": {
+                        "style": {
+                          "width": "60px"
+                        }
+                      },
+                      "text": "Store Privately",
+                      "uncheckedIcon": {
+                        "style": {
+                          "width": "60px"
+                        }
+                      }
+                    },
+                    "type": "ia.input.checkbox"
+                  },
+                  {
+                    "meta": {
+                      "name": "ChartSpacer"
+                    },
+                    "position": {
+                      "basis": "8px",
+                      "shrink": 0
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "custom": {
+                      "key": "value"
+                    },
+                    "meta": {
+                      "name": "Charts"
+                    },
+                    "position": {
+                      "basis": "60px",
+                      "shrink": 0
+                    },
+                    "propConfig": {
+                      "props.options": {
+                        "binding": {
+                          "config": {
+                            "fallbackDelay": 2.5,
+                            "mode": "indirect",
+                            "references": {
+                              "1": "{view.custom.tagPath}"
+                            },
+                            "tagPath": "{1}"
+                          },
+                          "transforms": [
+                            {
+                              "code": "\treturn self.view.rootContainer.getListOfTrendsDropdown(value)",
+                              "type": "script"
+                            }
+                          ],
+                          "type": "tag"
+                        }
+                      }
+                    },
+                    "props": {
+                      "allowCustomOptions": true,
+                      "placeholder": {
+                        "text": "Select or create a chart..."
+                      },
+                      "search": {
+                        "noResultsText": "No charts found..."
+                      },
+                      "showClearIcon": true,
+                      "style": {
+                        "classes": "AdHocTrends/DropDown"
+                      },
+                      "value": null
+                    },
+                    "type": "ia.input.dropdown"
+                  },
+                  {
+                    "meta": {
+                      "name": "InputSpacer"
+                    },
+                    "position": {
+                      "basis": "8px",
+                      "shrink": 0
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "children": [
+                      {
+                        "events": {
+                          "component": {
+                            "onActionPerformed": {
+                              "config": {
+                                "script": "\tself.view.rootContainer.closeFunction()\n\tself.parent.getSibling(\u0027Charts\u0027).props.value \u003d None"
+                              },
+                              "scope": "G",
+                              "type": "script"
+                            }
+                          }
+                        },
+                        "meta": {
+                          "name": "Cancel"
+                        },
+                        "position": {
+                          "basis": "80px",
+                          "grow": 1
+                        },
+                        "props": {
+                          "primary": false,
+                          "style": {
+                            "classes": "AdHocTrends/CancelButtonMobile"
+                          },
+                          "text": "Cancel",
+                          "textStyle": {
+                            "fontSize": "20px"
+                          }
+                        },
+                        "type": "ia.input.button"
+                      },
+                      {
+                        "events": {
+                          "component": {
+                            "onActionPerformed": {
+                              "config": {
+                                "script": "\tincludePlots \u003d self.parent.getSibling(\u0027Plots\u0027).props.selected\n\tincludeDisplay \u003d self.parent.getSibling(\u0027Display\u0027).props.selected\n\tprivate \u003d self.session.props.auth.authenticated and self.parent.getSibling(\u0027Private\u0027).props.selected\n\tdefault \u003d self.parent.parent.getChild(\"Default\").props.selected\n\ttagPath \u003d self.view.custom.tagPath\n\tconfigId \u003d self.parent.getSibling(\u0027Charts\u0027).props.value\n\t\n\tself.view.rootContainer.closeFunction()\n\t\n\tself.view.rootContainer.saveToTag(tagPath, configId, includePlots, includeDisplay, private, default)\n\tself.parent.getSibling(\u0027Charts\u0027).props.value \u003d None\n"
+                              },
+                              "scope": "G",
+                              "type": "script"
+                            }
+                          }
+                        },
+                        "meta": {
+                          "name": "Save"
+                        },
+                        "position": {
+                          "basis": "80px",
+                          "grow": 1
+                        },
+                        "props": {
+                          "style": {
+                            "classes": "AdHocTrends/SaveLoadButtonMobile"
+                          },
+                          "text": "Save",
+                          "textStyle": {
+                            "fontSize": "20px"
+                          }
+                        },
+                        "type": "ia.input.button"
+                      }
+                    ],
+                    "meta": {
+                      "name": "CancelSave"
+                    },
+                    "position": {
+                      "basis": "60px"
+                    },
+                    "props": {
+                      "style": {
+                        "overflow": "visible"
+                      }
+                    },
+                    "type": "ia.container.flex"
+                  }
+                ],
+                "meta": {
+                  "name": "SaveToTag"
+                },
+                "position": {
+                  "display": false,
+                  "shrink": 0
+                },
+                "propConfig": {
+                  "position.display": {
+                    "binding": {
+                      "config": {
+                        "expression": "{view.custom.activeControl} \u003d {this.meta.name}"
+                      },
+                      "type": "expr"
+                    },
+                    "persistent": true
+                  }
+                },
+                "props": {
+                  "direction": "column",
+                  "style": {
+                    "classes": "AdHocTrends/MobileFunctionBar",
+                    "overflow": "visible"
+                  }
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "custom": {
+                      "key": "value"
+                    },
+                    "meta": {
+                      "name": "Charts"
+                    },
+                    "position": {
+                      "basis": "60px",
+                      "shrink": 0
+                    },
+                    "propConfig": {
+                      "props.options": {
+                        "binding": {
+                          "config": {
+                            "fallbackDelay": 2.5,
+                            "mode": "indirect",
+                            "references": {
+                              "1": "{view.custom.tagPath}"
+                            },
+                            "tagPath": "{1}"
+                          },
+                          "transforms": [
+                            {
+                              "code": "\treturn self.view.rootContainer.getListOfTrendsDropdown(value)",
+                              "type": "script"
+                            }
+                          ],
+                          "type": "tag"
+                        }
+                      }
+                    },
+                    "props": {
+                      "allowCustomOptions": true,
+                      "placeholder": {
+                        "text": "Select or create a chart..."
+                      },
+                      "search": {
+                        "noResultsText": "No charts found..."
+                      },
+                      "showClearIcon": true,
+                      "style": {
+                        "classes": "AdHocTrends/DropDown"
+                      },
+                      "value": null
+                    },
+                    "type": "ia.input.dropdown"
+                  },
+                  {
+                    "meta": {
+                      "name": "InputSpacer"
+                    },
+                    "position": {
+                      "basis": "8px",
+                      "shrink": 0
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "children": [
+                      {
+                        "events": {
+                          "component": {
+                            "onActionPerformed": {
+                              "config": {
+                                "script": "\tself.view.rootContainer.closeFunction()\n\tself.parent.getSibling(\u0027Charts\u0027).props.value \u003d None"
+                              },
+                              "scope": "G",
+                              "type": "script"
+                            }
+                          }
+                        },
+                        "meta": {
+                          "name": "Cancel"
+                        },
+                        "position": {
+                          "basis": "80px",
+                          "grow": 1
+                        },
+                        "props": {
+                          "primary": false,
+                          "style": {
+                            "classes": "AdHocTrends/CancelButtonMobile"
+                          },
+                          "text": "Cancel",
+                          "textStyle": {
+                            "fontSize": "20px"
+                          }
+                        },
+                        "type": "ia.input.button"
+                      },
+                      {
+                        "events": {
+                          "component": {
+                            "onActionPerformed": {
+                              "config": {
+                                "script": "\ttagPath \u003d self.view.custom.tagPath\n\tconfigId \u003d self.parent.getSibling(\u0027Charts\u0027).props.value\n\t\n\tself.view.rootContainer.closeFunction()\n\t\n\tself.view.rootContainer.delTrend(tagPath, configId)\n\tself.parent.getSibling(\u0027Charts\u0027).props.value \u003d None\n"
+                              },
+                              "scope": "G",
+                              "type": "script"
+                            }
+                          }
+                        },
+                        "meta": {
+                          "name": "Delete"
+                        },
+                        "position": {
+                          "basis": "80px",
+                          "grow": 1
+                        },
+                        "props": {
+                          "style": {
+                            "classes": "AdHocTrends/SaveLoadButtonMobile"
+                          },
+                          "text": "Delete",
+                          "textStyle": {
+                            "fontSize": "20px"
+                          }
+                        },
+                        "type": "ia.input.button"
+                      }
+                    ],
+                    "meta": {
+                      "name": "CancelSave"
+                    },
+                    "position": {
+                      "basis": "60px"
+                    },
+                    "props": {
+                      "style": {
+                        "overflow": "visible"
+                      }
+                    },
+                    "type": "ia.container.flex"
+                  }
+                ],
+                "meta": {
+                  "name": "DelFromTag"
+                },
+                "position": {
+                  "display": false,
+                  "shrink": 0
+                },
+                "propConfig": {
+                  "position.display": {
+                    "binding": {
+                      "config": {
+                        "expression": "{view.custom.activeControl} \u003d {this.meta.name}"
+                      },
+                      "type": "expr"
+                    },
+                    "persistent": true
+                  }
+                },
+                "props": {
+                  "direction": "column",
+                  "style": {
+                    "classes": "AdHocTrends/MobileFunctionBar",
+                    "overflow": "visible"
+                  }
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "custom": {
+                      "title": "Load from Tag"
+                    },
+                    "events": {
+                      "component": {
+                        "onActionPerformed": {
+                          "config": {
+                            "script": "\tself.view.rootContainer.toggleFunction(self.meta.name, None, self.custom.title)"
+                          },
+                          "scope": "G",
+                          "type": "script"
+                        }
+                      }
+                    },
+                    "meta": {
+                      "name": "LoadFromTag"
+                    },
+                    "position": {
+                      "basis": "35px"
+                    },
+                    "props": {
+                      "image": {
+                        "icon": {
+                          "color": "var(--neutral-70)",
+                          "path": "material/playlist_play"
+                        }
+                      },
+                      "primary": false,
+                      "style": {
+                        "classes": "AdHocTrends/LeftRadiusMobile AdHocTrends/MobileControl"
+                      },
+                      "text": ""
+                    },
+                    "type": "ia.input.button"
+                  },
+                  {
+                    "custom": {
+                      "title": "Save to Tag"
+                    },
+                    "events": {
+                      "component": {
+                        "onActionPerformed": {
+                          "config": {
+                            "script": "\tself.view.rootContainer.toggleFunction(self.meta.name, None, self.custom.title)"
+                          },
+                          "scope": "G",
+                          "type": "script"
+                        }
+                      }
+                    },
+                    "meta": {
+                      "name": "SaveToTag"
+                    },
+                    "position": {
+                      "basis": "35px"
+                    },
+                    "props": {
+                      "image": {
+                        "icon": {
+                          "color": "var(--neutral-70)",
+                          "path": "material/playlist_add"
+                        },
+                        "width": 23
+                      },
+                      "primary": false,
+                      "style": {
+                        "borderLeftWidth": "0px",
+                        "classes": "AdHocTrends/MobileControl AdHocTrends/NoRadiusMobile"
+                      },
+                      "text": ""
+                    },
+                    "type": "ia.input.button"
+                  },
+                  {
+                    "custom": {
+                      "title": "Save from Tag"
+                    },
+                    "events": {
+                      "component": {
+                        "onActionPerformed": {
+                          "config": {
+                            "script": "\tself.view.rootContainer.toggleFunction(self.meta.name, None, self.custom.title)"
+                          },
+                          "scope": "G",
+                          "type": "script"
+                        }
+                      }
+                    },
+                    "meta": {
+                      "name": "DelFromTag"
+                    },
+                    "position": {
+                      "basis": "35px"
+                    },
+                    "props": {
+                      "image": {
+                        "icon": {
+                          "color": "var(--neutral-70)",
+                          "path": "material/delete_sweep"
+                        },
+                        "width": 23
+                      },
+                      "primary": false,
+                      "style": {
+                        "borderLeftWidth": "0px",
+                        "classes": "AdHocTrends/MobileControl AdHocTrends/RightRadiusMobile"
+                      },
+                      "text": ""
+                    },
+                    "type": "ia.input.button"
+                  },
+                  {
+                    "meta": {
+                      "name": "SaveFileSpacer"
+                    },
+                    "position": {
+                      "basis": "8px"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "custom": {
+                      "title": "Load File"
+                    },
+                    "events": {
+                      "component": {
+                        "onActionPerformed": {
+                          "config": {
+                            "script": "\tself.view.rootContainer.toggleFunction(self.meta.name, None, self.custom.title)"
+                          },
+                          "scope": "G",
+                          "type": "script"
+                        }
+                      }
+                    },
+                    "meta": {
+                      "name": "LoadFromFile"
+                    },
+                    "position": {
+                      "basis": "35px"
+                    },
+                    "props": {
+                      "image": {
+                        "icon": {
+                          "color": "var(--neutral-70)",
+                          "path": "material/folder_open"
+                        }
+                      },
+                      "primary": false,
+                      "style": {
+                        "classes": "AdHocTrends/LeftRadiusMobile AdHocTrends/MobileControl"
+                      },
+                      "text": ""
+                    },
+                    "type": "ia.input.button"
+                  },
+                  {
+                    "custom": {
+                      "title": "Save File"
+                    },
+                    "events": {
+                      "component": {
+                        "onActionPerformed": {
+                          "config": {
+                            "script": "\tself.view.rootContainer.toggleFunction(self.meta.name, None, self.custom.title)"
+                          },
+                          "scope": "G",
+                          "type": "script"
+                        }
+                      }
+                    },
+                    "meta": {
+                      "name": "SaveToFile"
+                    },
+                    "position": {
+                      "basis": "35px"
+                    },
+                    "props": {
+                      "image": {
+                        "icon": {
+                          "color": "var(--neutral-70)",
+                          "path": "material/save"
+                        },
+                        "width": 23
+                      },
+                      "primary": false,
+                      "style": {
+                        "borderLeftWidth": "0px",
+                        "classes": "AdHocTrends/MobileControl AdHocTrends/RightRadiusMobile"
+                      },
+                      "text": ""
+                    },
+                    "type": "ia.input.button"
+                  },
+                  {
+                    "meta": {
+                      "name": "SetRefreshRateSpacer"
+                    },
+                    "position": {
+                      "basis": "8px"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "custom": {
+                      "title": "Set Real-Time Refresh Rate"
+                    },
+                    "events": {
+                      "component": {
+                        "onActionPerformed": {
+                          "config": {
+                            "script": "\tself.view.rootContainer.toggleFunction(self.meta.name, \u0027root/MobileBottomControls/FooterSmall/SetRefreshRate/RateInput/Rate\u0027, self.custom.title)"
+                          },
+                          "scope": "G",
+                          "type": "script"
+                        }
+                      }
+                    },
+                    "meta": {
+                      "name": "SetRefreshRate"
+                    },
+                    "position": {
+                      "basis": "35px"
+                    },
+                    "props": {
+                      "image": {
+                        "icon": {
+                          "color": "var(--neutral-70)",
+                          "path": "material/access_time"
+                        }
+                      },
+                      "primary": false,
+                      "style": {
+                        "classes": "AdHocTrends/LeftRadiusMobile AdHocTrends/MobileControl"
+                      },
+                      "text": ""
+                    },
+                    "type": "ia.input.button"
+                  },
+                  {
+                    "events": {
+                      "component": {
+                        "onActionPerformed": {
+                          "config": {
+                            "script": "\tself.view.rootContainer.togglePause()"
+                          },
+                          "scope": "G",
+                          "type": "script"
+                        }
+                      }
+                    },
+                    "meta": {
+                      "name": "Pause"
+                    },
+                    "position": {
+                      "basis": "35px"
+                    },
+                    "propConfig": {
+                      "props.image.icon.color": {
+                        "binding": {
+                          "config": {
+                            "expression": "if({this.props.primary}, \u0027var(--neutral-20)\u0027, \u0027var(--neutral-70)\u0027)"
+                          },
+                          "type": "expr"
+                        }
+                      },
+                      "props.primary": {
+                        "binding": {
+                          "config": {
+                            "expression": "{...../PowerChart.props.config.refreshRate} \u003d 0"
+                          },
+                          "type": "expr"
+                        }
+                      }
+                    },
+                    "props": {
+                      "image": {
+                        "icon": {
+                          "path": "material/pause_circle_outline"
+                        },
+                        "width": 23
+                      },
+                      "style": {
+                        "borderLeftWidth": "0px",
+                        "classes": "AdHocTrends/MobileControl AdHocTrends/RightRadiusMobile"
+                      },
+                      "text": ""
+                    },
+                    "type": "ia.input.button"
+                  },
+                  {
+                    "meta": {
+                      "name": "SetTitleSpacer"
+                    },
+                    "position": {
+                      "basis": "8px"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "custom": {
+                      "title": "Set Title"
+                    },
+                    "events": {
+                      "component": {
+                        "onActionPerformed": {
+                          "config": {
+                            "script": "\tself.view.rootContainer.toggleFunction(self.meta.name, \u0027root/MobileBottomControls/FooterSmall/SetTitle/Title\u0027, self.custom.title)"
+                          },
+                          "scope": "G",
+                          "type": "script"
+                        }
+                      }
+                    },
+                    "meta": {
+                      "name": "SetTitle"
+                    },
+                    "position": {
+                      "basis": "36px",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "image": {
+                        "icon": {
+                          "color": "var(--neutral-70)",
+                          "path": "material/text_fields"
+                        }
+                      },
+                      "primary": false,
+                      "style": {
+                        "classes": "AdHocTrends/FullRadiusMobile AdHocTrends/MobileControl"
+                      },
+                      "text": ""
+                    },
+                    "type": "ia.input.button"
+                  }
+                ],
+                "meta": {
+                  "name": "Controls"
+                },
+                "position": {
+                  "basis": "50px",
+                  "shrink": 0
+                },
+                "props": {
+                  "justify": "center",
+                  "style": {
+                    "classes": "AdHocTrends/MobileControlBar",
+                    "overflow": "visible"
+                  }
+                },
+                "type": "ia.container.flex"
+              }
+            ],
+            "meta": {
+              "name": "FooterSmall"
+            },
+            "props": {
+              "direction": "column",
+              "justify": "flex-end",
+              "style": {
+                "classes": "AdHocTrends/Header",
+                "overflow": "visible"
+              }
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "MobileBottomControls"
+        },
+        "position": {
+          "shrink": 0
+        },
+        "propConfig": {
+          "props.breakpoint": {
+            "binding": {
+              "config": {
+                "expression": "{../PowerChart.props.config.responsiveDesignWidth}+2"
+              },
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "currentBreakpoint": "large",
+          "style": {
+            "maxHeight": "50px",
+            "zIndex": 1
+          }
+        },
+        "type": "ia.container.breakpt"
+      }
+    ],
+    "events": {
+      "system": {
+        "onStartup": {
+          "config": {
+            "script": "\ttagPath \u003d self.view.custom.tagPath\n\t#Load default trend at startup if not in designer\n\tif self.session.props.device.type !\u003d \"designer\":\n\t\tself.view.rootContainer.getDefaultTrend(tagPath)"
+          },
+          "scope": "G",
+          "type": "script"
+        }
+      }
+    },
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "overflow": "visible"
+      }
+    },
+    "scripts": {
+      "customMethods": [
+        {
+          "name": "toggleFunction",
+          "params": [
+            "name",
+            "focusElement",
+            "title"
+          ],
+          "script": "\t# toggle just forwards to the open/close methods based on what\u0027s currently selected\n\t# visibility of each feature is based on the name that is stored in the activeControl property\n\tif self.view.custom.activeControl \u003d\u003d name:\n\t\tself.view.rootContainer.closeFunction()\n\telse:\n\t\tself.view.rootContainer.openFunction(name, focusElement, title)\n\t\t"
+        },
+        {
+          "name": "closeFunction",
+          "params": [],
+          "script": "\tself.view.custom.activeControl \u003d None\n\tself.view.custom.functionTitle \u003d \u0027\u0027"
+        },
+        {
+          "name": "openFunction",
+          "params": [
+            "name",
+            "focusElement",
+            "title"
+          ],
+          "script": "\tself.view.custom.activeControl \u003d name\n\tself.view.custom.functionTitle \u003d title\n\t\n\t# special case for auto focusing specific elements when opened\n\t# currently used for title and rate \n\t# a delay was necessary in order to allow the input component to become visible first, before focusing\n\tif focusElement:\n\t\timport threading\n\t\tdef focusWorker():\n\t\t\tself.view.getChild(focusElement).focus()\n\t\tthreading.Timer(0.3, focusWorker).start()"
+        },
+        {
+          "name": "setTitle",
+          "params": [
+            "title"
+          ],
+          "script": "\t# sets or hides the title of the chart\n\t# if you simply set it to empty,\n\t#  it still includes some extra whitespace where the title would be\n\tif title:\n\t\tself.view.getChild(\u0027root/PowerChart\u0027).props.title.text \u003d title\n\t\tself.view.getChild(\u0027root/PowerChart\u0027).props.title.visible \u003d True\n\telse:\n\t\tself.view.getChild(\u0027root/PowerChart\u0027).props.title.text \u003d \u0027\u0027\n\t\tself.view.getChild(\u0027root/PowerChart\u0027).props.title.visible \u003d False"
+        },
+        {
+          "name": "setRate",
+          "params": [
+            "rate"
+          ],
+          "script": "\tself.view.getChild(\u0027root/PowerChart\u0027).props.config.refreshRate \u003d rate"
+        },
+        {
+          "name": "saveToFile",
+          "params": [
+            "includePlots",
+            "includeDisplay"
+          ],
+          "script": "\tconfig \u003d self.view.rootContainer.getConfigJson(includePlots, includeDisplay)\n\tsystem.perspective.download(\u0027chartsettings.json\u0027, config)\n"
+        },
+        {
+          "name": "loadFromFile",
+          "params": [
+            "configJson",
+            "includePlots",
+            "includeDisplay"
+          ],
+          "script": "\t# save files are split into two sections -\n\t#  the configured plots (pens/axes/plots) and the overall display settings (legends/columns)\n\tif configJson:\n\t\tconfig \u003d system.util.jsonDecode(configJson.decode(\u0027utf-8\u0027))\n\t\tconfig \u003d self.view.rootContainer.propertyTreeRestoreDate(config)\n\t\t\n\t\tpowerChart \u003d self.view.getChild(\u0027root/PowerChart\u0027)\n\t\tif includePlots:\n\t\t\tif \u0027config\u0027 in config:\n\t\t\t\tpowerChart.props.config \u003d config[\u0027config\u0027]\n\t\t\t\t\n\t\t\tif \u0027axes\u0027 in config:\n\t\t\t\tpowerChart.props.axes \u003d config[\u0027axes\u0027]\n\t\t\tif \u0027pens\u0027 in config:\n\t\t\t\tpowerChart.props.pens \u003d config[\u0027pens\u0027]\n\t\t\tif \u0027plots\u0027 in config:\n\t\t\t\tpowerChart.props.plots \u003d config[\u0027plots\u0027]\n\t\t\tif \u0027title\u0027 in config:\n\t\t\t\tpowerChart.props.title \u003d config[\u0027title\u0027]\n\t\t\t\n\t\tif includeDisplay:\n\t\t\tif \u0027timeAxis\u0027 in config:\n\t\t\t\tpowerChart.props.timeAxis \u003d config[\u0027timeAxis\u0027]\n\t\t\tif \u0027interaction\u0027 in config:\n\t\t\t\t# range brushes are not currently writable through the property tree\n\t\t\t\tconfig[\u0027interaction\u0027][\u0027rangeBrush\u0027][\u0027values\u0027] \u003d []\n\t\t\t\tpowerChart.props.interaction \u003d config[\u0027interaction\u0027]\n\t\t\tif \u0027dataColumns\u0027 in config:\n\t\t\t\tpowerChart.props.dataColumns \u003d config[\u0027dataColumns\u0027]\n\t\t\tif \u0027legend\u0027 in config:\n\t\t\t\tpowerChart.props.legend \u003d config[\u0027legend\u0027]\n"
+        },
+        {
+          "name": "togglePause",
+          "params": [],
+          "script": "\t# this will store the current refresh rate before setting it to 0 so it can be unpaused later\n\tpowerChart \u003d self.view.getChild(\u0027root/PowerChart\u0027)\n\tif powerChart.props.config.refreshRate \u003d\u003d 0:\n\t\tself.view.rootContainer.setRate(self.view.custom.refreshRate)\n\telse:\n\t\tself.view.custom.refreshRate \u003d powerChart.props.config.refreshRate\n\t\tself.view.rootContainer.setRate(0)"
+        },
+        {
+          "name": "loadFromTag",
+          "params": [
+            "tagPath",
+            "configId",
+            "includePlots",
+            "includeDisplay"
+          ],
+          "script": "\tlogger \u003d system.util.getLogger(\u0027Ad Hoc Trends\u0027)\n\tif not tagPath or configId is None:\n\t\treturn\n\t\n\t#read tag \t\t\n\ttrendTag \u003d system.tag.readBlocking([tagPath + \"[\u0027Trends\u0027]\"]) \t\n\ttrendArray \u003d trendTag[0].value\n\t\n\t#Get trend config\n\ttrendConfig \u003d trendArray[configId][\u0027Config\u0027]\n\t\n\tself.view.rootContainer.loadFromFile(trendConfig, includePlots, includeDisplay)\n\t"
+        },
+        {
+          "name": "saveToTag",
+          "params": [
+            "tagPath",
+            "configId",
+            "includePlots",
+            "includeDisplay",
+            "private",
+            "default"
+          ],
+          "script": "\tif not tagPath or configId is None:\n\t\treturn\n\t\n\tconfigJson \u003d self.view.rootContainer.getConfigJson(includePlots, includeDisplay)\n\n\t#If default set first reset default props of all trends\n\tif default:\n\t\tself.view.rootContainer.resetDefault(tagPath)\n\t\n\t# if the user creates a new chart, then the config id will be a string\n\t# otherwise it will be a number, representing the existing row to update\n\tif isinstance(configId, unicode):\n\t\tself.view.rootContainer.addTrend(tagPath, configId, private, default, configJson)\n\telse:\n\t\tself.view.rootContainer.editTrend(tagPath, configId, private, default, configJson)\t"
+        },
+        {
+          "name": "delFromTag",
+          "params": [
+            "tagPath",
+            "configId"
+          ],
+          "script": "\tif not tagPath or configId is None:\n\t\treturn\n\n\tself.view.rootContainer.delTrend(tagPath, configId)"
+        },
+        {
+          "name": "getConfigJson",
+          "params": [
+            "includePlots",
+            "includeDisplay"
+          ],
+          "script": "\tconfig \u003d {}\n\tpowerChart \u003d self.view.getChild(\u0027root/PowerChart\u0027)\n\n\t# added a deepcopy utility that includes an option to convert Date to Instant format string\n\n\tif includePlots:\n\t\tconfig[\u0027config\u0027] \u003d self.view.rootContainer.propertyDeepcopy(powerChart.props.config, True)\n\t\tconfig[\u0027axes\u0027] \u003d self.view.rootContainer.propertyDeepcopy(powerChart.props.axes, True)\n\t\tconfig[\u0027pens\u0027] \u003d self.view.rootContainer.propertyDeepcopy(powerChart.props.pens, True)\n\t\tconfig[\u0027plots\u0027] \u003d self.view.rootContainer.propertyDeepcopy(powerChart.props.plots, True)\n\t\tconfig[\u0027title\u0027] \u003d self.view.rootContainer.propertyDeepcopy(powerChart.props.title, True)\n\t\t\n\tif includeDisplay:\n\t\tconfig[\u0027timeAxis\u0027] \u003d self.view.rootContainer.propertyDeepcopy(powerChart.props.timeAxis, True)\n\n\t\tconfig[\u0027interaction\u0027] \u003d self.view.rootContainer.propertyDeepcopy(powerChart.props.interaction, True)\n\t\t\n\t\tconfig[\u0027dataColumns\u0027] \u003d self.view.rootContainer.propertyDeepcopy(powerChart.props.dataColumns, True)\n\t\tconfig[\u0027legend\u0027] \u003d self.view.rootContainer.propertyDeepcopy(powerChart.props.legend, True)\n\t\n\t# this method easily converts the perspective property trees into json\n\t# using str() of the property itself can include various parts that are not json compatible\n\tif config:\n\t\tfrom com.inductiveautomation.ignition.common import TypeUtilities\n\t\treturn str(TypeUtilities.pyToGson(config))\n\treturn \u0027{}\u0027"
+        },
+        {
+          "name": "dateToInstant",
+          "params": [
+            "date"
+          ],
+          "script": "\t# using this to convert Date props into string format that can be stored and easily turned back into Date\n\t# using the type ultility converter to string alone does not work well enough as no timezone is included\n\n\treturn str(date.toInstant())"
+        },
+        {
+          "name": "dateFromInstant",
+          "params": [
+            "instant"
+          ],
+          "script": "\t# using this to convert a string in Instant form back to java.util.Date for certain props\n\tfrom java.util import Date\n\tfrom java.time import Instant\n\tif isinstance(instant, basestring):\n\t\treturn Date.from(Instant.parse(instant))\n\treturn Date.from(instant)"
+        },
+        {
+          "name": "propertyDeepcopy",
+          "params": [
+            "property",
+            "convertDates\u003dFalse"
+          ],
+          "script": "\t# utility for copying the values from a perspective prop tree\n\t# deepcopy() does not appear to work directly on the prop tree wrapper type\n\t# also converting Date object to Instant format string\n\t\n\timport collections\n\tfrom java.util import Date\n\t\n\tdef copyProperties(node):\n\t\t# perspective arrays and python lists (but not strings)\n\t\tif \u0027PropertyTreeScriptWrapper$ArrayWrapper\u0027 in str(type(node)) or \\\n\t\t(isinstance(node, collections.Sequence) and not isinstance(node, basestring)):\n\t\t\tnodeCopy \u003d []\n\t\t\tfor i in node:\n\t\t\t\tnodeCopy.append(copyProperties(i))\n\t\t\treturn nodeCopy\n\t\t# perspective objects and python dictionaries\n\t\telif \u0027PropertyTreeScriptWrapper$ObjectWrapper\u0027 in str(type(node)) or isinstance(node, collections.Mapping):\n\t\t\tnodeCopy \u003d {}\n\t\t\tfor k in node:\n\t\t\t\tnodeCopy[k] \u003d copyProperties(node[k])\n\t\t\treturn nodeCopy\n\t\t# single value, with optional date conversion\n\t\telse:\n\t\t\tif convertDates and isinstance(node, Date):\n\t\t\t\treturn self.view.rootContainer.dateToInstant(node)\n\t\t\treturn node\n\t\t\t\n\treturn copyProperties(property)"
+        },
+        {
+          "name": "propertyTreeRestoreDate",
+          "params": [
+            "propertyTree"
+          ],
+          "script": "\t# creates a new copy of the given property tree, replacing Instant formatted strings with java.util.Date\n\timport collections\n\t\n\tdef convertProperties(node):\n\t\t# perspective arrays and python lists (but not strings)\n\t\tif \u0027PropertyTreeScriptWrapper$ArrayWrapper\u0027 in str(type(node)) or \\\n\t\t(isinstance(node, collections.Sequence) and not isinstance(node, basestring)):\n\t\t\tnodeCopy \u003d []\n\t\t\tfor i in node:\n\t\t\t\tnodeCopy.append(convertProperties(i))\n\t\t\treturn nodeCopy\n\t\t# perspective objects and python dictionaries\n\t\telif \u0027PropertyTreeScriptWrapper$ObjectWrapper\u0027 in str(type(node)) or isinstance(node, collections.Mapping):\n\t\t\tnodeCopy \u003d {}\n\t\t\tfor k in node:\n\t\t\t\tnodeCopy[k] \u003d convertProperties(node[k])\n\t\t\treturn nodeCopy\n\t\t# single value\n\t\telse:\n\t\t\t# this will attempt to convert the string back into Date, otherwise just returns the value\n\t\t\tif isinstance(node, basestring):\n\t\t\t\ttry:\n\t\t\t\t\treturn self.view.rootContainer.dateFromInstant(node)\n\t\t\t\texcept:\n\t\t\t\t\treturn node\n\t\t\treturn node\n\t\t\t\n\treturn convertProperties(propertyTree)"
+        },
+        {
+          "name": "addTrend",
+          "params": [
+            "tagPath",
+            "configId",
+            "private",
+            "default",
+            "configJson"
+          ],
+          "script": "\t#read tag \t\t\n\ttrendTag \u003d system.tag.readBlocking([tagPath + \"[\u0027Trends\u0027]\"]) \t\n\ttrendArray \u003d trendTag[0].value\n\n\t#trend object, that will be used in add to build a new trend\n\ttrend \u003d {\n\t  \"Name\": \"\",\n\t  \"Config\": \"\",\n\t  \"Private\": False,\n\t  \"Username\": \"\",\n\t  \"Default\": False\n\t}\n\t\n\t#Check if first trend, then set default to true\n\tif not len(trendArray) \u003e0:\n\t\tdefault \u003d True\n\n\t#Save value from trend, dropdown, checkbox to trend object\n\ttrend[\u0027Name\u0027] \u003d configId\n\ttrend[\u0027Config\u0027] \u003d configJson\n\ttrend[\u0027Private\u0027] \u003d private\n\ttrend[\u0027Username\u0027] \u003d self.session.props.auth.user.userName\n\ttrend[\u0027Default\u0027] \u003d default\n\t\n\ttrendArray.append(trend)\n\t\n\t#write back to the tag\t\t\n\tfinalList \u003d [i for i in trendArray] #findMatching returns a java array list which is not compatiable with json\n\tjsonItems \u003d system.util.jsonEncode(finalList)\n\tsystem.tag.writeBlocking([tagPath + \"[\u0027Trends\u0027]\"], [jsonItems])"
+        },
+        {
+          "name": "editTrend",
+          "params": [
+            "tagPath",
+            "configId",
+            "private",
+            "default",
+            "configJson"
+          ],
+          "script": "\t#read tag \t\t\n\ttrendTag \u003d system.tag.readBlocking([tagPath + \"[\u0027Trends\u0027]\"]) \t\n\ttrendArray \u003d trendTag[0].value\n\n\t#update value from trend, dropdown, checkbox to trend object\n\ttrendArray[configId][\u0027Config\u0027] \u003d configJson\n\ttrendArray[configId][\u0027Private\u0027] \u003d private\n\ttrendArray[configId][\u0027Default\u0027] \u003d default\n\t\n\t#write back to the tag\t\t\n\tfinalList \u003d [i for i in trendArray] #findMatching returns a java array list which is not compatiable with json\n\tjsonItems \u003d system.util.jsonEncode(finalList)\n\tsystem.tag.writeBlocking([tagPath + \"[\u0027Trends\u0027]\"], [jsonItems])"
+        },
+        {
+          "name": "delTrend",
+          "params": [
+            "tagPath",
+            "configId"
+          ],
+          "script": "\t#read tag \t\t\n\ttrendTag \u003d system.tag.readBlocking([tagPath + \"[\u0027Trends\u0027]\"]) \t\n\ttrendArray \u003d trendTag[0].value\n\n\t#del list item\n\tdel trendArray[configId]\n\t\t\n\t#write back to the tag\t\t\n\tfinalList \u003d [i for i in trendArray] #findMatching returns a java array list which is not compatiable with json\n\tjsonItems \u003d system.util.jsonEncode(finalList)\n\tsystem.tag.writeBlocking([tagPath + \"[\u0027Trends\u0027]\"], [jsonItems])"
+        },
+        {
+          "name": "resetDefault",
+          "params": [
+            "tagPath"
+          ],
+          "script": "\t# implement your method here\t#read tag \t\t\n\ttrendTag \u003d system.tag.readBlocking([tagPath + \"[\u0027Trends\u0027]\"]) \t\n\ttrendArray \u003d trendTag[0].value\n\n\t#update default value for all trends\n\tfor trend in range(len(trendArray)):\n\t\ttrendArray[trend][\u0027Default\u0027] \u003d False\n\n\t#write back to the tag\t\t\n\tfinalList \u003d [i for i in trendArray] #findMatching returns a java array list which is not compatiable with json\n\tjsonItems \u003d system.util.jsonEncode(finalList)\n\tsystem.tag.writeBlocking([tagPath + \"[\u0027Trends\u0027]\"], [jsonItems])"
+        },
+        {
+          "name": "getDefaultTrend",
+          "params": [
+            "tagPath"
+          ],
+          "script": "\t# implement your method here\t#read tag \t\t\n\ttrendTag \u003d system.tag.readBlocking([tagPath + \"[\u0027Trends\u0027]\"]) \t\n\ttrendArray \u003d trendTag[0].value\n\n\t#Get default trend and load it\n\tfor trend in range(len(trendArray)):\n\t\tif trendArray[trend][\u0027Default\u0027]:\n\t\t\tconfigId \u003d trend\n\t\t\tincludePlots \u003d True\n\t\t\tincludeDisplay \u003d True\n\t\t\tself.view.rootContainer.loadFromTag(tagPath, configId, includePlots, includeDisplay)\n"
+        },
+        {
+          "name": "getListOfTrendsDropdown",
+          "params": [
+            "value"
+          ],
+          "script": "    options \u003d []\n    idx \u003d 0\n\n    # Safely convert value to a normal dict if it\u0027s a PyDocumentObjectAdapter\n    try:\n        value \u003d dict(value)\n    except:\n        return options  # Bail out if it\u0027s not convertible\n\n    trendArray \u003d value.get(\u0027Trends\u0027, [])\n\n    for trend in trendArray:\n        isPrivate \u003d trend.get(\u0027Private\u0027, False)\n        isDefault \u003d trend.get(\u0027Default\u0027, False)\n        username \u003d trend.get(\u0027Username\u0027, \"\")\n        actualUser \u003d self.session.props.auth.user.userName\n\n        if not isPrivate or (isPrivate and username \u003d\u003d actualUser):\n            if isDefault:\n                label \u003d \"{} (Default)\".format(trend.get(\u0027Name\u0027, \u0027\u0027))\n            else:\n                label \u003d trend.get(\u0027Name\u0027, \u0027\u0027)\n            option \u003d {\n                \u0027label\u0027: label,\n                \u0027value\u0027: idx,\n                \u0027Default\u0027: isDefault\n            }\n            options.append(option)\n            idx +\u003d 1\n\n    # Sort so default appears first\n    options \u003d sorted(options, key\u003dlambda item: (not item[\u0027Default\u0027]))\n\n    # Remove the temporary \u0027Default\u0027 key before returning\n    for option in options:\n        option.pop(\u0027Default\u0027, None)\n\n    return options"
+        }
+      ],
+      "extensionFunctions": null,
+      "messageHandlers": []
+    },
+    "type": "ia.container.flex"
+  }
+}

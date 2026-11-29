@@ -1,0 +1,16 @@
+[
+  {
+    "dataType": "Boolean",
+    "defaultValue": true,
+    "name": "RecipeFakePath",
+    "tagType": "AtomicTag",
+    "valueSource": "memory"
+  },
+  {
+    "dataType": "Boolean",
+    "defaultValue": true,
+    "name": "RecipeFakePath1",
+    "tagType": "AtomicTag",
+    "valueSource": "memory"
+  }
+]

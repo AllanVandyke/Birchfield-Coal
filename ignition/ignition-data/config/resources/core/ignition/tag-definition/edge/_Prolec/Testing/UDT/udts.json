@@ -1,0 +1,133 @@
+[
+  {
+    "name": "AnalogueInput",
+    "parameters": {
+      "Description": {
+        "dataType": "String",
+        "value": "Analogue Input"
+      },
+      "EngUnits": {
+        "dataType": "String",
+        "value": "Hz"
+      },
+      "popupTemplate": {
+        "dataType": "String",
+        "value": "popup-vsd"
+      }
+    },
+    "tagType": "UdtInstance",
+    "typeId": "_v1/BaseUDTs/AnalogueInput"
+  },
+  {
+    "name": "AnalogueOutput",
+    "parameters": {
+      "Description": {
+        "dataType": "String",
+        "value": "Analouge Output"
+      },
+      "cfgTagPath": {
+        "dataType": "String",
+        "value": "N150"
+      }
+    },
+    "tagType": "UdtInstance",
+    "typeId": "_v1/BaseUDTs/AnalogueOutput"
+  },
+  {
+    "name": "AnaloguePoint",
+    "parameters": {
+      "Description": {
+        "dataType": "String",
+        "value": "AnaloguePoint"
+      }
+    },
+    "tagType": "UdtInstance",
+    "typeId": "_v1/BaseUDTs/AnaloguePoint"
+  },
+  {
+    "name": "DOL",
+    "tagType": "UdtInstance",
+    "typeId": "_v1/BaseUDTs/DOL",
+    "tags": [
+      {
+        "name": "State",
+        "tagType": "AtomicTag",
+        "value": 0
+      }
+    ]
+  },
+  {
+    "name": "Sequence",
+    "parameters": {
+      "Description": {
+        "dataType": "String",
+        "value": "Sequence"
+      },
+      "cfgTagPath": {
+        "dataType": "String",
+        "value": "TagPath"
+      }
+    },
+    "tagType": "UdtInstance",
+    "typeId": "_v1/BaseUDTs/Sequence"
+  },
+  {
+    "name": "TestLabel",
+    "tagType": "UdtInstance",
+    "typeId": "Batching/DerivedUDTs/LabelText"
+  },
+  {
+    "name": "ValveControl",
+    "parameters": {
+      "Description": {
+        "dataType": "String",
+        "value": "Valve Control"
+      }
+    },
+    "tagType": "UdtInstance",
+    "typeId": "_v1/BaseUDTs/ValveControl",
+    "tags": [
+      {
+        "name": "State",
+        "tagType": "AtomicTag",
+        "value": 0
+      }
+    ]
+  },
+  {
+    "name": "ValveDigital",
+    "parameters": {
+      "Description": {
+        "dataType": "String",
+        "value": "Valve Digital"
+      }
+    },
+    "tagType": "UdtInstance",
+    "typeId": "_v1/BaseUDTs/ValveDigital"
+  },
+  {
+    "name": "VSD",
+    "parameters": {
+      "Description": {
+        "dataType": "String",
+        "value": "VSD Test"
+      }
+    },
+    "tagType": "UdtInstance",
+    "typeId": "_v1/BaseUDTs/VSD",
+    "tags": [
+      {
+        "engUnit": "Hz",
+        "name": "ActualFrequency",
+        "sourceTagPath": "[.]_Meta/Description",
+        "tagType": "AtomicTag",
+        "valueSource": "memory"
+      },
+      {
+        "name": "State",
+        "tagType": "AtomicTag",
+        "value": 0
+      }
+    ]
+  }
+]

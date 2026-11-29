@@ -1,0 +1,10 @@
+{
+  "base": {
+    "style": {
+      "backgroundColor": "#8AFF8A",
+      "borderColor": "#555555",
+      "borderStyle": "solid",
+      "borderWidth": "1px"
+    }
+  }
+}

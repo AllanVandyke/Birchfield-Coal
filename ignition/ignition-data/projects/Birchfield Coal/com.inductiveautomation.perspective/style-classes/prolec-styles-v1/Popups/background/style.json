@@ -1,0 +1,8 @@
+{
+  "base": {
+    "style": {
+      "backgroundColor": "var(--bg-popup)",
+      "fontFamily": "var(--font-family-popup)"
+    }
+  }
+}

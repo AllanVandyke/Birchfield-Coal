@@ -1,0 +1,329 @@
+{
+  "custom": {},
+  "params": {
+    "tagPath": "[edge]_Prolec/Testing/PowerChart/AnalogueInput"
+  },
+  "propConfig": {
+    "params.tagPath": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 480,
+      "width": 755
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "PowerChart"
+        },
+        "position": {
+          "basis": "600px",
+          "grow": 1
+        },
+        "propConfig": {
+          "props.axes[0].label.text": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "indirect",
+                "references": {
+                  "tagPath": "{view.params.tagPath}"
+                },
+                "tagPath": "{tagPath}/Parameters.EngUnits"
+              },
+              "type": "tag"
+            }
+          },
+          "props.pens[0].data.source": {
+            "binding": {
+              "config": {
+                "path": "view.params.tagPath"
+              },
+              "transforms": [
+                {
+                  "expression": "concat({value}, \"/Eng\")",
+                  "type": "expression"
+                }
+              ],
+              "type": "property"
+            }
+          },
+          "props.pens[1].data.source": {
+            "binding": {
+              "config": {
+                "path": "view.params.tagPath"
+              },
+              "transforms": [
+                {
+                  "expression": "concat({value}, \"/Setpoint\")",
+                  "type": "expression"
+                }
+              ],
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "axes": [
+            {
+              "color": "#757A7F",
+              "dataFormat": "0,0.##",
+              "grid": {
+                "color": "#757A7F",
+                "dashArray": 0,
+                "opacity": 0.9,
+                "style": {
+                  "classes": ""
+                },
+                "visible": false
+              },
+              "label": {
+                "font": {
+                  "color": "#757A7F",
+                  "size": 10
+                },
+                "offset": 0,
+                "style": {
+                  "classes": ""
+                }
+              },
+              "name": "Default",
+              "position": "left",
+              "range": {
+                "auto": true,
+                "max": "",
+                "min": ""
+              },
+              "style": {
+                "classes": ""
+              },
+              "tick": {
+                "color": "#757A7F",
+                "count": "Auto",
+                "label": {
+                  "font": {
+                    "color": "#757A7F",
+                    "size": 10
+                  },
+                  "format": "Auto",
+                  "style": {
+                    "classes": ""
+                  }
+                },
+                "style": {
+                  "classes": ""
+                }
+              },
+              "width": 60
+            }
+          ],
+          "config": {
+            "measureOfTime": "minutes",
+            "rangeEndDate": {
+              "$": [
+                "ts",
+                0,
+                1777586371320
+              ],
+              "$ts": 1777586368300
+            },
+            "rangeStartDate": {
+              "$": [
+                "ts",
+                0,
+                1777586371320
+              ],
+              "$ts": 1777585471300
+            },
+            "unitOfTime": 15
+          },
+          "interaction": {
+            "chartZoomLevel": 1,
+            "rangeZoomLevel": 1
+          },
+          "legend": {
+            "visible": true
+          },
+          "pens": [
+            {
+              "axis": "Default",
+              "data": {
+                "aggregateMode": "default"
+              },
+              "display": {
+                "breakLine": true,
+                "interpolation": "curveLinear",
+                "radius": 3,
+                "styles": {
+                  "highlighted": {
+                    "fill": {
+                      "color": "#00FF00",
+                      "opacity": 1
+                    },
+                    "stroke": {
+                      "color": "#00FF00",
+                      "dashArray": 0,
+                      "opacity": 1,
+                      "width": 1
+                    }
+                  },
+                  "muted": {
+                    "fill": {
+                      "color": "#00FF00",
+                      "opacity": 0.4
+                    },
+                    "stroke": {
+                      "color": "#00FF00",
+                      "dashArray": 0,
+                      "opacity": 0.4,
+                      "width": 1
+                    }
+                  },
+                  "normal": {
+                    "fill": {
+                      "color": "#00FF00",
+                      "opacity": 0.8
+                    },
+                    "stroke": {
+                      "color": "#00FF00",
+                      "dashArray": 0,
+                      "opacity": 0.8,
+                      "width": 1
+                    }
+                  },
+                  "selected": {
+                    "fill": {
+                      "color": "#00FF00",
+                      "opacity": 1
+                    },
+                    "stroke": {
+                      "color": "#00FF00",
+                      "dashArray": 0,
+                      "opacity": 1,
+                      "width": 1
+                    }
+                  }
+                },
+                "type": "line"
+              },
+              "enabled": true,
+              "name": "Actual",
+              "plot": 0,
+              "selectable": true,
+              "visible": true
+            },
+            {
+              "axis": "Default",
+              "data": {
+                "aggregateMode": "default"
+              },
+              "display": {
+                "breakLine": true,
+                "interpolation": "curveLinear",
+                "radius": 3,
+                "styles": {
+                  "highlighted": {
+                    "fill": {
+                      "color": "#db34eb",
+                      "opacity": 1
+                    },
+                    "stroke": {
+                      "color": "#db34eb",
+                      "dashArray": 0,
+                      "opacity": 1,
+                      "width": 1
+                    }
+                  },
+                  "muted": {
+                    "fill": {
+                      "color": "#db34eb",
+                      "opacity": 0.4
+                    },
+                    "stroke": {
+                      "color": "#db34eb",
+                      "dashArray": 0,
+                      "opacity": 0.4,
+                      "width": 1
+                    }
+                  },
+                  "normal": {
+                    "fill": {
+                      "color": "#db34eb",
+                      "opacity": 0.8
+                    },
+                    "stroke": {
+                      "color": "#db34eb",
+                      "dashArray": 0,
+                      "opacity": 0.8,
+                      "width": 1
+                    }
+                  },
+                  "selected": {
+                    "fill": {
+                      "color": "#db34eb",
+                      "opacity": 1
+                    },
+                    "stroke": {
+                      "color": "#db34eb",
+                      "dashArray": 0,
+                      "opacity": 1,
+                      "width": 1
+                    }
+                  }
+                },
+                "type": "line"
+              },
+              "enabled": true,
+              "name": "Setpoint",
+              "plot": 0,
+              "selectable": true,
+              "visible": true
+            }
+          ],
+          "plots": [
+            {
+              "color": "#000000",
+              "markers": [],
+              "relativeWeight": 1,
+              "style": {
+                "classes": ""
+              }
+            }
+          ]
+        },
+        "scripts": {
+          "customMethods": [
+            {
+              "name": "loadPen",
+              "params": [
+                "gatewayName",
+                "historyProvider",
+                "tagProvider",
+                "penName",
+                "tagPath",
+                "penColour",
+                "axis"
+              ],
+              "script": "\n\t\t    # Now, construct a historical source to refer to.\n\t\t\tsource \u003d \"histprov:{0}:/drv:{1}:/tag:{2}\".format(historyProvider, gatewayName, tagPath)\n\t\t\tpen \u003d {\n\t\t\t  \"visible\": True,\n\t\t\t  \"data\": {\n\t\t\t    \"aggregateMode\": \"default\",\n\t\t\t    \"source\": source\n\t\t\t  },\n\t\t\t  \"plot\": 0,\n\t\t\t  \"selectable\": True,\n\t\t\t  \"display\": {\n\t\t\t    \"interpolation\": \"curveLinear\",\n\t\t\t    \"breakLine\": True,\n\t\t\t    \"styles\": {\n\t\t\t      \"normal\": {\n\t\t\t        \"fill\": {\n\t\t\t          \"color\": penColour,\n\t\t\t          \"opacity\": 0.8\n\t\t\t        },\n\t\t\t        \"stroke\": {\n\t\t\t          \"color\": penColour,\n\t\t\t          \"width\": 1,\n\t\t\t          \"dashArray\": 0,\n\t\t\t          \"opacity\": 0.8\n\t\t\t        }\n\t\t\t      },\n\t\t\t      \"highlighted\": {\n\t\t\t        \"fill\": {\n\t\t\t          \"color\": penColour,\n\t\t\t          \"opacity\": 1\n\t\t\t        },\n\t\t\t        \"stroke\": {\n\t\t\t          \"color\": penColour,\n\t\t\t          \"width\": 1,\n\t\t\t          \"dashArray\": 0,\n\t\t\t          \"opacity\": 1\n\t\t\t        }\n\t\t\t      },\n\t\t\t      \"muted\": {\n\t\t\t        \"fill\": {\n\t\t\t          \"color\": penColour,\n\t\t\t          \"opacity\": 0.4\n\t\t\t        },\n\t\t\t        \"stroke\": {\n\t\t\t          \"color\": penColour,\n\t\t\t          \"width\": 1,\n\t\t\t          \"dashArray\": 0,\n\t\t\t          \"opacity\": 0.4\n\t\t\t        }\n\t\t\t      },\n\t\t\t      \"selected\": {\n\t\t\t        \"fill\": {\n\t\t\t          \"color\": penColour,\n\t\t\t          \"opacity\": 1\n\t\t\t        },\n\t\t\t        \"stroke\": {\n\t\t\t          \"color\": penColour,\n\t\t\t          \"width\": 1,\n\t\t\t          \"dashArray\": 0,\n\t\t\t          \"opacity\": 1\n\t\t\t        }\n\t\t\t      }\n\t\t\t    },\n\t\t\t    \"type\": \"line\",\n\t\t\t    \"radius\": 3\n\t\t\t  },\n\t\t\t  \"name\": penName,\n\t\t\t  \"axis\": axis,\n\t\t\t  \"enabled\": True\n\t\t\t}\n\t\t\tself.props.pens.append(pen)\n\t\t\t\n\t"
+            }
+          ],
+          "extensionFunctions": null,
+          "messageHandlers": []
+        },
+        "type": "ia.chart.powerchart"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column"
+    },
+    "type": "ia.container.flex"
+  }
+}

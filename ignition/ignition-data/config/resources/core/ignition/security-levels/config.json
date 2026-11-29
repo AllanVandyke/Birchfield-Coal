@@ -1,0 +1,36 @@
+{
+  "securityLevels": [
+    {
+      "children": [
+        {
+          "children": [
+            {
+              "children": [],
+              "name": "Prolec_Ignition_Administrator"
+            },
+            {
+              "children": [],
+              "name": "Prolec_Ignition_Boiler_Administrator"
+            },
+            {
+              "children": [],
+              "name": "Prolec_Ignition_Boiler_Engineer"
+            },
+            {
+              "children": [],
+              "name": "Prolec_Ignition_Boiler_Operator"
+            },
+            {
+              "children": [],
+              "name": "Prolec_Ignition_Boiler_Supervisor"
+            }
+          ],
+          "description": "Represents the roles that a user has.",
+          "name": "Roles"
+        }
+      ],
+      "description": "Represents a user who has been authenticated by the system.",
+      "name": "Authenticated"
+    }
+  ]
+}

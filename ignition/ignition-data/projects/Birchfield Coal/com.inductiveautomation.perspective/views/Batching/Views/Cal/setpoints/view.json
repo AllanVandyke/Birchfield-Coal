@@ -1,0 +1,154 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {
+    "defaultSize": {
+      "height": 1015,
+      "width": 1920
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Title"
+        },
+        "position": {
+          "basis": "6%",
+          "shrink": 0
+        },
+        "props": {
+          "params": {
+            "icon": "build",
+            "text": "Target Setpoints"
+          },
+          "path": "prolec-global-v1/Navigation/Page/Embedded/Title",
+          "style": {
+            "classes": "prolec-styles-v1/Labels/title-bar-background"
+          }
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "FlexContainer-left"
+            },
+            "position": {
+              "basis": "3.5%"
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Targets"
+                },
+                "position": {
+                  "basis": "100%"
+                },
+                "props": {
+                  "params": {
+                    "groupNumber": 1,
+                    "siloSelectedPath": "[edge]Batching/BlendSelections/SiloGroup1Selection"
+                  },
+                  "path": "prolec-global-v1/Templates/GroupTargets/Targets"
+                },
+                "type": "ia.display.view"
+              }
+            ],
+            "meta": {
+              "name": "Group1"
+            },
+            "position": {
+              "basis": "45%",
+              "grow": 1
+            },
+            "props": {
+              "direction": "column"
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "meta": {
+              "name": "FlexContainer-center"
+            },
+            "position": {
+              "basis": "3%"
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Targets"
+                },
+                "position": {
+                  "basis": "100%"
+                },
+                "props": {
+                  "params": {
+                    "groupNumber": 2,
+                    "siloSelectedPath": "[edge]Batching/BlendSelections/SiloGroup1Selection"
+                  },
+                  "path": "prolec-global-v1/Templates/GroupTargets/Targets"
+                },
+                "type": "ia.display.view"
+              }
+            ],
+            "meta": {
+              "name": "Group2"
+            },
+            "position": {
+              "basis": "45%",
+              "grow": 1
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "marginLeft": "20px",
+                "marginRight": "10px"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "meta": {
+              "name": "FlexContainer-right"
+            },
+            "position": {
+              "basis": "3.5%"
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "Fields"
+        },
+        "position": {
+          "grow": 1
+        },
+        "props": {
+          "style": {
+            "marginBottom": "3%",
+            "marginTop": "2.5%"
+          }
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "classes": "prolec-styles-v1/Views/background"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

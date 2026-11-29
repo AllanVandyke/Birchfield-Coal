@@ -1,0 +1,983 @@
+{
+  "custom": {
+    "state": 0,
+    "tagName": null,
+    "tagPath": "[edge]Fuel/Devices/ConveyorAuger"
+  },
+  "events": {
+    "system": {
+      "onStartup": {
+        "config": {
+          "script": "\tself.custom.state \u003d 0\n"
+        },
+        "scope": "G",
+        "type": "script"
+      }
+    }
+  },
+  "params": {
+    "tagPath": "[edge]Fuel/Devices/ConveyorAuger"
+  },
+  "propConfig": {
+    "custom.state": {
+      "binding": {
+        "config": {
+          "bidirectional": true,
+          "path": "/root/Content/Content/TabsVertical.props.params.state"
+        },
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "custom.tagName": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "tagPath": "{view.params.tagPath}"
+          },
+          "tagPath": "{tagPath}.Tagname"
+        },
+        "type": "tag"
+      },
+      "persistent": true
+    },
+    "custom.tagPath": {
+      "binding": {
+        "config": {
+          "path": "view.params.tagPath"
+        },
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "params.tagPath": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "props.defaultSize.width": {
+      "binding": {
+        "config": {
+          "path": "view.custom.state"
+        },
+        "transforms": [
+          {
+            "fallback": 1500,
+            "inputType": "scalar",
+            "mappings": [
+              {
+                "input": 0,
+                "output": 300
+              },
+              {
+                "input": 1,
+                "output": 1030
+              },
+              {
+                "input": 2,
+                "output": 875
+              },
+              {
+                "input": 3,
+                "output": 875
+              },
+              {
+                "input": 4,
+                "output": 600
+              },
+              {
+                "input": 5,
+                "output": 550
+              },
+              {
+                "input": 6,
+                "output": 600
+              }
+            ],
+            "outputType": "scalar",
+            "type": "map"
+          }
+        ],
+        "type": "property"
+      }
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 480
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Title"
+        },
+        "position": {
+          "basis": "20px"
+        },
+        "props": {
+          "params": {
+            "popupID": "popup-dol",
+            "text": "Popup DOL"
+          },
+          "path": "prolec-global-v1/Popups/title-bar"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Spacer01"
+                },
+                "position": {
+                  "basis": "9px",
+                  "shrink": 0
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "TagName"
+                    },
+                    "position": {
+                      "basis": "8%"
+                    },
+                    "propConfig": {
+                      "props.text": {
+                        "binding": {
+                          "config": {
+                            "fallbackDelay": 2.5,
+                            "mode": "indirect",
+                            "references": {
+                              "tagPath": "{view.params.tagPath}"
+                            },
+                            "tagPath": "{tagPath}/Parameters.Description"
+                          },
+                          "type": "tag"
+                        }
+                      }
+                    },
+                    "props": {
+                      "style": {
+                        "classes": "prolec-styles-v1/Labels/Label-popup-description"
+                      }
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "TagDescription"
+                    },
+                    "position": {
+                      "basis": "8%"
+                    },
+                    "propConfig": {
+                      "props.text": {
+                        "binding": {
+                          "config": {
+                            "struct": {
+                              "plcTag": "tag({view.params.tagPath} + \"/Parameters.cfgTagPath\")",
+                              "tagPath": "replace({view.params.tagPath}, \"[edge]\", \"\")"
+                            },
+                            "waitOnAll": true
+                          },
+                          "transforms": [
+                            {
+                              "expression": "concat({value}[\"tagPath\"], \" \", {value}[\"plcTag\"])",
+                              "type": "expression"
+                            }
+                          ],
+                          "type": "expr-struct"
+                        }
+                      }
+                    },
+                    "props": {
+                      "style": {
+                        "classes": "prolec-styles-v1/Labels/Label-popup-description",
+                        "overflow": "hidden"
+                      },
+                      "textStyle": {
+                        "fontSize": "13px"
+                      }
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "Spacer01"
+                    },
+                    "position": {
+                      "basis": "0%"
+                    },
+                    "props": {
+                      "style": {
+                        "borderStyle": "solid",
+                        "borderWidth": 1
+                      }
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "Spacer02"
+                    },
+                    "position": {
+                      "basis": "5%"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "Auto"
+                        },
+                        "position": {
+                          "basis": "90px"
+                        },
+                        "propConfig": {
+                          "props.params.role": {
+                            "binding": {
+                              "config": {
+                                "expression": "replace(tag({view.params.tagPath} + \"/Parameters.cfgRole\"), \"Authenticated/Roles/\", \"\")"
+                              },
+                              "type": "expr"
+                            }
+                          },
+                          "props.params.tagPath": {
+                            "binding": {
+                              "config": {
+                                "expression": "concat({view.custom.tagPath},\"/Manual\")"
+                              },
+                              "type": "expr"
+                            }
+                          }
+                        },
+                        "props": {
+                          "params": {
+                            "changeColour": true,
+                            "enable": true,
+                            "text": "Auto",
+                            "value": 0
+                          },
+                          "path": "prolec-global-v1/Buttons/btn-integer"
+                        },
+                        "type": "ia.display.view"
+                      },
+                      {
+                        "meta": {
+                          "name": "Spacer"
+                        },
+                        "position": {
+                          "basis": "15px"
+                        },
+                        "type": "ia.display.label"
+                      },
+                      {
+                        "meta": {
+                          "name": "Manual"
+                        },
+                        "position": {
+                          "basis": "90px"
+                        },
+                        "propConfig": {
+                          "props.params.role": {
+                            "binding": {
+                              "config": {
+                                "expression": "replace(tag({view.params.tagPath} + \"/Parameters.cfgRole\"), \"Authenticated/Roles/\", \"\")"
+                              },
+                              "type": "expr"
+                            }
+                          },
+                          "props.params.tagPath": {
+                            "binding": {
+                              "config": {
+                                "expression": "concat({view.custom.tagPath},\"/Manual\")"
+                              },
+                              "type": "expr"
+                            }
+                          }
+                        },
+                        "props": {
+                          "params": {
+                            "changeColour": true,
+                            "enable": true,
+                            "text": "Manual",
+                            "value": 1
+                          },
+                          "path": "prolec-global-v1/Buttons/btn-integer"
+                        },
+                        "type": "ia.display.view"
+                      }
+                    ],
+                    "meta": {
+                      "name": "AutoManual"
+                    },
+                    "position": {
+                      "basis": "10%"
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "meta": {
+                      "name": "ManualControls"
+                    },
+                    "position": {
+                      "basis": "10%"
+                    },
+                    "props": {
+                      "text": "Manual Controls"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "Stop"
+                        },
+                        "position": {
+                          "basis": "90px"
+                        },
+                        "propConfig": {
+                          "props.params.enable": {
+                            "binding": {
+                              "config": {
+                                "expression": "tag(concat({view.custom.tagPath},\"/Manual\"))"
+                              },
+                              "type": "expr"
+                            }
+                          },
+                          "props.params.role": {
+                            "binding": {
+                              "config": {
+                                "expression": "replace(tag({view.params.tagPath} + \"/Parameters.cfgRole\"), \"Authenticated/Roles/\", \"\")"
+                              },
+                              "transforms": [
+                                {
+                                  "expression": "if({this.props.params.enable}, {value}, \"\")",
+                                  "type": "expression"
+                                }
+                              ],
+                              "type": "expr"
+                            }
+                          },
+                          "props.params.tagPath": {
+                            "binding": {
+                              "config": {
+                                "expression": "concat({view.custom.tagPath},\"/RunManual\")"
+                              },
+                              "type": "expr"
+                            }
+                          }
+                        },
+                        "props": {
+                          "params": {
+                            "changeColour": true,
+                            "text": "Stop",
+                            "value": 0
+                          },
+                          "path": "prolec-global-v1/Buttons/btn-integer",
+                          "useDefaultViewHeight": true
+                        },
+                        "type": "ia.display.view"
+                      },
+                      {
+                        "meta": {
+                          "name": "Spacer"
+                        },
+                        "position": {
+                          "basis": "15px"
+                        },
+                        "type": "ia.display.label"
+                      },
+                      {
+                        "meta": {
+                          "name": "Start"
+                        },
+                        "position": {
+                          "basis": "90px"
+                        },
+                        "propConfig": {
+                          "props.params.enable": {
+                            "binding": {
+                              "config": {
+                                "expression": "tag(concat({view.custom.tagPath},\"/Manual\"))"
+                              },
+                              "type": "expr"
+                            }
+                          },
+                          "props.params.role": {
+                            "binding": {
+                              "config": {
+                                "expression": "replace(tag({view.params.tagPath} + \"/Parameters.cfgRole\"), \"Authenticated/Roles/\", \"\")"
+                              },
+                              "transforms": [
+                                {
+                                  "expression": "if({this.props.params.enable}, {value}, \"\")",
+                                  "type": "expression"
+                                }
+                              ],
+                              "type": "expr"
+                            }
+                          },
+                          "props.params.tagPath": {
+                            "binding": {
+                              "config": {
+                                "expression": "concat({view.custom.tagPath},\"/RunManual\")"
+                              },
+                              "type": "expr"
+                            }
+                          }
+                        },
+                        "props": {
+                          "params": {
+                            "changeColour": true,
+                            "text": "Start",
+                            "value": 1
+                          },
+                          "path": "prolec-global-v1/Buttons/btn-integer",
+                          "useDefaultViewHeight": true
+                        },
+                        "type": "ia.display.view"
+                      }
+                    ],
+                    "meta": {
+                      "name": "StartStop"
+                    },
+                    "position": {
+                      "basis": "10%"
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "meta": {
+                      "name": "Spacer03"
+                    },
+                    "position": {
+                      "basis": "10%"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "AutoRunDemand"
+                    },
+                    "position": {
+                      "basis": "8%"
+                    },
+                    "propConfig": {
+                      "props.params.Active": {
+                        "binding": {
+                          "config": {
+                            "fallbackDelay": 2.5,
+                            "mode": "indirect",
+                            "references": {
+                              "tagPath": "{view.custom.tagPath}"
+                            },
+                            "tagPath": "{tagPath}/RunAuto"
+                          },
+                          "type": "tag"
+                        }
+                      }
+                    },
+                    "props": {
+                      "params": {
+                        "Faulted": false,
+                        "LoAlarm": false,
+                        "Warning": false,
+                        "align": "left",
+                        "text": "Auto Run Demand"
+                      },
+                      "path": "prolec-global-v1/Digitals/digital-label-right",
+                      "style": {
+                        "classes": "prolec-styles-v1/Popups/content"
+                      }
+                    },
+                    "type": "ia.display.view"
+                  },
+                  {
+                    "meta": {
+                      "name": "Running"
+                    },
+                    "position": {
+                      "basis": "8%"
+                    },
+                    "propConfig": {
+                      "props.params.Active": {
+                        "binding": {
+                          "config": {
+                            "fallbackDelay": 2.5,
+                            "mode": "indirect",
+                            "references": {
+                              "tagPath": "{view.custom.tagPath}"
+                            },
+                            "tagPath": "{tagPath}/Running"
+                          },
+                          "type": "tag"
+                        }
+                      }
+                    },
+                    "props": {
+                      "params": {
+                        "Faulted": false,
+                        "LoAlarm": false,
+                        "Warning": false,
+                        "align": "left",
+                        "text": "Running"
+                      },
+                      "path": "prolec-global-v1/Digitals/digital-label-right",
+                      "useDefaultViewHeight": true
+                    },
+                    "type": "ia.display.view"
+                  },
+                  {
+                    "meta": {
+                      "name": "Faulted"
+                    },
+                    "position": {
+                      "basis": "8%"
+                    },
+                    "propConfig": {
+                      "props.params.Faulted": {
+                        "binding": {
+                          "config": {
+                            "fallbackDelay": 2.5,
+                            "mode": "indirect",
+                            "references": {
+                              "tagPath": "{view.custom.tagPath}"
+                            },
+                            "tagPath": "{tagPath}/Faulted"
+                          },
+                          "type": "tag"
+                        }
+                      }
+                    },
+                    "props": {
+                      "params": {
+                        "Active": false,
+                        "LoAlarm": false,
+                        "Warning": false,
+                        "align": "left",
+                        "text": "Faulted"
+                      },
+                      "path": "prolec-global-v1/Digitals/digital-label-right",
+                      "useDefaultViewHeight": true
+                    },
+                    "type": "ia.display.view"
+                  },
+                  {
+                    "meta": {
+                      "name": "Interlocked"
+                    },
+                    "position": {
+                      "basis": "8%"
+                    },
+                    "propConfig": {
+                      "props.params.Warning": {
+                        "binding": {
+                          "config": {
+                            "fallbackDelay": 2.5,
+                            "mode": "indirect",
+                            "references": {
+                              "tagPath": "{view.custom.tagPath}"
+                            },
+                            "tagPath": "{tagPath}/Interlocked"
+                          },
+                          "type": "tag"
+                        }
+                      }
+                    },
+                    "props": {
+                      "params": {
+                        "Active": false,
+                        "Faulted": false,
+                        "LoAlarm": false,
+                        "align": "left",
+                        "text": "Interlocked"
+                      },
+                      "path": "prolec-global-v1/Digitals/digital-label-right",
+                      "useDefaultViewHeight": true
+                    },
+                    "type": "ia.display.view"
+                  },
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "Reset"
+                        },
+                        "position": {
+                          "basis": "90px"
+                        },
+                        "propConfig": {
+                          "props.params.role": {
+                            "binding": {
+                              "config": {
+                                "expression": "replace(tag({view.params.tagPath} + \"/Parameters.cfgRole\"), \"Authenticated/Roles/\", \"\")"
+                              },
+                              "type": "expr"
+                            }
+                          },
+                          "props.params.tagPath": {
+                            "binding": {
+                              "config": {
+                                "expression": "concat({view.custom.tagPath},\"/Reset\")"
+                              },
+                              "type": "expr"
+                            }
+                          }
+                        },
+                        "props": {
+                          "params": {
+                            "changeColour": true,
+                            "enable": true,
+                            "text": "Reset",
+                            "value": 1
+                          },
+                          "path": "prolec-global-v1/Buttons/btn-integer",
+                          "style": {
+                            "classes": "prolec-styles-v1/Padding/padding3-top-bottom"
+                          }
+                        },
+                        "type": "ia.display.view"
+                      }
+                    ],
+                    "meta": {
+                      "name": "Reset"
+                    },
+                    "position": {
+                      "basis": "8%"
+                    },
+                    "type": "ia.container.flex"
+                  }
+                ],
+                "meta": {
+                  "name": "Content"
+                },
+                "position": {
+                  "basis": "240px",
+                  "shrink": 0
+                },
+                "props": {
+                  "direction": "column"
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "meta": {
+                  "name": "Spacer02"
+                },
+                "position": {
+                  "basis": "15px",
+                  "shrink": 0
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "TabsVertical"
+                },
+                "position": {
+                  "basis": "36px",
+                  "shrink": 0
+                },
+                "props": {
+                  "params": {
+                    "instances": [
+                      {
+                        "display": true,
+                        "iconPath": "material/arrow_back"
+                      },
+                      {
+                        "display": true,
+                        "iconPath": "material/stacked_line_chart"
+                      },
+                      {
+                        "display": true,
+                        "iconPath": "material/alarm"
+                      },
+                      {
+                        "display": false,
+                        "iconPath": "material/event_note"
+                      },
+                      {
+                        "display": false,
+                        "iconPath": "material/power"
+                      },
+                      {
+                        "display": false,
+                        "iconPath": "material/settings"
+                      },
+                      {
+                        "display": false,
+                        "iconPath": "material/info"
+                      },
+                      {
+                        "display": false,
+                        "iconPath": "material/arrow_back"
+                      },
+                      {
+                        "display": false,
+                        "iconPath": "material/arrow_back"
+                      },
+                      {
+                        "display": false,
+                        "iconPath": "material/arrow_back"
+                      }
+                    ],
+                    "state": 0
+                  },
+                  "path": "prolec-global-v1/Navigation/tabs-vertical"
+                },
+                "type": "ia.display.view"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "Events"
+                    },
+                    "position": {
+                      "basis": "100%",
+                      "grow": 1
+                    },
+                    "propConfig": {
+                      "position.display": {
+                        "binding": {
+                          "config": {
+                            "expression": "{view.custom.state} \u003d 3"
+                          },
+                          "type": "expr"
+                        }
+                      },
+                      "props.params.tagPath": {
+                        "binding": {
+                          "config": {
+                            "path": "view.custom.tagPath"
+                          },
+                          "type": "property"
+                        }
+                      }
+                    },
+                    "props": {
+                      "path": "prolec-global-v1/SlideOuts/events"
+                    },
+                    "type": "ia.display.view"
+                  },
+                  {
+                    "meta": {
+                      "name": "Alarms"
+                    },
+                    "position": {
+                      "basis": "100%",
+                      "grow": 1
+                    },
+                    "propConfig": {
+                      "position.display": {
+                        "binding": {
+                          "config": {
+                            "expression": "{view.custom.state} \u003d 2"
+                          },
+                          "type": "expr"
+                        }
+                      },
+                      "props.params.tagPath": {
+                        "binding": {
+                          "config": {
+                            "path": "view.custom.tagPath"
+                          },
+                          "type": "property"
+                        }
+                      }
+                    },
+                    "props": {
+                      "path": "prolec-global-v1/SlideOuts/alarms"
+                    },
+                    "type": "ia.display.view"
+                  },
+                  {
+                    "meta": {
+                      "name": "Trends"
+                    },
+                    "position": {
+                      "basis": "100%",
+                      "grow": 1
+                    },
+                    "propConfig": {
+                      "position.display": {
+                        "binding": {
+                          "config": {
+                            "expression": "{view.custom.state} \u003d 1"
+                          },
+                          "type": "expr"
+                        }
+                      },
+                      "props.params.tagPath": {
+                        "binding": {
+                          "config": {
+                            "path": "view.custom.tagPath"
+                          },
+                          "type": "property"
+                        }
+                      }
+                    },
+                    "props": {
+                      "path": "prolec-global-v1/SlideOuts/trends-dol"
+                    },
+                    "type": "ia.display.view"
+                  }
+                ],
+                "meta": {
+                  "name": "SlideOutContent"
+                },
+                "position": {
+                  "basis": "600px",
+                  "grow": 1
+                },
+                "propConfig": {
+                  "meta.visible": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.state"
+                      },
+                      "transforms": [
+                        {
+                          "fallback": false,
+                          "inputType": "scalar",
+                          "mappings": [
+                            {
+                              "input": 0,
+                              "output": false
+                            },
+                            {
+                              "input": 1,
+                              "output": true
+                            },
+                            {
+                              "input": 2,
+                              "output": true
+                            },
+                            {
+                              "input": 3,
+                              "output": true
+                            },
+                            {
+                              "input": 4,
+                              "output": true
+                            },
+                            {
+                              "input": 5,
+                              "output": true
+                            },
+                            {
+                              "input": 6,
+                              "output": true
+                            }
+                          ],
+                          "outputType": "scalar",
+                          "type": "map"
+                        }
+                      ],
+                      "type": "property"
+                    }
+                  },
+                  "position.display": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.state"
+                      },
+                      "transforms": [
+                        {
+                          "fallback": false,
+                          "inputType": "scalar",
+                          "mappings": [
+                            {
+                              "input": 0,
+                              "output": false
+                            },
+                            {
+                              "input": 1,
+                              "output": true
+                            },
+                            {
+                              "input": 2,
+                              "output": true
+                            },
+                            {
+                              "input": 3,
+                              "output": true
+                            },
+                            {
+                              "input": 4,
+                              "output": true
+                            },
+                            {
+                              "input": 5,
+                              "output": true
+                            },
+                            {
+                              "input": 6,
+                              "output": true
+                            }
+                          ],
+                          "outputType": "scalar",
+                          "type": "map"
+                        }
+                      ],
+                      "type": "property"
+                    }
+                  }
+                },
+                "type": "ia.container.flex"
+              }
+            ],
+            "meta": {
+              "name": "Content"
+            },
+            "position": {
+              "basis": "875px",
+              "grow": 1
+            },
+            "props": {
+              "style": {
+                "classes": "prolec-styles-v1/Popups/background"
+              }
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "Content"
+        },
+        "position": {
+          "basis": "460px"
+        },
+        "props": {
+          "style": {
+            "classes": "prolec-styles-v1/Popups/content"
+          }
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "classes": "prolec-styles-v1/Popups/background",
+        "overflow": "hidden"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

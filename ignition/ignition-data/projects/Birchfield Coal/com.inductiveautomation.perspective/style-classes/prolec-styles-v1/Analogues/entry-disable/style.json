@@ -1,0 +1,11 @@
+{
+  "base": {
+    "style": {
+      "backgroundColor": "var(--disable-bg-colour-analogue)",
+      "color": "var(--disable-colour-analogue)",
+      "fontFamily": "var(--font-analogue)",
+      "fontSize": "var(--text-entry-popup)",
+      "fontWeight": "bold"
+    }
+  }
+}

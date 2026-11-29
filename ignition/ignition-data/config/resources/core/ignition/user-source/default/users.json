@@ -1,0 +1,211 @@
+{
+  "users": [
+    {
+      "uuid": "1",
+      "username": "josh.jar",
+      "firstName": "Josh",
+      "lastName": "Jar",
+      "schedule": "Always",
+      "password": "[55b36587]51e61424dd5964fad002495876ffa3ac75aa7acff5aedac452e6bddaaad6ecdf",
+      "passwordDate": "20250523.100613800+1200",
+      "passwordHistory": [],
+      "createdDate": "20260331.124525746+1300",
+      "lastModifiedDate": "20260331.124525746+1300",
+      "roles": [
+        "c4bbfb38-9e52-46b4-aa13-2f3d98b7a1af",
+        "5ffb4ec8-8dcc-4d0b-afcb-cdef5615351b",
+        "546a46fa-8270-4a42-a6d8-ca7e0891bc30",
+        "2f10a7a8-a4ca-4ddd-b472-089405102a1e",
+        "91c5d1f6-d19d-479e-b4fe-c79602d56d75"
+      ],
+      "extraProps": [],
+      "scheduleAdjustments": [],
+      "contactInfos": [
+        {
+          "contactType": "email",
+          "value": "josh.jar@prolec.co.nz",
+          "order": 0
+        }
+      ]
+    },
+    {
+      "uuid": "3",
+      "username": "Prolec",
+      "schedule": "Always",
+      "language": "en",
+      "password": "[5D8A6453]b7f0508ed09833eb69229b62cb214debdc81c66dcdd57d2b2b5de990b19d09c0",
+      "passwordDate": "20250731.142627707+1200",
+      "passwordHistory": [],
+      "createdDate": "20260331.124525746+1300",
+      "lastModifiedDate": "20260331.124525746+1300",
+      "roles": [
+        "c4bbfb38-9e52-46b4-aa13-2f3d98b7a1af",
+        "5ffb4ec8-8dcc-4d0b-afcb-cdef5615351b",
+        "546a46fa-8270-4a42-a6d8-ca7e0891bc30",
+        "2f10a7a8-a4ca-4ddd-b472-089405102a1e",
+        "91c5d1f6-d19d-479e-b4fe-c79602d56d75"
+      ],
+      "extraProps": [],
+      "scheduleAdjustments": [],
+      "contactInfos": []
+    },
+    {
+      "uuid": "efad9837-b620-4ba0-95cd-76adc1690ba0",
+      "username": "Kelford",
+      "firstName": "Kelford",
+      "lastName": "",
+      "schedule": "Always",
+      "description": "",
+      "password": "[07D89717]b20660cf731c1bc16049be245733ee44a70bc22f1e017a44c611a27419fac982",
+      "passwordDate": "20260429.070410552+1200",
+      "passwordHistory": [],
+      "badge": "",
+      "createdDate": "20260429.070410551+1200",
+      "lastModifiedDate": "20260429.070456725+1200",
+      "roles": [
+        "c4bbfb38-9e52-46b4-aa13-2f3d98b7a1af",
+        "546a46fa-8270-4a42-a6d8-ca7e0891bc30",
+        "2f10a7a8-a4ca-4ddd-b472-089405102a1e",
+        "5ffb4ec8-8dcc-4d0b-afcb-cdef5615351b",
+        "91c5d1f6-d19d-479e-b4fe-c79602d56d75"
+      ],
+      "extraProps": [],
+      "scheduleAdjustments": [],
+      "contactInfos": []
+    },
+    {
+      "uuid": "4",
+      "username": "Operator",
+      "schedule": "Always",
+      "language": "en",
+      "description": "1111",
+      "password": "[79043F8C]a91c274c78e4c03d6f093a9858f56a636aebfb1b4e948210729617b2f92e24de",
+      "passwordDate": "20260429.070524581+1200",
+      "passwordHistory": [],
+      "createdDate": "20260331.124525746+1300",
+      "lastModifiedDate": "20260429.070524581+1200",
+      "roles": [
+        "2f10a7a8-a4ca-4ddd-b472-089405102a1e"
+      ],
+      "extraProps": [],
+      "scheduleAdjustments": [],
+      "contactInfos": []
+    },
+    {
+      "uuid": "10",
+      "username": "Supervisor",
+      "schedule": "Always",
+      "language": "en",
+      "description": "4444",
+      "password": "[33A247FE]2c53ca710dc8826ce4dc7fc12f1a9948fe66e8ea32f5577f193a243c635b4889",
+      "passwordDate": "20260429.070545066+1200",
+      "passwordHistory": [],
+      "createdDate": "20260331.124525746+1300",
+      "lastModifiedDate": "20260429.070545066+1200",
+      "roles": [
+        "2f10a7a8-a4ca-4ddd-b472-089405102a1e",
+        "91c5d1f6-d19d-479e-b4fe-c79602d56d75"
+      ],
+      "extraProps": [],
+      "scheduleAdjustments": [],
+      "contactInfos": []
+    },
+    {
+      "uuid": "11",
+      "username": "Engineer",
+      "schedule": "Always",
+      "language": "en",
+      "description": "1234",
+      "password": "[6707C3E6]5ea9b55cdc6ab915810cc1db959b2b91ae410d704b3b1da64de86d5b0fcb042a",
+      "passwordDate": "20260429.070607134+1200",
+      "passwordHistory": [],
+      "createdDate": "20260331.124525746+1300",
+      "lastModifiedDate": "20260429.070607134+1200",
+      "roles": [
+        "546a46fa-8270-4a42-a6d8-ca7e0891bc30",
+        "2f10a7a8-a4ca-4ddd-b472-089405102a1e",
+        "91c5d1f6-d19d-479e-b4fe-c79602d56d75"
+      ],
+      "extraProps": [],
+      "scheduleAdjustments": [],
+      "contactInfos": []
+    },
+    {
+      "uuid": "441dcfac-676b-4c6a-973c-4ac1fd46b41d",
+      "username": "test",
+      "firstName": "",
+      "lastName": "",
+      "schedule": "Always",
+      "description": "password 1234",
+      "password": "[5632C07F]9f5522ca5c5c1083fb8dd4a342d2bc49059066603bf1a8a705eda7c4f235d7c7",
+      "passwordDate": "20260501.093230267+1200",
+      "passwordHistory": [],
+      "badge": "",
+      "createdDate": "20260501.093230264+1200",
+      "lastModifiedDate": "20260501.100916199+1200",
+      "roles": [
+        "2f10a7a8-a4ca-4ddd-b472-089405102a1e"
+      ],
+      "extraProps": [],
+      "scheduleAdjustments": [],
+      "contactInfos": []
+    },
+    {
+      "uuid": "eb1c2692-8da3-4c8d-81b4-d7016ca53877",
+      "username": "allan.vandyke",
+      "firstName": "Allan",
+      "lastName": "Vandyke",
+      "schedule": "Always",
+      "language": "en_NZ",
+      "description": "",
+      "password": "[095F7A62]d227c6fd1068d9028dc6f11a950924a966a558a61548374de2d5d1ed9a8d93a9",
+      "passwordDate": "20260814.151341454+1200",
+      "passwordHistory": [],
+      "badge": "",
+      "createdDate": "20260331.124750532+1300",
+      "lastModifiedDate": "20260814.151341454+1200",
+      "roles": [
+        "c4bbfb38-9e52-46b4-aa13-2f3d98b7a1af",
+        "2f10a7a8-a4ca-4ddd-b472-089405102a1e",
+        "91c5d1f6-d19d-479e-b4fe-c79602d56d75",
+        "546a46fa-8270-4a42-a6d8-ca7e0891bc30",
+        "5ffb4ec8-8dcc-4d0b-afcb-cdef5615351b"
+      ],
+      "extraProps": [],
+      "scheduleAdjustments": [],
+      "contactInfos": []
+    }
+  ],
+  "roles": [
+    {
+      "uuid": "c4bbfb38-9e52-46b4-aa13-2f3d98b7a1af",
+      "rolename": "Administrator",
+      "createdDate": "20260331.124525746+1300",
+      "lastModifiedDate": "20260429.070456069+1200"
+    },
+    {
+      "uuid": "2f10a7a8-a4ca-4ddd-b472-089405102a1e",
+      "rolename": "Prolec_Ignition_Boiler_Operator",
+      "createdDate": "20260331.124525746+1300",
+      "lastModifiedDate": "20260501.093253690+1200"
+    },
+    {
+      "uuid": "91c5d1f6-d19d-479e-b4fe-c79602d56d75",
+      "rolename": "Prolec_Ignition_Boiler_Supervisor",
+      "createdDate": "20260331.124525746+1300",
+      "lastModifiedDate": "20260429.070456679+1200"
+    },
+    {
+      "uuid": "546a46fa-8270-4a42-a6d8-ca7e0891bc30",
+      "rolename": "Prolec_Ignition_Boiler_Engineer",
+      "createdDate": "20260331.124525746+1300",
+      "lastModifiedDate": "20260429.070456250+1200"
+    },
+    {
+      "uuid": "5ffb4ec8-8dcc-4d0b-afcb-cdef5615351b",
+      "rolename": "Prolec_Ignition_Boiler_Administrator",
+      "createdDate": "20260331.124525746+1300",
+      "lastModifiedDate": "20260429.070456529+1200"
+    }
+  ]
+}

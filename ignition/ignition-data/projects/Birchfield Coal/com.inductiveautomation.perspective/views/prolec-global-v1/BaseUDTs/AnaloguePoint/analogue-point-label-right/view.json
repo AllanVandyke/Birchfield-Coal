@@ -1,0 +1,186 @@
+{
+  "custom": {},
+  "params": {
+    "UDT": {
+      "_EngMax": null,
+      "_EngMin": null,
+      "_EngUnits": null,
+      "_Meta": {
+        "Description": "AnaloguePoint",
+        "Role": null,
+        "ignTagPath": "_Prolec/Testing/UDT/AnaloguePoint/_Meta",
+        "plcTagPath": null
+      },
+      "value": 0
+    },
+    "decimalPlaces": 2,
+    "displayAlign": "right",
+    "showText": true,
+    "textAlign": "left",
+    "transparent": false,
+    "useShowTags": true
+  },
+  "propConfig": {
+    "params.UDT": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.decimalPlaces": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.displayAlign": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.showText": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.textAlign": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.transparent": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.useShowTags": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 35,
+      "width": 200
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Analogue"
+        },
+        "position": {
+          "basis": "50%",
+          "grow": 1,
+          "shrink": 0
+        },
+        "propConfig": {
+          "props.params.UDT": {
+            "binding": {
+              "config": {
+                "bidirectional": true,
+                "path": "view.params.UDT"
+              },
+              "type": "property"
+            }
+          },
+          "props.params.decimalPlaces": {
+            "binding": {
+              "config": {
+                "path": "view.params.decimalPlaces"
+              },
+              "type": "property"
+            }
+          },
+          "props.params.displayAlign": {
+            "binding": {
+              "config": {
+                "path": "view.params.displayAlign"
+              },
+              "type": "property"
+            }
+          },
+          "props.params.transparent": {
+            "binding": {
+              "config": {
+                "path": "view.params.transparent"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "path": "prolec-global-v1/BaseUDTs/AnaloguePoint/analogue-point-base"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "Label"
+        },
+        "position": {
+          "basis": "50%"
+        },
+        "propConfig": {
+          "meta.visible": {
+            "binding": {
+              "config": {
+                "expression": "if({view.params.useShowTags},\r\n\tif({session.custom.showTags},True,False),\r\n\t\t(if({view.params.showText},True,False)))\r\n\r\n"
+              },
+              "type": "expr"
+            }
+          },
+          "props.params.align": {
+            "binding": {
+              "config": {
+                "path": "view.params.textAlign"
+              },
+              "type": "property"
+            }
+          },
+          "props.params.text": {
+            "binding": {
+              "config": {
+                "path": "view.params.UDT._Meta.Description"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "params": {
+            "style": "prolec-styles-v1/Analogues/entry-text"
+          },
+          "path": "prolec-global-v1/Labels/label",
+          "style": {
+            "paddingLeft": 5
+          }
+        },
+        "type": "ia.display.view"
+      }
+    ],
+    "meta": {
+      "name": "root",
+      "tooltip": {
+        "enabled": true
+      }
+    },
+    "propConfig": {
+      "custom.pathToParentFolder": {
+        "binding": {
+          "config": {
+            "expression": "replace({view.params.UDT._Meta.ignTagPath},\"/_Meta\",\"\")"
+          },
+          "type": "expr"
+        }
+      },
+      "meta.tooltip.text": {
+        "binding": {
+          "config": {
+            "expression": "{view.params.UDT._ignTagPath} + \"\\n\" + \r\n{view.params.UDT._plcTagPath}\r\n"
+          },
+          "type": "expr"
+        }
+      }
+    },
+    "props": {
+      "style": {
+        "overflow": "hidden"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "scope": "A",
+  "version": 1,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "flame-red.svg"
+  ],
+  "attributes": {
+    "width": 0,
+    "format": "SVG",
+    "lastModification": {
+      "actor": "8.3-migration",
+      "timestamp": "2026-03-30T23:45:23Z"
+    },
+    "size": 189734,
+    "lastModificationSignature": "fc7545acc22771fd86be94b7d0233f07f28b1a26bf31ec3128c564a22e906413",
+    "height": 0
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "scope": "A",
+  "version": 1,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "flame-blue.svg"
+  ],
+  "attributes": {
+    "width": 0,
+    "format": "SVG",
+    "lastModification": {
+      "actor": "8.3-migration",
+      "timestamp": "2026-03-30T23:45:23Z"
+    },
+    "size": 160017,
+    "lastModificationSignature": "d7937ffbfa5f66b35f28d1826a6d25fd99e95a822d99900fae35436bd46d942d",
+    "height": 0
+  }
+}

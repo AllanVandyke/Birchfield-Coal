@@ -1,0 +1,125 @@
+{
+  "custom": {},
+  "params": {
+    "decimalPlaces": 2,
+    "text": "Placeholder",
+    "textAlign": "right",
+    "useToolTip": true,
+    "valueTagPath": "[edge]_Prolec/Testing/UDT/AnalogueInput/Eng"
+  },
+  "propConfig": {
+    "params.decimalPlaces": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.text": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.textAlign": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.useToolTip": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.valueTagPath": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 35,
+      "width": 250
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "NormalLabelLeft"
+        },
+        "position": {
+          "basis": "60%"
+        },
+        "propConfig": {
+          "meta.visible": {
+            "binding": {
+              "config": {
+                "path": "session.custom.showTags"
+              },
+              "type": "property"
+            }
+          },
+          "props.params.text": {
+            "binding": {
+              "config": {
+                "path": "view.params.text"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "path": "prolec-global-v1/Labels/NormalLabelLeft16"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "analogue-display-base"
+        },
+        "position": {
+          "basis": "40%"
+        },
+        "propConfig": {
+          "props.params.decimalPlaces": {
+            "binding": {
+              "config": {
+                "path": "view.params.decimalPlaces"
+              },
+              "type": "property"
+            }
+          },
+          "props.params.tagPath": {
+            "binding": {
+              "config": {
+                "path": "view.params.valueTagPath"
+              },
+              "type": "property"
+            }
+          },
+          "props.params.textAlign": {
+            "binding": {
+              "config": {
+                "path": "view.params.textAlign"
+              },
+              "type": "property"
+            }
+          },
+          "props.params.useToolTip": {
+            "binding": {
+              "config": {
+                "path": "view.params.useToolTip"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "params": {
+            "transparent": false
+          },
+          "path": "prolec-global-v1/Analogues/analogue-display-base"
+        },
+        "type": "ia.display.view"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "type": "ia.container.flex"
+  }
+}

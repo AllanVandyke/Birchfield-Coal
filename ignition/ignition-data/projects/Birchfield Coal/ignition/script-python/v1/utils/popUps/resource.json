@@ -1,0 +1,17 @@
+{
+  "scope": "A",
+  "version": 1,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "code.py"
+  ],
+  "attributes": {
+    "hintScope": 2,
+    "lastModificationSignature": "dc84e11e2b18de482293754aeb130e4ae435e9d93cee381ad29337e8464344e3",
+    "lastModification": {
+      "actor": "Prolec",
+      "timestamp": "2026-11-29T22:06:05Z"
+    }
+  }
+}

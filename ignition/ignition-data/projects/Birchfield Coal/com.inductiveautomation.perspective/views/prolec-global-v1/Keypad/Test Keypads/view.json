@@ -1,0 +1,219 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {
+    "defaultSize": {
+      "height": 748,
+      "width": 600
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "custom": {
+          "keypad": {
+            "centerScreen": true,
+            "decimals": -1,
+            "ownerId": "1750987611492",
+            "title": "Keypad Entry",
+            "units": "GPM"
+          }
+        },
+        "events": {
+          "dom": {
+            "onMouseDown": {
+              "config": {
+                "script": "\tself.custom.keypad.ownerId \u003d str(system.date.toMillis(system.date.now()))\n\towner \u003d self.custom.keypad.ownerId\n\tpopParams \u003d {\u0027owner\u0027: owner, \u0027min\u0027: self.props.inputBounds.minimum, \u0027max\u0027: self.props.inputBounds.maximum, \u0027oldValue\u0027: self.props.value, \u0027units\u0027: \u0027bar\u0027, \u0027decimals\u0027: self.custom.keypad.decimals}\n\tposit \u003d None if self.custom.keypad.centerScreen else {\u0027left\u0027: event.clientX, \u0027top\u0027: event.clientY}\n\tsystem.perspective.openPopup(\u0027keypadPopup-\u0027 + owner, \u0027Exchange/Keypad/Numeric Popup\u0027, title\u003dself.custom.keypad.title, params\u003dpopParams, position\u003dposit, showCloseIcon\u003dTrue, draggable\u003dTrue, resizable\u003dTrue, viewportBound\u003dTrue, modal\u003dTrue, overlayDismiss\u003dTrue)"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "NumericEntryField"
+        },
+        "position": {
+          "height": 32,
+          "rotate": {
+            "anchor": "50% 38%"
+          },
+          "width": 150,
+          "x": 417.25,
+          "y": 130
+        },
+        "propConfig": {
+          "props.value": {
+            "binding": {
+              "config": {
+                "bidirectional": true,
+                "fallbackDelay": 2.5,
+                "mode": "direct",
+                "tagPath": "[edge]testFloat"
+              },
+              "type": "tag"
+            }
+          }
+        },
+        "props": {
+          "inputBounds": {
+            "maximum": 200,
+            "minimum": 0
+          },
+          "spinner": {
+            "enabled": false
+          }
+        },
+        "scripts": {
+          "customMethods": [],
+          "extensionFunctions": null,
+          "messageHandlers": [
+            {
+              "messageType": "keypadReturn",
+              "pageScope": true,
+              "script": "\tif self.custom.keypad.ownerId \u003d\u003d payload[\u0027owner\u0027]:\n\t\tself.props.value \u003d float(payload[\u0027value\u0027])",
+              "sessionScope": false,
+              "viewScope": false
+            }
+          ]
+        },
+        "type": "ia.input.numeric-entry-field"
+      },
+      {
+        "custom": {
+          "keypad": {
+            "centerScreen": true,
+            "initCaps": true,
+            "isPassword": false,
+            "ownerId": "1750987359339",
+            "title": "Keyboard Entry",
+            "titleCase": true
+          }
+        },
+        "events": {
+          "dom": {
+            "onMouseDown": {
+              "config": {
+                "script": "\tself.custom.keypad.ownerId \u003d str(system.date.toMillis(system.date.now()))\n\towner \u003d self.custom.keypad.ownerId\n\tpopParams \u003d {\u0027owner\u0027: owner, \u0027oldValue\u0027: self.props.text, \u0027initCaps\u0027: self.custom.keypad.initCaps, \u0027titleCase\u0027: self.custom.keypad.titleCase, \u0027isPassword\u0027: self.custom.keypad.isPassword}\n\tposit \u003d None if self.custom.keypad.centerScreen else {\u0027left\u0027: event.clientX, \u0027top\u0027: event.clientY}\n\tsystem.perspective.openPopup(\u0027keypadPopup-\u0027 + owner, \u0027Exchange/Keypad/Alphanumeric Popup\u0027, title\u003dself.custom.keypad.title, params\u003dpopParams, position\u003dposit, showCloseIcon\u003dTrue, draggable\u003dTrue, resizable\u003dTrue, viewportBound\u003dTrue, modal\u003dTrue, overlayDismiss\u003dTrue)"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "TextField"
+        },
+        "position": {
+          "height": 32,
+          "width": 150,
+          "x": 32.75,
+          "y": 130
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "config": {
+                "bidirectional": true,
+                "fallbackDelay": 2.5,
+                "mode": "direct",
+                "tagPath": "[default]testString"
+              },
+              "type": "tag"
+            }
+          }
+        },
+        "scripts": {
+          "customMethods": [],
+          "extensionFunctions": null,
+          "messageHandlers": [
+            {
+              "messageType": "keypadReturn",
+              "pageScope": true,
+              "script": "\tif self.custom.keypad.ownerId \u003d\u003d payload[\u0027owner\u0027]:\n\t\tself.props.text \u003d payload[\u0027value\u0027]",
+              "sessionScope": false,
+              "viewScope": false
+            }
+          ]
+        },
+        "type": "ia.input.text-field"
+      },
+      {
+        "meta": {
+          "name": "Markdown"
+        },
+        "position": {
+          "height": 419,
+          "width": 572,
+          "x": 10.75,
+          "y": 168
+        },
+        "props": {
+          "markdown": {
+            "escapeHtml": false
+          },
+          "sectionSpacing": 10,
+          "source": "Click the input fields to open the keypads.\n\n\u003cbr/\u003e\n\nCheck the input fields custom keypad properties for customization.\n\n\u003cbr/\u003e\n\n**Text/Password Field Custom Keypad Properties:**\n- **title** - Window title\n- **centerScreen** - Centers keyboard on screen instead of lower right of input field.\n- **titleCase** - Capitalize first letter of every word\n- **initCaps** - Capitalize first letter only by default\n- **isPassword** - Hides current value, plus disables any auto capitalization\n- **ownerId** - Used internally to track which field popup belongs to (this must exist)\n\n\u003cbr/\u003e\n\n**Numeric Entry Field Custom Keypad Properties:**\n- **title** - Window title\n- **centerScreen** - Centers keyboard on screen instead of lower right of input field.\n- **units** - Units for numeric entry field (display only)\n- **decimals** - Fixed number of decimals (set to -1 to allow variable number of decimals - default)\n- **ownerId** - Used internally to track which field popup belongs to (this must exist)\n\n\u003cbr/\u003e\n\nAlphanumeric also supports unicode characters, so you can use the degree symbol easily!\n\n\u003cbr/\u003e\n\n**Bonus:** Degree symbol auto-capitalizes next letter, even with titleCase set to false.",
+          "style": {
+            "fontSize": "0.8em"
+          }
+        },
+        "type": "ia.display.markdown"
+      },
+      {
+        "custom": {
+          "keypad": {
+            "centerScreen": true,
+            "initCaps": true,
+            "isPassword": true,
+            "ownerId": 0,
+            "title": "Password Entry",
+            "titleCase": true
+          }
+        },
+        "events": {
+          "dom": {
+            "onMouseDown": {
+              "config": {
+                "script": "\tself.custom.keypad.ownerId \u003d str(system.date.toMillis(system.date.now()))\n\towner \u003d self.custom.keypad.ownerId\n\tpopParams \u003d {\u0027owner\u0027: owner, \u0027oldValue\u0027: self.props.text, \u0027initCaps\u0027: self.custom.keypad.initCaps, \u0027titleCase\u0027: self.custom.keypad.titleCase, \u0027isPassword\u0027: self.custom.keypad.isPassword}\n\tposit \u003d None if self.custom.keypad.centerScreen else {\u0027left\u0027: event.clientX, \u0027top\u0027: event.clientY}\n\tsystem.perspective.openPopup(\u0027keypadPopup-\u0027 + owner, \u0027Exchange/Keypad/Alphanumeric Popup\u0027, title\u003dself.custom.keypad.title, params\u003dpopParams, position\u003dposit, showCloseIcon\u003dTrue, draggable\u003dTrue, resizable\u003dTrue, viewportBound\u003dTrue, modal\u003dTrue, overlayDismiss\u003dTrue)"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "PasswordField"
+        },
+        "position": {
+          "height": 32,
+          "width": 150,
+          "x": 224.5,
+          "y": 130
+        },
+        "props": {
+          "allowReveal": false,
+          "text": "SecretPassword1234!"
+        },
+        "scripts": {
+          "customMethods": [],
+          "extensionFunctions": null,
+          "messageHandlers": [
+            {
+              "messageType": "keypadReturn",
+              "pageScope": true,
+              "script": "\tif self.custom.keypad.ownerId \u003d\u003d payload[\u0027owner\u0027]:\n\t\tself.props.text \u003d payload[\u0027value\u0027]",
+              "sessionScope": false,
+              "viewScope": false
+            }
+          ]
+        },
+        "type": "ia.input.password-field"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "type": "ia.container.coord"
+  }
+}

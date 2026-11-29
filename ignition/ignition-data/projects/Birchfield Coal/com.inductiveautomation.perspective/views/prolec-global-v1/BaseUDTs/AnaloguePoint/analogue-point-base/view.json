@@ -1,0 +1,119 @@
+{
+  "custom": {},
+  "params": {
+    "UDT": {
+      "_EngMax": null,
+      "_EngMin": null,
+      "_EngUnits": null,
+      "_Meta": {
+        "Description": "AnaloguePoint",
+        "Role": null,
+        "ignTagPath": "_Prolec/Testing/UDT/AnaloguePoint/_Meta",
+        "plcTagPath": null
+      },
+      "value": 0
+    },
+    "decimalPlaces": 2,
+    "displayAlign": "right",
+    "transparent": false
+  },
+  "propConfig": {
+    "params.UDT": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.decimalPlaces": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.displayAlign": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.transparent": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 35,
+      "width": 90
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Analogue"
+        },
+        "position": {
+          "grow": 1
+        },
+        "propConfig": {
+          "props.params.decimalPlaces": {
+            "binding": {
+              "config": {
+                "path": "view.params.decimalPlaces"
+              },
+              "type": "property"
+            }
+          },
+          "props.params.enable": {
+            "binding": {
+              "config": {
+                "expression": "isAuthorized(false,{view.params.UDT._Meta.Role})\r\n"
+              },
+              "type": "expr"
+            }
+          },
+          "props.params.tagPath": {
+            "binding": {
+              "config": {
+                "expression": "concat({parent.custom.PathToParentFolder},\"/value\")"
+              },
+              "type": "expr"
+            }
+          },
+          "props.params.textAlign": {
+            "binding": {
+              "config": {
+                "path": "view.params.displayAlign"
+              },
+              "type": "property"
+            }
+          },
+          "props.params.transparent": {
+            "binding": {
+              "config": {
+                "path": "view.params.transparent"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "path": "prolec-global-v1/Analogues/analogue-display-base"
+        },
+        "type": "ia.display.view"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "propConfig": {
+      "custom.PathToParentFolder": {
+        "binding": {
+          "config": {
+            "expression": "replace({view.params.UDT._Meta.ignTagPath},\"/_Meta\",\"\")"
+          },
+          "type": "expr"
+        }
+      }
+    },
+    "props": {
+      "direction": "column"
+    },
+    "type": "ia.container.flex"
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "custom": {},
+  "params": {
+    "UDT": {
+      "_Description": "Steam Pressure Setpoint",
+      "_EngMax": 16,
+      "_EngMin": 0,
+      "_EngUnits": "barg",
+      "_Role": "Authenticated/Roles/Prolec_Ignition_Boiler_Engineer",
+      "_ignTagPath": "Boiler/Setpoints/PressureCapacity/SP1",
+      "_plcTagPath": "N19:20",
+      "value": 9.5
+    },
+    "align": "left",
+    "enable": true
+  },
+  "propConfig": {
+    "params.UDT": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.align": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.enable": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 35,
+      "width": 200
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Label",
+          "tooltip": {
+            "style": {
+              "classes": "prolec-styles-v1/ToolTip/toolTip"
+            }
+          }
+        },
+        "position": {
+          "basis": "70%",
+          "grow": 1
+        },
+        "propConfig": {
+          "props.params.align": {
+            "binding": {
+              "config": {
+                "path": "view.params.align"
+              },
+              "type": "property"
+            }
+          },
+          "props.params.text": {
+            "binding": {
+              "config": {
+                "path": "view.params.UDT._Description"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "params": {
+            "style": "prolec-styles-v1/Analogues/entry-text"
+          },
+          "path": "prolec-global-v1/Labels/label"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "Analogue"
+        },
+        "position": {
+          "basis": "30%",
+          "grow": 1
+        },
+        "propConfig": {
+          "props.params.UDT": {
+            "binding": {
+              "config": {
+                "bidirectional": true,
+                "path": "view.params.UDT"
+              },
+              "type": "property"
+            }
+          },
+          "props.params.enable": {
+            "binding": {
+              "config": {
+                "bidirectional": true,
+                "path": "view.params.enable"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "path": "prolec-global-v1/BaseUDTs/Setpoint/setpoint-entry-base"
+        },
+        "type": "ia.display.view"
+      }
+    ],
+    "meta": {
+      "name": "root",
+      "tooltip": {
+        "enabled": true,
+        "style": {
+          "classes": "prolec-styles-v1/ToolTip/toolTip"
+        }
+      }
+    },
+    "propConfig": {
+      "meta.tooltip.text": {
+        "binding": {
+          "config": {
+            "expression": "{view.params.UDT._ignTagPath} + \"\\n\" + \r\n{view.params.UDT._plcTagPath}\r\n"
+          },
+          "type": "expr"
+        }
+      }
+    },
+    "props": {
+      "style": {
+        "overflow": "hidden"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

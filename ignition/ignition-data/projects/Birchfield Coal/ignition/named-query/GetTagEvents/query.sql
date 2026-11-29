@@ -1,0 +1,13 @@
+SELECT EVENT_TIMESTAMP as 'Time', 
+ACTION as 'Action',
+RIGHT(ACTION_TARGET, LENGTH(ACTION_TARGET) - LOCATE(:tagName,ACTION_TARGET) - LENGTH(:tagName)) as 'Tag', 
+ACTION_VALUE as 'New Value', 
+ACTOR as 'User' 
+FROM AUDIT_EVENTS
+WHERE EVENT_TIMESTAMP > :dateStart
+AND EVENT_TIMESTAMP < :dateEnd
+AND ACTION_TARGET LIKE CONCAT('%',:tagName,'%')
+AND ORIGINATING_CONTEXT = 2 -- 4 indicates this event is from a client
+
+
+ 

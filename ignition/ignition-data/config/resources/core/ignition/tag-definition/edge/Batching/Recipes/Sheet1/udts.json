@@ -1,0 +1,172 @@
+[
+  {
+    "name": "Ablaze",
+    "tagType": "UdtInstance",
+    "typeId": "_v1/Recipe"
+  },
+  {
+    "name": "Burnham",
+    "tagType": "UdtInstance",
+    "typeId": "_v1/Recipe"
+  },
+  {
+    "name": "Canterbury Woolscours",
+    "tagType": "UdtInstance",
+    "typeId": "_v1/Recipe"
+  },
+  {
+    "name": "Canterbury Woolscours1",
+    "tagType": "UdtInstance",
+    "typeId": "_v1/Recipe"
+  },
+  {
+    "name": "Coal Power (summer blend)",
+    "tagType": "UdtInstance",
+    "typeId": "_v1/Recipe"
+  },
+  {
+    "name": "Coal Power (winter blend)",
+    "tagType": "UdtInstance",
+    "typeId": "_v1/Recipe"
+  },
+  {
+    "name": "DOMESTIC",
+    "tagType": "UdtInstance",
+    "typeId": "_v1/Recipe"
+  },
+  {
+    "name": "Dominion Salt",
+    "tagType": "UdtInstance",
+    "typeId": "_v1/Recipe"
+  },
+  {
+    "name": "Generic Customer",
+    "tagType": "UdtInstance",
+    "typeId": "_v1/Recipe"
+  },
+  {
+    "name": "Gladfield Malt",
+    "tagType": "UdtInstance",
+    "typeId": "_v1/Recipe"
+  },
+  {
+    "name": "Greymouth Hospital (summer blend)",
+    "tagType": "UdtInstance",
+    "typeId": "_v1/Recipe"
+  },
+  {
+    "name": "Greymouth Hospital (winter blend)",
+    "tagType": "UdtInstance",
+    "typeId": "_v1/Recipe"
+  },
+  {
+    "name": "Hiltons Bunker",
+    "tagType": "UdtInstance",
+    "typeId": "_v1/Recipe"
+  },
+  {
+    "name": "Huranui College",
+    "tagType": "UdtInstance",
+    "typeId": "_v1/Recipe"
+  },
+  {
+    "name": "IPL John Thompson",
+    "tagType": "UdtInstance",
+    "typeId": "_v1/Recipe"
+  },
+  {
+    "name": "IPL Vekos",
+    "tagType": "UdtInstance",
+    "typeId": "_v1/Recipe"
+  },
+  {
+    "name": "Little Green House",
+    "tagType": "UdtInstance",
+    "typeId": "_v1/Recipe"
+  },
+  {
+    "name": "Marshalls Bunker",
+    "tagType": "UdtInstance",
+    "typeId": "_v1/Recipe"
+  },
+  {
+    "name": "McAlpines",
+    "tagType": "UdtInstance",
+    "typeId": "_v1/Recipe"
+  },
+  {
+    "name": "Nelson Hospital",
+    "tagType": "UdtInstance",
+    "typeId": "_v1/Recipe"
+  },
+  {
+    "name": "Oamaru Bunker",
+    "tagType": "UdtInstance",
+    "typeId": "_v1/Recipe"
+  },
+  {
+    "name": "Reefton Area School",
+    "tagType": "UdtInstance",
+    "typeId": "_v1/Recipe"
+  },
+  {
+    "name": "Reefton Hospital",
+    "tagType": "UdtInstance",
+    "typeId": "_v1/Recipe"
+  },
+  {
+    "name": "Reefton Swimming Club",
+    "tagType": "UdtInstance",
+    "typeId": "_v1/Recipe"
+  },
+  {
+    "name": "ShantyTown",
+    "tagType": "UdtInstance",
+    "typeId": "_v1/Recipe"
+  },
+  {
+    "name": "ShantyTown 1",
+    "tagType": "UdtInstance",
+    "typeId": "_v1/Recipe"
+  },
+  {
+    "name": "Sinai Hort",
+    "tagType": "UdtInstance",
+    "typeId": "_v1/Recipe"
+  },
+  {
+    "name": "South Canterbury By Products",
+    "tagType": "UdtInstance",
+    "typeId": "_v1/Recipe"
+  },
+  {
+    "name": "South Pine",
+    "tagType": "UdtInstance",
+    "typeId": "_v1/Recipe"
+  },
+  {
+    "name": "Vege Fresh Growers LTD",
+    "tagType": "UdtInstance",
+    "typeId": "_v1/Recipe"
+  },
+  {
+    "name": "Waimarie Paddle Steamer",
+    "tagType": "UdtInstance",
+    "typeId": "_v1/Recipe"
+  },
+  {
+    "name": "Wairau Hospital",
+    "tagType": "UdtInstance",
+    "typeId": "_v1/Recipe"
+  },
+  {
+    "name": "Westland Produce",
+    "tagType": "UdtInstance",
+    "typeId": "_v1/Recipe"
+  },
+  {
+    "name": "Westport Hospital",
+    "tagType": "UdtInstance",
+    "typeId": "_v1/Recipe"
+  }
+]

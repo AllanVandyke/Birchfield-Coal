@@ -1,0 +1,108 @@
+{
+  "custom": {},
+  "params": {
+    "faultText": "FAULT",
+    "normalText": "normal",
+    "tagPath": "[edge]_Prolec/Testing/Memory/Integer",
+    "warningText": "warning"
+  },
+  "propConfig": {
+    "params.faultText": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.normalText": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.tagPath": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.warningText": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 35,
+      "width": 200
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Label"
+        },
+        "position": {
+          "basis": "100%",
+          "grow": 1
+        },
+        "propConfig": {
+          "props.style.classes": {
+            "binding": {
+              "config": {
+                "expression": "tag({view.params.tagPath})"
+              },
+              "transforms": [
+                {
+                  "fallback": "prolec-styles-v1/Labels/raised-box prolec-styles-v1/Status/badQuality",
+                  "inputType": "scalar",
+                  "mappings": [
+                    {
+                      "input": 0,
+                      "output": "prolec-styles-v1/Labels/raised-box prolec-styles-v1/Status/normal"
+                    },
+                    {
+                      "input": 1,
+                      "output": "prolec-styles-v1/Labels/raised-box prolec-styles-v1/Status/warning"
+                    },
+                    {
+                      "input": 2,
+                      "output": "prolec-styles-v1/Labels/raised-box prolec-styles-v1/Status/fault"
+                    }
+                  ],
+                  "outputType": "style-list",
+                  "type": "map"
+                }
+              ],
+              "type": "expr"
+            }
+          },
+          "props.text": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "indirect",
+                "references": {
+                  "tagPath": "{view.params.tagPath}"
+                },
+                "tagPath": "{tagPath}"
+              },
+              "transforms": [
+                {
+                  "code": "\tif value \u003d\u003d 2:\n\t\treturn self.view.params.faultText\n\telif value \u003d\u003d 1:\n\t\treturn self.view.params.warningText\n\telif value \u003d\u003d 0:\n\t\treturn self.view.params.normalText\n\telse:\n\t\treturn \"BAD\"\n\t\t\n\t",
+                  "type": "script"
+                }
+              ],
+              "type": "tag"
+            }
+          }
+        },
+        "props": {
+          "style": {}
+        },
+        "type": "ia.display.label"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column"
+    },
+    "type": "ia.container.flex"
+  }
+}

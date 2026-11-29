@@ -1,0 +1,20 @@
+{
+  "scope": "A",
+  "version": 1,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "calendar.png"
+  ],
+  "attributes": {
+    "width": 32,
+    "format": "PNG",
+    "lastModification": {
+      "actor": "8.3-migration",
+      "timestamp": "2026-03-30T23:45:23Z"
+    },
+    "size": 1047,
+    "lastModificationSignature": "cf6bcf0bb1adf830f285aa8804152c7ccc5abe6a4ec5f5aac09fb722a1cb21bf",
+    "height": 32
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "base": {
+    "style": {
+      "paddingLeft": "var(--padding-5)"
+    }
+  }
+}

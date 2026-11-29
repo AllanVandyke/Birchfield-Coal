@@ -1,0 +1,134 @@
+{
+  "custom": {},
+  "params": {
+    "UDT": {
+      "Alarming": {
+        "CriticalAlarm": false,
+        "LowAlarm": false,
+        "UnacknowledgedAlarm": false,
+        "WarningAlarm": false
+      },
+      "Config": {
+        "InEngMax": 0,
+        "InEngMin": 0,
+        "InRawMax": 0,
+        "InRawMin": 0,
+        "OutEngMax": 0,
+        "OutEngMin": 0,
+        "OutRawMax": 0,
+        "OutRawMin": 0
+      },
+      "Faulted": false,
+      "InRaw": 0,
+      "Interlocked": false,
+      "Manual": false,
+      "OutRaw": 0,
+      "Position": 100,
+      "PositionAuto": 0,
+      "PositionManual": 0,
+      "RampRate": 0,
+      "Reset": false,
+      "State": null,
+      "_Meta": {
+        "Description": "Valve Control",
+        "Role": null,
+        "ignTagPath": "_Prolec/Testing/UDT/ValveControl/_Meta",
+        "plcTagPath": null
+      }
+    },
+    "baseAngle": 0
+  },
+  "propConfig": {
+    "params.UDT": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.baseAngle": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 50,
+      "width": 50
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Background"
+        },
+        "position": {
+          "height": 50,
+          "width": 50
+        },
+        "propConfig": {
+          "props.style.classes": {
+            "binding": {
+              "config": {
+                "expression": "{view.params.UDT.State}"
+              },
+              "transforms": [
+                {
+                  "fallback": "prolec-styles-v1/HMI/hmi-inactive",
+                  "inputType": "scalar",
+                  "mappings": [
+                    {
+                      "input": 1,
+                      "output": "prolec-styles-v1/HMI/hmi-active"
+                    },
+                    {
+                      "input": 2,
+                      "output": "prolec-styles-v1/HMI/hmi-fault"
+                    }
+                  ],
+                  "outputType": "style-list",
+                  "type": "map"
+                }
+              ],
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "style": {}
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "Line"
+        },
+        "position": {
+          "height": 44,
+          "rotate": {},
+          "width": 2,
+          "x": 25,
+          "y": 3
+        },
+        "propConfig": {
+          "position.rotate.angle": {
+            "binding": {
+              "config": {
+                "expression": "{view.params.UDT.Position} * 0.9 + {view.params.baseAngle}"
+              },
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "backgroundColor": "#000000"
+          }
+        },
+        "type": "ia.display.label"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "type": "ia.container.coord"
+  }
+}

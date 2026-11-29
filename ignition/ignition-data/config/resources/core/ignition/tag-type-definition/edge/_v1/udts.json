@@ -1,0 +1,429 @@
+[
+  {
+    "name": "GroupPaths",
+    "tagType": "UdtType",
+    "typeColor": -8855778,
+    "typeId": null,
+    "tags": [
+      {
+        "dataType": "String",
+        "defaultValue": "\u0027\u0027",
+        "name": "blendPath",
+        "tagType": "AtomicTag",
+        "valueSource": "memory"
+      },
+      {
+        "dataType": "String",
+        "defaultValue": "\u0027\u0027",
+        "name": "customerPath",
+        "tagType": "AtomicTag",
+        "valueSource": "memory"
+      },
+      {
+        "dataType": "String",
+        "defaultValue": "\u0027\u0027",
+        "name": "prod1Path",
+        "tagType": "AtomicTag",
+        "valueSource": "memory"
+      },
+      {
+        "dataType": "String",
+        "defaultValue": "\u0027\u0027",
+        "name": "prod1PercentPath",
+        "tagType": "AtomicTag",
+        "valueSource": "memory"
+      },
+      {
+        "dataType": "String",
+        "defaultValue": "\u0027\u0027",
+        "name": "prod2Path",
+        "tagType": "AtomicTag",
+        "valueSource": "memory"
+      },
+      {
+        "dataType": "String",
+        "defaultValue": "\u0027\u0027",
+        "name": "prod2PercentPath",
+        "tagType": "AtomicTag",
+        "valueSource": "memory"
+      },
+      {
+        "dataType": "String",
+        "defaultValue": "\u0027\u0027",
+        "name": "visibilityPath",
+        "tagType": "AtomicTag",
+        "valueSource": "memory"
+      }
+    ]
+  },
+  {
+    "name": "Recipe",
+    "parameters": {
+      "Prod1PercentTagPath": {
+        "dataType": "String",
+        "value": null
+      },
+      "Prod2PercentTagPath": {
+        "dataType": "String",
+        "value": null
+      },
+      "cfgOPCPath": {
+        "dataType": "String",
+        "value": "ns\u003d1;s\u003d"
+      },
+      "cfgOPCServer": {
+        "dataType": "String",
+        "value": "Ignition OPC UA Server"
+      },
+      "cfgPLC": {
+        "dataType": "String",
+        "value": "PROLEC_PLC_BATCHING"
+      }
+    },
+    "tagType": "UdtType",
+    "typeColor": -1519335,
+    "typeId": null,
+    "tags": [
+      {
+        "name": "ACTUAL-PAYLOAD-WEIGHT",
+        "parameters": {
+          "Description": {
+            "dataType": "String",
+            "value": "Actual Payload Weight"
+          },
+          "EngMax": {
+            "dataType": "Float",
+            "value": 10000.0
+          },
+          "EngMin": {
+            "dataType": "Float",
+            "value": 0.0
+          },
+          "EngUnits": {
+            "dataType": "String",
+            "value": "Kg"
+          },
+          "cfgPLC": {
+            "dataType": "String",
+            "value": "PROLEC_PLC_BATCHING"
+          },
+          "cfgRole": {
+            "dataType": "String",
+            "value": "Prolec_Ignition_Boiler_Operator"
+          },
+          "cfgTagPath": {
+            "dataType": "String",
+            "value": ""
+          },
+          "popupTemplate": {
+            "dataType": "String",
+            "value": ""
+          }
+        },
+        "tagType": "UdtInstance",
+        "typeId": "_v1/BaseUDTs/AnaloguePoint",
+        "tags": [
+          {
+            "name": "value",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "{cfgOPCPath}[{cfgPLC}]{cfgTagPath}"
+            },
+            "opcServer": {
+              "bindType": "parameter",
+              "binding": "{cfgOPCServer}"
+            },
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          }
+        ]
+      },
+      {
+        "dataType": "String",
+        "deriveExpressionGetter": "jsonGet({source}, \"BLEND\")",
+        "deriveExpressionSetter": "jsonSet({source}, \"BLEND\", {value})",
+        "name": "BLEND",
+        "sourceTagPath": "[.]RecipeObject",
+        "tagType": "AtomicTag",
+        "value": "",
+        "valueSource": "derived"
+      },
+      {
+        "dataType": "String",
+        "deriveExpressionGetter": "jsonGet({source}, \"CUSTOMER\")",
+        "deriveExpressionSetter": "jsonSet({source}, \"CUSTOMER\", {value})",
+        "name": "CUSTOMER",
+        "sourceTagPath": "[.]RecipeObject",
+        "tagType": "AtomicTag",
+        "value": "",
+        "valueSource": "derived"
+      },
+      {
+        "dataType": "Boolean",
+        "defaultValue": false,
+        "name": "MANMODE",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCPath}[{cfgPLC}]"
+        },
+        "opcServer": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCServer}"
+        },
+        "tagType": "AtomicTag",
+        "value": false,
+        "valueSource": "opc"
+      },
+      {
+        "dataType": "Boolean",
+        "defaultValue": false,
+        "name": "PAUSE",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCPath}[{cfgPLC}]"
+        },
+        "opcServer": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCServer}"
+        },
+        "tagType": "AtomicTag",
+        "value": false,
+        "valueSource": "opc"
+      },
+      {
+        "name": "PAYLOAD-ENTRY-WEIGHT",
+        "parameters": {
+          "EngMax": {
+            "dataType": "Float",
+            "value": 10000.0
+          },
+          "EngMin": {
+            "dataType": "Float",
+            "value": 0.0
+          },
+          "EngUnits": {
+            "dataType": "String",
+            "value": "Kg"
+          },
+          "MaxAlarmPriority": {
+            "dataType": "Integer",
+            "value": 1
+          },
+          "cfgPLC": {
+            "dataType": "String",
+            "value": "PROLEC_PLC_BATCHING"
+          },
+          "cfgRole": {
+            "dataType": "String",
+            "value": "Authenticated/Roles/Prolec_Ignition_Boiler_Operator"
+          },
+          "popupTemplate": {
+            "dataType": "String",
+            "value": ""
+          }
+        },
+        "tagType": "UdtInstance",
+        "typeId": "_v1/BaseUDTs/Setpoint",
+        "tags": [
+          {
+            "formatString": "#,##0",
+            "name": "value",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "{cfgOPCPath}[{cfgPLC}]{cfgTagPath}"
+            },
+            "opcServer": {
+              "bindType": "parameter",
+              "binding": "{cfgOPCServer}"
+            },
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          }
+        ]
+      },
+      {
+        "dataType": "Int4",
+        "defaultValue": 0,
+        "formatString": "#,##0",
+        "name": "PAYLOAD-TIME-REMAINING",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCPath}[{cfgPLC}]"
+        },
+        "opcServer": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCServer}"
+        },
+        "tagType": "AtomicTag",
+        "value": 10,
+        "valueSource": "opc"
+      },
+      {
+        "dataType": "Boolean",
+        "defaultValue": false,
+        "name": "PROCESSRUNNING",
+        "sourceTagPath": "[.]START",
+        "tagType": "AtomicTag",
+        "value": false,
+        "valueSource": "reference"
+      },
+      {
+        "dataType": "String",
+        "deriveExpressionGetter": "jsonGet({source}, \"PRODUCT-1\")",
+        "deriveExpressionSetter": "jsonSet({source}, \"PRODUCT-1\", {value})",
+        "name": "PRODUCT-1",
+        "sourceTagPath": "[.]RecipeObject",
+        "tagType": "AtomicTag",
+        "value": "",
+        "valueSource": "derived"
+      },
+      {
+        "dataType": "String",
+        "deriveExpressionGetter": "jsonGet({source}, \"PRODUCT-1-PERCENT\")",
+        "deriveExpressionSetter": "jsonSet({source}, \"PRODUCT-1-PERCENT\", {value})",
+        "eventScripts": [
+          {
+            "eventid": "valueChanged",
+            "script": "\tnewVal \u003d float(currentValue.value)\n\ttagPath \u003d \"Override and put TagPath here for the tag you want to write too\"\n\tif system.tag.exists(tagPath): \n\t\tqv \u003d system.tag.readBlocking([tagPath])[0]\n\t\tif qv.quality.isGood():\n\t\t\tsystem.tag.writeBlocking([tagPath], [newVal])"
+          }
+        ],
+        "name": "PRODUCT-1-PERCENT",
+        "sourceTagPath": "[.]RecipeObject",
+        "tagType": "AtomicTag",
+        "value": "",
+        "valueSource": "derived"
+      },
+      {
+        "dataType": "String",
+        "deriveExpressionGetter": "jsonGet({source}, \"PRODUCT-2\")",
+        "deriveExpressionSetter": "jsonSet({source}, \"PRODUCT-2\", {value})",
+        "name": "PRODUCT-2",
+        "sourceTagPath": "[.]RecipeObject",
+        "tagType": "AtomicTag",
+        "value": "",
+        "valueSource": "derived"
+      },
+      {
+        "dataType": "String",
+        "deriveExpressionGetter": "jsonGet({source}, \"PRODUCT-2-PERCENT\")",
+        "deriveExpressionSetter": "jsonSet({source}, \"PRODUCT-2-PERCENT\", {value})",
+        "eventScripts": [
+          {
+            "eventid": "valueChanged",
+            "script": "\tnewVal \u003d float(currentValue.value)\n\ttagPath \u003d \"Override and put TagPath here for the tag you want to write too\"\n\tif system.tag.exists(tagPath): \n\t\tqv \u003d system.tag.readBlocking([tagPath])[0]\n\t\tif qv.quality.isGood():\n\t\t\tsystem.tag.writeBlocking([tagPath], [newVal])"
+          }
+        ],
+        "name": "PRODUCT-2-PERCENT",
+        "sourceTagPath": "[.]RecipeObject",
+        "tagType": "AtomicTag",
+        "value": "",
+        "valueSource": "derived"
+      },
+      {
+        "dataType": "Document",
+        "name": "RecipeObject",
+        "tagType": "AtomicTag",
+        "value": {
+          "BLEND": "Blend Number",
+          "CUSTOMER": "Name",
+          "PRODUCT-1": "1st Product",
+          "PRODUCT-1-PERCENT": 50,
+          "PRODUCT-2": "2nd Product",
+          "PRODUCT-2-PERCENT": 50
+        },
+        "valueSource": "memory"
+      },
+      {
+        "dataType": "Boolean",
+        "defaultValue": false,
+        "name": "START",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCPath}[{cfgPLC}]"
+        },
+        "opcServer": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCServer}"
+        },
+        "tagType": "AtomicTag",
+        "value": false,
+        "valueSource": "opc"
+      },
+      {
+        "dataType": "Boolean",
+        "defaultValue": false,
+        "name": "VISIBILITY",
+        "tagType": "AtomicTag",
+        "value": false,
+        "valueSource": "memory"
+      }
+    ]
+  },
+  {
+    "name": "SiloContents",
+    "tagType": "UdtType",
+    "typeColor": -11555601,
+    "typeId": null,
+    "tags": [
+      {
+        "dataType": "String",
+        "deriveExpressionGetter": "jsonGet({source}, \"CONTENTS\")",
+        "deriveExpressionSetter": "jsonSet({source}, \"CONTENTS\", {value})",
+        "name": "CONTENTS",
+        "sourceTagPath": "[.]ContentsObject",
+        "tagType": "AtomicTag",
+        "value": "",
+        "valueSource": "derived"
+      },
+      {
+        "dataType": "Document",
+        "name": "ContentsObject",
+        "tagType": "AtomicTag",
+        "value": {
+          "CONTENTS": "Contents",
+          "SILO": "Silo"
+        },
+        "valueSource": "memory"
+      }
+    ]
+  },
+  {
+    "name": "udtPLCBase",
+    "parameters": {
+      "AlertingRosterPath": {
+        "dataType": "String",
+        "value": "_gatewayProject/Default"
+      },
+      "Description": {
+        "dataType": "String",
+        "value": null
+      },
+      "MaxAlarmPriority": {
+        "dataType": "Integer",
+        "value": 2
+      },
+      "cfgOPCPath": {
+        "dataType": "String",
+        "value": "ns\u003d1;s\u003d"
+      },
+      "cfgOPCServer": {
+        "dataType": "String",
+        "value": "Ignition OPC UA Server"
+      },
+      "cfgPLC": {
+        "dataType": "String",
+        "value": ""
+      },
+      "cfgTagPath": {
+        "dataType": "String",
+        "value": null
+      },
+      "popupTemplate": {
+        "dataType": "String",
+        "value": null
+      }
+    },
+    "tagType": "UdtType",
+    "typeId": ""
+  }
+]

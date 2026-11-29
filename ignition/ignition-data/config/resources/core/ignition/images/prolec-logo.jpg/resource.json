@@ -1,0 +1,20 @@
+{
+  "scope": "A",
+  "version": 1,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "prolec-logo.jpg"
+  ],
+  "attributes": {
+    "width": 674,
+    "format": "JPEG",
+    "lastModification": {
+      "actor": "8.3-migration",
+      "timestamp": "2026-03-30T23:45:23Z"
+    },
+    "size": 35551,
+    "lastModificationSignature": "223939239da704e0e3a3c34ed45a0ae42a08777201cb2f5f873f2e384885546c",
+    "height": 250
+  }
+}

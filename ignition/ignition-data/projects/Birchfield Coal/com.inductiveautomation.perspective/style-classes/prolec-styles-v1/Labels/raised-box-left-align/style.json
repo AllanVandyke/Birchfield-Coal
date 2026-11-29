@@ -1,0 +1,14 @@
+{
+  "base": {
+    "style": {
+      "backgroundColor": "var(--normal)",
+      "borderColor": "var(--bg-colour-recessed-label)",
+      "borderStyle": "outset",
+      "borderWidth": "var(--border-width-recessed-label)",
+      "paddingBottom": "5px",
+      "paddingTop": "5px",
+      "textAlign": "left",
+      "textIndent": "10px"
+    }
+  }
+}

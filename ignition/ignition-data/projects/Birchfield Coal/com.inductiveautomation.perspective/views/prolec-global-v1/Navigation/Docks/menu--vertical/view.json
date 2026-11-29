@@ -1,0 +1,260 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {
+    "defaultSize": {
+      "width": 260
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Features"
+        },
+        "position": {
+          "grow": 1,
+          "shrink": 0
+        },
+        "propConfig": {
+          "props.items[0].style.fontWeight": {
+            "binding": {
+              "config": {
+                "path": "page.props.path"
+              },
+              "transforms": [
+                {
+                  "expression": "if ({value} \u003d {this.props.items[0].target}, \"bold\", \"normal\")",
+                  "type": "expression"
+                }
+              ],
+              "type": "property"
+            }
+          },
+          "props.items[1].style.fontWeight": {
+            "binding": {
+              "config": {
+                "path": "page.props.path"
+              },
+              "transforms": [
+                {
+                  "expression": "if ({value} \u003d {this.props.items[1].target}, \"bold\", \"normal\")",
+                  "type": "expression"
+                }
+              ],
+              "type": "property"
+            }
+          },
+          "props.items[2].style.fontWeight": {
+            "binding": {
+              "config": {
+                "path": "page.props.path"
+              },
+              "transforms": [
+                {
+                  "expression": "if ({value} \u003d {this.props.items[2].target}, \"bold\", \"normal\")",
+                  "type": "expression"
+                }
+              ],
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "backActionStyle": {
+            "classes": "prolec-styles-v1/Navigation/Menu/all-header"
+          },
+          "backActionText": "All Features",
+          "itemStyle": {
+            "classes": "prolec-styles-v1/Navigation/Menu/item-vertical"
+          },
+          "items": [
+            {
+              "items": [],
+              "label": {
+                "icon": {
+                  "path": "material/home"
+                },
+                "text": "Home"
+              },
+              "navIcon": {},
+              "showHeader": false,
+              "style": {
+                "classes": ""
+              },
+              "target": "/"
+            },
+            {
+              "items": [],
+              "label": {
+                "icon": {
+                  "path": "material/eco"
+                },
+                "text": "Water"
+              },
+              "navIcon": {},
+              "showHeader": false,
+              "style": {
+                "classes": ""
+              },
+              "target": "/water"
+            },
+            {
+              "items": [],
+              "label": {
+                "icon": {
+                  "path": "material/hot_tub"
+                },
+                "text": "Steam Dump"
+              },
+              "navIcon": {},
+              "showHeader": false,
+              "style": {
+                "classes": ""
+              },
+              "target": "/steam-dump"
+            },
+            {
+              "items": [],
+              "label": {
+                "icon": {
+                  "path": "material/hot_tub"
+                },
+                "text": "Steam Dump"
+              },
+              "navIcon": {},
+              "showHeader": false,
+              "style": {
+                "classes": "",
+                "fontWeight": "normal"
+              },
+              "target": "/steam-dump"
+            },
+            {
+              "items": [],
+              "label": {
+                "icon": {
+                  "path": "material/flare"
+                },
+                "text": "Fuel"
+              },
+              "navIcon": {},
+              "showHeader": false,
+              "style": {
+                "classes": "",
+                "fontWeight": "normal"
+              },
+              "target": "/fuel"
+            },
+            {
+              "items": [],
+              "label": {
+                "icon": {
+                  "path": "material/restore_from_trash"
+                },
+                "text": "Ash"
+              },
+              "navIcon": {},
+              "showHeader": false,
+              "style": {
+                "classes": "",
+                "fontWeight": "normal"
+              },
+              "target": "/ash"
+            },
+            {
+              "items": [],
+              "label": {
+                "icon": {
+                  "path": "material/hot_tub"
+                },
+                "text": "Characterisation"
+              },
+              "navIcon": {},
+              "showHeader": false,
+              "style": {
+                "classes": "",
+                "fontWeight": "normal"
+              },
+              "target": "/char-boiler"
+            },
+            {
+              "items": [],
+              "label": {
+                "icon": {
+                  "path": "material/engineering"
+                },
+                "text": "Engineering"
+              },
+              "navIcon": {},
+              "showHeader": false,
+              "style": {
+                "classes": "",
+                "fontWeight": "normal"
+              },
+              "target": "/engineering"
+            },
+            {
+              "items": [],
+              "label": {
+                "icon": {
+                  "path": "material/build"
+                },
+                "text": "Calibration"
+              },
+              "navIcon": {},
+              "showHeader": false,
+              "style": {
+                "classes": "",
+                "fontWeight": "normal"
+              },
+              "target": "/calibration"
+            },
+            {
+              "items": [],
+              "label": {
+                "icon": {
+                  "path": "material/show_chart"
+                },
+                "text": "Trends"
+              },
+              "navIcon": {},
+              "showHeader": false,
+              "style": {
+                "classes": "",
+                "fontWeight": "normal"
+              },
+              "target": "/trends"
+            },
+            {
+              "items": [],
+              "label": {
+                "icon": {
+                  "path": "material/access_alarms"
+                },
+                "text": "Alarms"
+              },
+              "navIcon": {},
+              "showHeader": false,
+              "style": {
+                "classes": "",
+                "fontWeight": "normal"
+              },
+              "target": "/alarm-status"
+            }
+          ]
+        },
+        "type": "ia.navigation.menutree"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "style": {
+        "classes": "prolec-styles-v1/Navigation/Menu/menu-vertical"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

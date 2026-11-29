@@ -1,0 +1,12 @@
+{
+  "base": {
+    "style": {
+      "color": "#323C82",
+      "fontFamily": "sans-serif",
+      "fontSize": "24px",
+      "fontWeight": "bold",
+      "paddingRight": "5px",
+      "textAlign": "center"
+    }
+  }
+}

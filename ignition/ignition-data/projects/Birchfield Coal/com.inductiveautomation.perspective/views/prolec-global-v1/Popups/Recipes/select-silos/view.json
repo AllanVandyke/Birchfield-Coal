@@ -1,0 +1,822 @@
+{
+  "custom": {
+    "silo1Path": "[edge]Batching/BlendSelections/Silo1Selection",
+    "silo2Path": "[edge]Batching/BlendSelections/Silo2Selection",
+    "silo3Path": "[edge]Batching/BlendSelections/Silo3Selection",
+    "silo4Path": "[edge]Batching/BlendSelections/Silo4Selection"
+  },
+  "params": {
+    "confirmGroupSelectionPath": "[edge]Batching/BlendSelections/SiloGroup1Selection",
+    "headerText": "Select Group 1 Silo\u0027s",
+    "otherGroupSelectionPath": "[edge]Batching/BlendSelections/SiloGroup2Selection",
+    "role": "Prolec_Ignition_Boiler_Operator"
+  },
+  "propConfig": {
+    "custom.silo1Path": {
+      "persistent": true
+    },
+    "custom.silo2Path": {
+      "persistent": true
+    },
+    "custom.silo3Path": {
+      "persistent": true
+    },
+    "custom.silo4Path": {
+      "persistent": true
+    },
+    "params.confirmGroupSelectionPath": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.headerText": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.otherGroupSelectionPath": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.role": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 150,
+      "width": 600
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Label"
+            },
+            "position": {
+              "basis": "100%"
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.headerText"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "classes": "prolec-styles-v1/Labels/bold-black-18px prolec-styles-v1/Labels/text-align-center prolec-styles-v1/Margin/margin2-top",
+                "overflow": "hidden"
+              }
+            },
+            "type": "ia.display.label"
+          }
+        ],
+        "meta": {
+          "name": "FlexContainer-header"
+        },
+        "position": {
+          "basis": "20%"
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "FlexContainer"
+                },
+                "position": {
+                  "basis": "20%"
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "FlexContainer"
+                    },
+                    "position": {
+                      "basis": "15%"
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "btn-integer-s1"
+                        },
+                        "position": {
+                          "basis": "100%"
+                        },
+                        "propConfig": {
+                          "meta.visible": {
+                            "binding": {
+                              "config": {
+                                "fallbackDelay": 2.5,
+                                "mode": "indirect",
+                                "references": {
+                                  "otherGroupSelectionPath": "{view.params.otherGroupSelectionPath}"
+                                },
+                                "tagPath": "{otherGroupSelectionPath}"
+                              },
+                              "transforms": [
+                                {
+                                  "expression": "case({value},\r\n1, False,\r\n3, False,\r\n5, False,\r\n7, False,\r\n9, False,\r\n11, False,\r\n13, False,\r\n15, False,\r\nTrue)",
+                                  "type": "expression"
+                                }
+                              ],
+                              "type": "tag"
+                            }
+                          },
+                          "props.params.role": {
+                            "binding": {
+                              "config": {
+                                "path": "view.params.role"
+                              },
+                              "type": "property"
+                            }
+                          },
+                          "props.params.tagPath": {
+                            "binding": {
+                              "config": {
+                                "path": "view.custom.silo1Path"
+                              },
+                              "type": "property"
+                            }
+                          }
+                        },
+                        "props": {
+                          "params": {
+                            "changeColour": true,
+                            "text": "Silo 1",
+                            "value": 1
+                          },
+                          "path": "prolec-global-v1/Buttons/btn-integer",
+                          "style": {
+                            "classes": "prolec-styles-v1/Margin/margin2-bottom prolec-styles-v1/Margin/margin2-top"
+                          }
+                        },
+                        "type": "ia.display.view"
+                      }
+                    ],
+                    "meta": {
+                      "name": "FlexContainer-btn"
+                    },
+                    "position": {
+                      "basis": "70%"
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "meta": {
+                      "name": "FlexContainer_1"
+                    },
+                    "position": {
+                      "basis": "15%"
+                    },
+                    "type": "ia.container.flex"
+                  }
+                ],
+                "meta": {
+                  "name": "FlexContainer_0"
+                },
+                "position": {
+                  "basis": "60%"
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "meta": {
+                  "name": "FlexContainer_1"
+                },
+                "position": {
+                  "basis": "20%"
+                },
+                "type": "ia.container.flex"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer-Silo1"
+            },
+            "position": {
+              "basis": "25%"
+            },
+            "props": {
+              "direction": "column"
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "FlexContainer"
+                },
+                "position": {
+                  "basis": "20%"
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "FlexContainer"
+                    },
+                    "position": {
+                      "basis": "15%"
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "btn-integer-s2"
+                        },
+                        "position": {
+                          "basis": "100%"
+                        },
+                        "propConfig": {
+                          "meta.visible": {
+                            "binding": {
+                              "config": {
+                                "fallbackDelay": 2.5,
+                                "mode": "indirect",
+                                "references": {
+                                  "otherGroupSelectionPath": "{view.params.otherGroupSelectionPath}"
+                                },
+                                "tagPath": "{otherGroupSelectionPath}"
+                              },
+                              "transforms": [
+                                {
+                                  "expression": "case({value},\r\n2, False,\r\n3, False,\r\n6, False,\r\n7, False,\r\n10, False,\r\n11, False,\r\n14, False,\r\n15, False,\r\nTrue)",
+                                  "type": "expression"
+                                }
+                              ],
+                              "type": "tag"
+                            }
+                          },
+                          "props.params.role": {
+                            "binding": {
+                              "config": {
+                                "path": "view.params.role"
+                              },
+                              "type": "property"
+                            }
+                          },
+                          "props.params.tagPath": {
+                            "binding": {
+                              "config": {
+                                "path": "view.custom.silo2Path"
+                              },
+                              "type": "property"
+                            }
+                          }
+                        },
+                        "props": {
+                          "params": {
+                            "changeColour": true,
+                            "text": "Silo 2",
+                            "value": 1
+                          },
+                          "path": "prolec-global-v1/Buttons/btn-integer",
+                          "style": {
+                            "classes": "prolec-styles-v1/Margin/margin2-bottom prolec-styles-v1/Margin/margin2-top"
+                          }
+                        },
+                        "type": "ia.display.view"
+                      }
+                    ],
+                    "meta": {
+                      "name": "FlexContainer-btn"
+                    },
+                    "position": {
+                      "basis": "70%"
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "meta": {
+                      "name": "FlexContainer_1"
+                    },
+                    "position": {
+                      "basis": "15%"
+                    },
+                    "type": "ia.container.flex"
+                  }
+                ],
+                "meta": {
+                  "name": "FlexContainer_0"
+                },
+                "position": {
+                  "basis": "60%"
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "meta": {
+                  "name": "FlexContainer_1"
+                },
+                "position": {
+                  "basis": "20%"
+                },
+                "type": "ia.container.flex"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer-Silo2"
+            },
+            "position": {
+              "basis": "25%"
+            },
+            "props": {
+              "direction": "column"
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "FlexContainer"
+                },
+                "position": {
+                  "basis": "20%"
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "FlexContainer"
+                    },
+                    "position": {
+                      "basis": "15%"
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "btn-integer-s3"
+                        },
+                        "position": {
+                          "basis": "100%"
+                        },
+                        "propConfig": {
+                          "meta.visible": {
+                            "binding": {
+                              "config": {
+                                "fallbackDelay": 2.5,
+                                "mode": "indirect",
+                                "references": {
+                                  "otherGroupSelectionPath": "{view.params.otherGroupSelectionPath}"
+                                },
+                                "tagPath": "{otherGroupSelectionPath}"
+                              },
+                              "transforms": [
+                                {
+                                  "expression": "case({value},\r\n4, False,\r\n5, False,\r\n6, False,\r\n7, False,\r\n12, False,\r\n13, False,\r\n14, False,\r\n15, False,\r\nTrue)",
+                                  "type": "expression"
+                                }
+                              ],
+                              "type": "tag"
+                            }
+                          },
+                          "props.params.role": {
+                            "binding": {
+                              "config": {
+                                "path": "view.params.role"
+                              },
+                              "type": "property"
+                            }
+                          },
+                          "props.params.tagPath": {
+                            "binding": {
+                              "config": {
+                                "path": "view.custom.silo3Path"
+                              },
+                              "type": "property"
+                            }
+                          }
+                        },
+                        "props": {
+                          "params": {
+                            "changeColour": true,
+                            "text": "Silo 3",
+                            "value": 1
+                          },
+                          "path": "prolec-global-v1/Buttons/btn-integer",
+                          "style": {
+                            "classes": "prolec-styles-v1/Margin/margin2-bottom prolec-styles-v1/Margin/margin2-top"
+                          }
+                        },
+                        "type": "ia.display.view"
+                      }
+                    ],
+                    "meta": {
+                      "name": "FlexContainer-btn"
+                    },
+                    "position": {
+                      "basis": "70%"
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "meta": {
+                      "name": "FlexContainer_1"
+                    },
+                    "position": {
+                      "basis": "15%"
+                    },
+                    "type": "ia.container.flex"
+                  }
+                ],
+                "meta": {
+                  "name": "FlexContainer_0"
+                },
+                "position": {
+                  "basis": "60%"
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "meta": {
+                  "name": "FlexContainer_1"
+                },
+                "position": {
+                  "basis": "20%"
+                },
+                "type": "ia.container.flex"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer-Silo3"
+            },
+            "position": {
+              "basis": "25%"
+            },
+            "props": {
+              "direction": "column"
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "FlexContainer"
+                },
+                "position": {
+                  "basis": "20%"
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "FlexContainer"
+                    },
+                    "position": {
+                      "basis": "15%"
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "btn-integer-s4"
+                        },
+                        "position": {
+                          "basis": "100%"
+                        },
+                        "propConfig": {
+                          "meta.visible": {
+                            "binding": {
+                              "config": {
+                                "fallbackDelay": 2.5,
+                                "mode": "indirect",
+                                "references": {
+                                  "otherGroupSelectionPath": "{view.params.otherGroupSelectionPath}"
+                                },
+                                "tagPath": "{otherGroupSelectionPath}"
+                              },
+                              "transforms": [
+                                {
+                                  "expression": "case({value},\r\n8, False,\r\n9, False,\r\n10, False,\r\n11, False,\r\n12, False,\r\n13, False,\r\n14, False,\r\n15, False,\r\nTrue)",
+                                  "type": "expression"
+                                }
+                              ],
+                              "type": "tag"
+                            }
+                          },
+                          "props.params.role": {
+                            "binding": {
+                              "config": {
+                                "path": "view.params.role"
+                              },
+                              "type": "property"
+                            }
+                          },
+                          "props.params.tagPath": {
+                            "binding": {
+                              "config": {
+                                "path": "view.custom.silo4Path"
+                              },
+                              "type": "property"
+                            }
+                          }
+                        },
+                        "props": {
+                          "params": {
+                            "changeColour": true,
+                            "text": "Silo 4",
+                            "value": 1
+                          },
+                          "path": "prolec-global-v1/Buttons/btn-integer",
+                          "style": {
+                            "classes": "prolec-styles-v1/Margin/margin2-bottom prolec-styles-v1/Margin/margin2-top"
+                          }
+                        },
+                        "type": "ia.display.view"
+                      }
+                    ],
+                    "meta": {
+                      "name": "FlexContainer-btn"
+                    },
+                    "position": {
+                      "basis": "70%"
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "meta": {
+                      "name": "FlexContainer_1"
+                    },
+                    "position": {
+                      "basis": "15%"
+                    },
+                    "type": "ia.container.flex"
+                  }
+                ],
+                "meta": {
+                  "name": "FlexContainer_0"
+                },
+                "position": {
+                  "basis": "60%"
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "meta": {
+                  "name": "FlexContainer_1"
+                },
+                "position": {
+                  "basis": "20%"
+                },
+                "type": "ia.container.flex"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer-Silo4"
+            },
+            "position": {
+              "basis": "25%"
+            },
+            "props": {
+              "direction": "column"
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "FlexContainer-body"
+        },
+        "position": {
+          "basis": "50%"
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "FlexContainer-left"
+            },
+            "position": {
+              "basis": "16%"
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "events": {
+                  "dom": {
+                    "onClick": {
+                      "config": {
+                        "script": "\tlogger \u003d system.util.getLogger(\u0027Allan\u0027)\n\trole \u003d self.view.params.role\n\troles \u003d self.session.props.auth.user.roles\n\tsiloPaths \u003d [self.view.custom.silo1Path, self.view.custom.silo2Path, self.view.custom.silo3Path, self.view.custom.silo4Path]\n\tselectionPath \u003d self.view.params.confirmGroupSelectionPath  # Group Selection Path\n\tval \u003d 0\n\tindex \u003d 0\n\t\n\tsiloSelections \u003d system.tag.readBlocking(siloPaths)  # Read Silo Paths Tag Values\n\t\n\tsiloSelectionValues \u003d [s.value for s in siloSelections]\n\t# logger.info(str(siloSelectionValues))\n\t\n\tfor i in siloSelectionValues:\n\t\tval +\u003d i*2**index\n\t\tindex +\u003d 1\n\t\t\n\tresetBtn \u003d [0, 0, 0, 0]\n\t\n\tif role in roles:\n\t\tsystem.tag.writeBlocking(siloPaths, resetBtn)\n\t\tsystem.tag.writeBlocking([selectionPath], val)  # Write to Selected group which Silo has been selected\n\t\t"
+                      },
+                      "scope": "G",
+                      "type": "script"
+                    }
+                  }
+                },
+                "meta": {
+                  "name": "btn-momentary"
+                },
+                "position": {
+                  "basis": "100%"
+                },
+                "propConfig": {
+                  "meta.visible": {
+                    "binding": {
+                      "config": {
+                        "struct": {
+                          "s1Vis": "{..../FlexContainer-body/FlexContainer-Silo1/FlexContainer_0/FlexContainer-btn/btn-integer-s1.meta.visible}",
+                          "s2Vis": "{..../FlexContainer-body/FlexContainer-Silo2/FlexContainer_0/FlexContainer-btn/btn-integer-s2.meta.visible}",
+                          "s3Vis": "{..../FlexContainer-body/FlexContainer-Silo3/FlexContainer_0/FlexContainer-btn/btn-integer-s3.meta.visible}",
+                          "s4Vis": "{..../FlexContainer-body/FlexContainer-Silo4/FlexContainer_0/FlexContainer-btn/btn-integer-s4.meta.visible}",
+                          "silo1": "tag({view.custom.silo1Path})",
+                          "silo2": "tag({view.custom.silo2Path})",
+                          "silo3": "tag({view.custom.silo3Path})",
+                          "silo4": "tag({view.custom.silo4Path})"
+                        },
+                        "waitOnAll": true
+                      },
+                      "transforms": [
+                        {
+                          "expression": "if(({value}[\u0027silo1\u0027] \u0026\u0026 {value}[\u0027s1Vis\u0027])||({value}[\u0027silo2\u0027] \u0026\u0026 {value}[\u0027s2Vis\u0027])||({value}[\u0027silo3\u0027] \u0026\u0026 {value}[\u0027s3Vis\u0027])||({value}[\u0027silo4\u0027] \u0026\u0026 {value}[\u0027s4Vis\u0027]), True, False)",
+                          "type": "expression"
+                        }
+                      ],
+                      "type": "expr-struct"
+                    }
+                  },
+                  "props.params.role": {
+                    "binding": {
+                      "config": {
+                        "path": "view.params.role"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "params": {
+                    "changeColour": true,
+                    "tagPath": "[edge]_Prolec/Testing/Memory/GroupConfirms/Group1FakeConfirm",
+                    "text": "CONFIRM",
+                    "value": 1
+                  },
+                  "path": "prolec-global-v1/Buttons/btn-momentary",
+                  "style": {
+                    "classes": "prolec-styles-v1/Margin/margin5-bottom ",
+                    "overflow": "hidden"
+                  }
+                },
+                "type": "ia.display.view"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer-confirm"
+            },
+            "position": {
+              "basis": "20%"
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "meta": {
+              "name": "FlexContainer-middle"
+            },
+            "position": {
+              "basis": "29.5%"
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "events": {
+                  "dom": {
+                    "onClick": {
+                      "config": {
+                        "script": "\tlogger \u003d system.util.getLogger(\u0027Allan\u0027)\n\trole \u003d self.view.params.role\n\troles \u003d self.session.props.auth.user.roles\n\tsiloPaths \u003d [self.view.custom.silo1Path, self.view.custom.silo2Path, self.view.custom.silo3Path, self.view.custom.silo4Path]\n\tselectionPath \u003d self.view.params.confirmGroupSelectionPath\n\t\n\tsiloSelections \u003d system.tag.readBlocking(siloPaths)\n\t\n\tsiloSelectionValues \u003d [s.value for s in siloSelections]\n\t# logger.info(str(siloSelectionValues))\n\t\n\tallSelectionPaths \u003d siloPaths + [selectionPath]\n\t\n\tvalues \u003d [0, 0, 0, 0, 0]\n\t\n\tif role in roles:\n\t\tsystem.tag.writeBlocking(allSelectionPaths, values)"
+                      },
+                      "scope": "G",
+                      "type": "script"
+                    }
+                  }
+                },
+                "meta": {
+                  "name": "btn-momentary"
+                },
+                "position": {
+                  "basis": "100%"
+                },
+                "propConfig": {
+                  "meta.visible": {
+                    "binding": {
+                      "config": {
+                        "struct": {
+                          "s1Vis": "{..../FlexContainer-body/FlexContainer-Silo1/FlexContainer_0/FlexContainer-btn/btn-integer-s1.meta.visible}",
+                          "s2Vis": "{..../FlexContainer-body/FlexContainer-Silo2/FlexContainer_0/FlexContainer-btn/btn-integer-s2.meta.visible}",
+                          "s3Vis": "{..../FlexContainer-body/FlexContainer-Silo3/FlexContainer_0/FlexContainer-btn/btn-integer-s3.meta.visible}",
+                          "s4Vis": "{..../FlexContainer-body/FlexContainer-Silo4/FlexContainer_0/FlexContainer-btn/btn-integer-s4.meta.visible}",
+                          "silo1": "tag({view.custom.silo1Path})",
+                          "silo2": "tag({view.custom.silo2Path})",
+                          "silo3": "tag({view.custom.silo3Path})",
+                          "silo4": "tag({view.custom.silo4Path})"
+                        },
+                        "waitOnAll": true
+                      },
+                      "transforms": [
+                        {
+                          "expression": "if(({value}[\u0027silo1\u0027] \u0026\u0026 {value}[\u0027s1Vis\u0027])||({value}[\u0027silo2\u0027] \u0026\u0026 {value}[\u0027s2Vis\u0027])||({value}[\u0027silo3\u0027] \u0026\u0026 {value}[\u0027s3Vis\u0027])||({value}[\u0027silo4\u0027] \u0026\u0026 {value}[\u0027s4Vis\u0027]), True, False)",
+                          "type": "expression"
+                        }
+                      ],
+                      "type": "expr-struct"
+                    }
+                  },
+                  "props.params.role": {
+                    "binding": {
+                      "config": {
+                        "path": "view.params.role"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "params": {
+                    "changeColour": true,
+                    "delayMs": 1000,
+                    "offValue": 0,
+                    "onValue": 1,
+                    "tagPath": "[edge]_Prolec/Testing/Memory/GroupConfirms/GroupFakeCancel",
+                    "text": "CANCEL"
+                  },
+                  "path": "prolec-global-v1/Buttons/btn-momentary",
+                  "style": {
+                    "classes": "prolec-styles-v1/Margin/margin5-bottom "
+                  }
+                },
+                "type": "ia.display.view"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer-cancel"
+            },
+            "position": {
+              "basis": "20%"
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "meta": {
+              "name": "FlexContainer-right"
+            },
+            "position": {
+              "basis": "4%"
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "FlexContainer-confirm"
+        },
+        "position": {
+          "basis": "30%"
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "classes": "prolec-styles-v1/BorderBox/box"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

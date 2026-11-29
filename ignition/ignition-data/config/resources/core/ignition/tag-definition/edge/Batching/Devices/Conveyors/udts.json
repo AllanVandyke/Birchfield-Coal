@@ -1,0 +1,573 @@
+[
+  {
+    "name": "Conveyor1",
+    "parameters": {
+      "Description": {
+        "dataType": "String",
+        "value": "Silo 1 Conveyor 1"
+      },
+      "MaxAlarmPriority": {
+        "dataType": "Integer",
+        "value": 4
+      },
+      "cfgRunConfirm": {
+        "dataType": "String",
+        "value": "B100:0/4"
+      },
+      "cfgRunFault": {
+        "dataType": "String",
+        "value": "B10:1/0"
+      }
+    },
+    "tagType": "UdtInstance",
+    "typeId": "Batching/DerivedUDTs/VSD",
+    "tags": [
+      {
+        "name": "ActualFrequency",
+        "opcItemPath": "ns\u003d1;s\u003d[PROLEC_PLC_SIM]Sine/Sine0",
+        "opcServer": "Ignition OPC UA Server",
+        "tagType": "AtomicTag"
+      },
+      {
+        "name": "Manual",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCPath}[{cfgPLC}]B32:0/2"
+        },
+        "tagType": "AtomicTag"
+      },
+      {
+        "name": "RunAuto",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCPath}[{cfgPLC}]B33:0/2"
+        },
+        "tagType": "AtomicTag"
+      },
+      {
+        "name": "RunConfirm",
+        "tagType": "AtomicTag",
+        "value": true
+      },
+      {
+        "name": "RunFault",
+        "tagType": "AtomicTag",
+        "value": false
+      },
+      {
+        "name": "RunManual",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCPath}[{cfgPLC}]B32:0/3"
+        },
+        "tagType": "AtomicTag"
+      },
+      {
+        "name": "Speed",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCPath}[{cfgPLC}]F102:20"
+        },
+        "tagType": "AtomicTag"
+      },
+      {
+        "name": "SpeedManual",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCPath}[{cfgPLC}]F30:19"
+        },
+        "tagType": "AtomicTag"
+      },
+      {
+        "name": "State",
+        "tagType": "AtomicTag",
+        "value": 0
+      }
+    ]
+  },
+  {
+    "name": "Conveyor1Weight",
+    "parameters": {
+      "Description": {
+        "dataType": "String",
+        "value": "Conveyor 1 Weight"
+      },
+      "cfgRegNum": {
+        "dataType": "Integer",
+        "value": 40
+      },
+      "cfgTagPath": {
+        "dataType": "String",
+        "value": ""
+      }
+    },
+    "tagType": "UdtInstance",
+    "typeId": "Batching/DerivedUDTs/AnalogueInput"
+  },
+  {
+    "name": "Conveyor2",
+    "parameters": {
+      "Description": {
+        "dataType": "String",
+        "value": "Silo 2 Conveyor 2"
+      },
+      "MaxAlarmPriority": {
+        "dataType": "Integer",
+        "value": 4
+      },
+      "cfgRunConfirm": {
+        "dataType": "String",
+        "value": "B100:0/5"
+      },
+      "cfgRunFault": {
+        "dataType": "String",
+        "value": "B10:1/1"
+      }
+    },
+    "tagType": "UdtInstance",
+    "typeId": "Batching/DerivedUDTs/VSD",
+    "tags": [
+      {
+        "name": "ActualFrequency",
+        "opcItemPath": "ns\u003d1;s\u003d[PROLEC_PLC_SIM]Sine/Sine1",
+        "opcServer": "Ignition OPC UA Server",
+        "tagType": "AtomicTag"
+      },
+      {
+        "name": "Manual",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCPath}[{cfgPLC}]B32:1/2"
+        },
+        "tagType": "AtomicTag"
+      },
+      {
+        "name": "RunAuto",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCPath}[{cfgPLC}]B33:1/2"
+        },
+        "tagType": "AtomicTag"
+      },
+      {
+        "name": "RunConfirm",
+        "tagType": "AtomicTag",
+        "value": true
+      },
+      {
+        "name": "RunManual",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCPath}[{cfgPLC}]B32:1/3"
+        },
+        "tagType": "AtomicTag"
+      },
+      {
+        "name": "Speed",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCPath}[{cfgPLC}]F102:30"
+        },
+        "tagType": "AtomicTag"
+      },
+      {
+        "name": "SpeedManual",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCPath}[{cfgPLC}]F30:20"
+        },
+        "tagType": "AtomicTag"
+      },
+      {
+        "name": "State",
+        "tagType": "AtomicTag",
+        "value": 0
+      }
+    ]
+  },
+  {
+    "name": "Conveyor2Weight",
+    "parameters": {
+      "Description": {
+        "dataType": "String",
+        "value": "Conveyor 2 Weight"
+      },
+      "cfgRegNum": {
+        "dataType": "Integer",
+        "value": 50
+      }
+    },
+    "tagType": "UdtInstance",
+    "typeId": "Batching/DerivedUDTs/AnalogueInput"
+  },
+  {
+    "name": "Conveyor3",
+    "parameters": {
+      "Description": {
+        "dataType": "String",
+        "value": "Silo\u0027s 1 \u0026 2 Conveyor 3"
+      },
+      "MaxAlarmPriority": {
+        "dataType": "Integer",
+        "value": 4
+      },
+      "cfgRunConfirm": {
+        "dataType": "String",
+        "value": "B100:0/6"
+      },
+      "cfgRunFault": {
+        "dataType": "String",
+        "value": "B10:1/2"
+      }
+    },
+    "tagType": "UdtInstance",
+    "typeId": "Batching/DerivedUDTs/VSD",
+    "tags": [
+      {
+        "name": "ActualFrequency",
+        "opcItemPath": "ns\u003d1;s\u003d[PROLEC_PLC_SIM]Sine/Sine2",
+        "opcServer": "Ignition OPC UA Server",
+        "tagType": "AtomicTag"
+      },
+      {
+        "name": "Manual",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCPath}[{cfgPLC}]B32:2/2"
+        },
+        "tagType": "AtomicTag"
+      },
+      {
+        "name": "RunAuto",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCPath}[{cfgPLC}]B33:2/2"
+        },
+        "tagType": "AtomicTag"
+      },
+      {
+        "name": "RunConfirm",
+        "tagType": "AtomicTag",
+        "value": true
+      },
+      {
+        "name": "RunFault",
+        "tagType": "AtomicTag",
+        "value": true
+      },
+      {
+        "name": "RunManual",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCPath}[{cfgPLC}]B32:2/3"
+        },
+        "tagType": "AtomicTag"
+      },
+      {
+        "name": "Speed",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCPath}[{cfgPLC}]F102:40"
+        },
+        "tagType": "AtomicTag"
+      },
+      {
+        "name": "SpeedAuto",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCPath}[{cfgPLC}]F30:12"
+        },
+        "tagType": "AtomicTag"
+      },
+      {
+        "name": "SpeedManual",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCPath}[{cfgPLC}]F30:21"
+        },
+        "tagType": "AtomicTag"
+      },
+      {
+        "name": "State",
+        "tagType": "AtomicTag",
+        "value": 0
+      }
+    ]
+  },
+  {
+    "name": "Conveyor4",
+    "parameters": {
+      "Description": {
+        "dataType": "String",
+        "value": "Silo 3 Conveyor 4"
+      },
+      "MaxAlarmPriority": {
+        "dataType": "Integer",
+        "value": 4
+      },
+      "cfgRunConfirm": {
+        "dataType": "String",
+        "value": "B100:0/7"
+      },
+      "cfgRunFault": {
+        "dataType": "String",
+        "value": "B10:1/3"
+      }
+    },
+    "tagType": "UdtInstance",
+    "typeId": "Batching/DerivedUDTs/VSD",
+    "tags": [
+      {
+        "name": "ActualFrequency",
+        "opcItemPath": "ns\u003d1;s\u003d[PROLEC_PLC_SIM]Sine/Sine3",
+        "opcServer": "Ignition OPC UA Server",
+        "tagType": "AtomicTag"
+      },
+      {
+        "name": "Manual",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCPath}[{cfgPLC}]B32:3/2"
+        },
+        "tagType": "AtomicTag"
+      },
+      {
+        "name": "RunAuto",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCPath}[{cfgPLC}]B33:3/2"
+        },
+        "tagType": "AtomicTag"
+      },
+      {
+        "name": "RunConfirm",
+        "tagType": "AtomicTag",
+        "value": true
+      },
+      {
+        "name": "RunManual",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCPath}[{cfgPLC}]B32:3/3"
+        },
+        "tagType": "AtomicTag"
+      },
+      {
+        "name": "Speed",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCPath}[{cfgPLC}]F102:50"
+        },
+        "tagType": "AtomicTag"
+      },
+      {
+        "name": "SpeedManual",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCPath}[{cfgPLC}]F30:69"
+        },
+        "tagType": "AtomicTag"
+      },
+      {
+        "name": "State",
+        "tagType": "AtomicTag",
+        "value": 0
+      }
+    ]
+  },
+  {
+    "name": "Conveyor4Weight",
+    "parameters": {
+      "Description": {
+        "dataType": "String",
+        "value": "Conveyor 4 Weight"
+      },
+      "cfgRegNum": {
+        "dataType": "Integer",
+        "value": 60
+      }
+    },
+    "tagType": "UdtInstance",
+    "typeId": "Batching/DerivedUDTs/AnalogueInput"
+  },
+  {
+    "name": "Conveyor5",
+    "parameters": {
+      "Description": {
+        "dataType": "String",
+        "value": "Silo 4 Conveyor 5"
+      },
+      "MaxAlarmPriority": {
+        "dataType": "Integer",
+        "value": 4
+      },
+      "cfgRunConfirm": {
+        "dataType": "String",
+        "value": "B100:0/8"
+      },
+      "cfgRunFault": {
+        "dataType": "String",
+        "value": "B10:1/4"
+      }
+    },
+    "tagType": "UdtInstance",
+    "typeId": "Batching/DerivedUDTs/VSD",
+    "tags": [
+      {
+        "name": "ActualFrequency",
+        "opcItemPath": "ns\u003d1;s\u003d[PROLEC_PLC_SIM]Sine/Sine4",
+        "opcServer": "Ignition OPC UA Server",
+        "tagType": "AtomicTag"
+      },
+      {
+        "name": "Manual",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCPath}[{cfgPLC}]B32:4/2"
+        },
+        "tagType": "AtomicTag"
+      },
+      {
+        "name": "RunAuto",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCPath}[{cfgPLC}]B33:4/2"
+        },
+        "tagType": "AtomicTag"
+      },
+      {
+        "name": "RunConfirm",
+        "tagType": "AtomicTag",
+        "value": true
+      },
+      {
+        "name": "RunManual",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCPath}[{cfgPLC}]B32:4/3"
+        },
+        "tagType": "AtomicTag"
+      },
+      {
+        "name": "Speed",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCPath}[{cfgPLC}]F102:60"
+        },
+        "tagType": "AtomicTag"
+      },
+      {
+        "name": "SpeedManual",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCPath}[{cfgPLC}]F30:70"
+        },
+        "tagType": "AtomicTag"
+      },
+      {
+        "name": "State",
+        "tagType": "AtomicTag",
+        "value": 0
+      }
+    ]
+  },
+  {
+    "name": "Conveyor5Weight",
+    "parameters": {
+      "Description": {
+        "dataType": "String",
+        "value": "Conveyor 5 Weight"
+      },
+      "cfgRegNum": {
+        "dataType": "Integer",
+        "value": 70
+      }
+    },
+    "tagType": "UdtInstance",
+    "typeId": "Batching/DerivedUDTs/AnalogueInput"
+  },
+  {
+    "name": "Conveyor6",
+    "parameters": {
+      "Description": {
+        "dataType": "String",
+        "value": "Silo\u0027s 3 \u0026 4 Conveyor 6"
+      },
+      "MaxAlarmPriority": {
+        "dataType": "Integer",
+        "value": 4
+      },
+      "cfgRunConfirm": {
+        "dataType": "String",
+        "value": "B100:0/9"
+      },
+      "cfgRunFault": {
+        "dataType": "String",
+        "value": "B10:1/5"
+      }
+    },
+    "tagType": "UdtInstance",
+    "typeId": "Batching/DerivedUDTs/VSD",
+    "tags": [
+      {
+        "name": "ActualFrequency",
+        "opcItemPath": "ns\u003d1;s\u003d[PROLEC_PLC_SIM]Sine/Sine5",
+        "opcServer": "Ignition OPC UA Server",
+        "tagType": "AtomicTag"
+      },
+      {
+        "name": "Manual",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCPath}[{cfgPLC}]B32:5/2"
+        },
+        "tagType": "AtomicTag"
+      },
+      {
+        "name": "RunAuto",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCPath}[{cfgPLC}]B33:5/2"
+        },
+        "tagType": "AtomicTag"
+      },
+      {
+        "name": "RunManual",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCPath}[{cfgPLC}]B32:5/3"
+        },
+        "tagType": "AtomicTag"
+      },
+      {
+        "name": "Speed",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCPath}[{cfgPLC}]F102:70"
+        },
+        "tagType": "AtomicTag"
+      },
+      {
+        "name": "SpeedAuto",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCPath}[{cfgPLC}]F30:62"
+        },
+        "tagType": "AtomicTag"
+      },
+      {
+        "name": "SpeedManual",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCPath}[{cfgPLC}]F30:71"
+        },
+        "tagType": "AtomicTag"
+      },
+      {
+        "name": "State",
+        "tagType": "AtomicTag",
+        "value": 0
+      }
+    ]
+  }
+]

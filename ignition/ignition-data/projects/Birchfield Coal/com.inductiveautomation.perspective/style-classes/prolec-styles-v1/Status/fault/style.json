@@ -1,0 +1,12 @@
+{
+  "base": {
+    "style": {
+      "backgroundColor": "var(--alarm-colour)",
+      "color": "var(--font-colour-fault)",
+      "fontFamily": "var(--font-label)",
+      "fontSize": "var(--font-size-alarm)",
+      "fontWeight": "normal",
+      "textAlign": "center"
+    }
+  }
+}

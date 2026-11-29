@@ -1,0 +1,16 @@
+{
+  "base": {
+    "style": {
+      "backgroundColor": "var(--bg-colour-tip)",
+      "borderStyle": "none",
+      "borderTopLeftRadius": "var(--border-radius-tip)",
+      "borderTopRightRadius": "var(--border-radius-tip)",
+      "borderBottomLeftRadius": "var(--border-radius-tip)",
+      "borderBottomRightRadius": "var(--border-radius-tip)",
+      "fontFamily": "var(--font-tip)",
+      "fontSize": "var(--font-size-tip)",
+      "fontWeight": "normal",
+      "textAlign": "center"
+    }
+  }
+}

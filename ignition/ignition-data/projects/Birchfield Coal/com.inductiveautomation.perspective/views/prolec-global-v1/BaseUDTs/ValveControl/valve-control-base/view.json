@@ -1,0 +1,128 @@
+{
+  "custom": {},
+  "params": {
+    "UDT": {
+      "Alarming": {
+        "CriticalAlarm": false,
+        "LowAlarm": false,
+        "UnacknowledgedAlarm": false,
+        "WarningAlarm": false
+      },
+      "Config": {
+        "InEngMax": 0,
+        "InEngMin": 0,
+        "InRawMax": 0,
+        "InRawMin": 0,
+        "OutEngMax": 0,
+        "OutEngMin": 0,
+        "OutRawMax": 0,
+        "OutRawMin": 0
+      },
+      "Faulted": false,
+      "InRaw": 0,
+      "Interlocked": false,
+      "Manual": false,
+      "OutRaw": 0,
+      "Position": 0,
+      "PositionAuto": 0,
+      "PositionManual": 0,
+      "RampRate": 0,
+      "Reset": false,
+      "_Meta": {
+        "Description": "Valve Control",
+        "Role": null,
+        "ignTagPath": "_Prolec/Testing/UDT/ValveControl/_Meta",
+        "plcTagPath": null
+      }
+    }
+  },
+  "propConfig": {
+    "params.UDT": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 60,
+      "width": 150
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Fill"
+        },
+        "position": {
+          "height": 1
+        },
+        "propConfig": {
+          "position.width": {
+            "binding": {
+              "config": {
+                "expression": "tag(concat(replace({view.params.UDT._Meta.ignTagPath},\"/_Meta\",\"\"),\"/Position\"))\r\n"
+              },
+              "transforms": [
+                {
+                  "expression": "{value}/100",
+                  "type": "expression"
+                }
+              ],
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "borderStyle": "none",
+            "classes": "prolec-styles-v1/HMI/hmi-active"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "Value"
+        },
+        "position": {
+          "height": 1,
+          "width": 1
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "config": {
+                "expression": "tag(concat(replace({view.params.UDT._Meta.ignTagPath},\"/_Meta\",\"\"),\"/Position\"))\r\n\r\n"
+              },
+              "transforms": [
+                {
+                  "expression": "{value} + tag(concat(replace({view.params.UDT._Meta.ignTagPath},\"/_Meta\",\"\"),\"/Position.EngUnit\"))\r\n",
+                  "type": "expression"
+                }
+              ],
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "classes": "prolec-styles-v1/Analogues/display-background"
+          },
+          "textStyle": {
+            "alignSelf": "center",
+            "classes": "prolec-styles-v1/Analogues/display-text"
+          }
+        },
+        "type": "ia.display.label"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "mode": "percent"
+    },
+    "type": "ia.container.coord"
+  }
+}

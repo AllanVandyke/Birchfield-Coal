@@ -1,0 +1,1629 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {
+    "defaultSize": {
+      "width": 280
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "header"
+            },
+            "position": {
+              "basis": "6%"
+            },
+            "props": {
+              "style": {
+                "classes": "prolec-styles-v1/Labels/bold-black-title",
+                "marginTop": "4%"
+              },
+              "text": "Boiler Start Conditions"
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "boiler-Label"
+                    },
+                    "position": {
+                      "basis": "100%"
+                    },
+                    "props": {
+                      "style": {
+                        "classes": "prolec-styles-v1/Text/bold-align-left"
+                      },
+                      "text": "Boiler 1"
+                    },
+                    "type": "ia.display.label"
+                  }
+                ],
+                "meta": {
+                  "name": "FlexContainer-left"
+                },
+                "position": {
+                  "basis": "50%"
+                },
+                "props": {
+                  "style": {
+                    "overflow": "hidden",
+                    "paddingLeft": "5%"
+                  }
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "state-Label"
+                    },
+                    "position": {
+                      "basis": "100%"
+                    },
+                    "props": {
+                      "style": {
+                        "classes": "prolec-styles-v1/Text/bold-align-right"
+                      },
+                      "text": "State"
+                    },
+                    "type": "ia.display.label"
+                  }
+                ],
+                "meta": {
+                  "name": "FlexContainer-right"
+                },
+                "position": {
+                  "basis": "50%"
+                },
+                "props": {
+                  "style": {
+                    "overflow": "hidden",
+                    "paddingRight": "9%"
+                  }
+                },
+                "type": "ia.container.flex"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainerB1Header"
+            },
+            "position": {
+              "basis": "4%"
+            },
+            "props": {
+              "style": {
+                "marginTop": "3%",
+                "overflow": "hidden"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "NormalLabelLeft"
+                        },
+                        "position": {
+                          "basis": "320px"
+                        },
+                        "props": {
+                          "params": {
+                            "text": "Duty Selected"
+                          },
+                          "path": "prolec-global-v1/Labels/NormalLabelLeft"
+                        },
+                        "type": "ia.display.view"
+                      }
+                    ],
+                    "meta": {
+                      "name": "FlexContainer"
+                    },
+                    "position": {
+                      "basis": "7.5%"
+                    },
+                    "props": {
+                      "direction": "column"
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "NormalLabelLeft"
+                        },
+                        "position": {
+                          "basis": "320px"
+                        },
+                        "props": {
+                          "params": {
+                            "text": "Auto Switch On"
+                          },
+                          "path": "prolec-global-v1/Labels/NormalLabelLeft"
+                        },
+                        "type": "ia.display.view"
+                      }
+                    ],
+                    "meta": {
+                      "name": "FlexContainer_0"
+                    },
+                    "position": {
+                      "basis": "7.5%"
+                    },
+                    "props": {
+                      "direction": "column"
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "NormalLabelLeft"
+                        },
+                        "position": {
+                          "basis": "320px"
+                        },
+                        "props": {
+                          "params": {
+                            "text": "Over Temp OK"
+                          },
+                          "path": "prolec-global-v1/Labels/NormalLabelLeft"
+                        },
+                        "type": "ia.display.view"
+                      }
+                    ],
+                    "meta": {
+                      "name": "FlexContainer_1"
+                    },
+                    "position": {
+                      "basis": "7.5%"
+                    },
+                    "props": {
+                      "direction": "column"
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "NormalLabelLeft"
+                        },
+                        "position": {
+                          "basis": "320px"
+                        },
+                        "props": {
+                          "params": {
+                            "text": "Emergency Stop OK"
+                          },
+                          "path": "prolec-global-v1/Labels/NormalLabelLeft"
+                        },
+                        "type": "ia.display.view"
+                      }
+                    ],
+                    "meta": {
+                      "name": "FlexContainer_2"
+                    },
+                    "position": {
+                      "basis": "7.5%"
+                    },
+                    "props": {
+                      "direction": "column"
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "NormalLabelLeft"
+                        },
+                        "position": {
+                          "basis": "320px"
+                        },
+                        "props": {
+                          "params": {
+                            "text": "Sheer Pin OK"
+                          },
+                          "path": "prolec-global-v1/Labels/NormalLabelLeft"
+                        },
+                        "type": "ia.display.view"
+                      }
+                    ],
+                    "meta": {
+                      "name": "FlexContainer_3"
+                    },
+                    "position": {
+                      "basis": "7.5%"
+                    },
+                    "props": {
+                      "direction": "column"
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "NormalLabelLeft"
+                        },
+                        "position": {
+                          "basis": "320px"
+                        },
+                        "props": {
+                          "params": {
+                            "text": "Ash System OK"
+                          },
+                          "path": "prolec-global-v1/Labels/NormalLabelLeft"
+                        },
+                        "type": "ia.display.view"
+                      }
+                    ],
+                    "meta": {
+                      "name": "FlexContainer_4"
+                    },
+                    "position": {
+                      "basis": "7.5%"
+                    },
+                    "props": {
+                      "direction": "column"
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "NormalLabelLeft"
+                        },
+                        "position": {
+                          "basis": "320px"
+                        },
+                        "props": {
+                          "params": {
+                            "text": "Coal Auger OK"
+                          },
+                          "path": "prolec-global-v1/Labels/NormalLabelLeft"
+                        },
+                        "type": "ia.display.view"
+                      }
+                    ],
+                    "meta": {
+                      "name": "FlexContainer_5"
+                    },
+                    "position": {
+                      "basis": "7.5%"
+                    },
+                    "props": {
+                      "direction": "column"
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "NormalLabelLeft"
+                        },
+                        "position": {
+                          "basis": "320px"
+                        },
+                        "props": {
+                          "params": {
+                            "text": "Coal Feeder Fan OK"
+                          },
+                          "path": "prolec-global-v1/Labels/NormalLabelLeft"
+                        },
+                        "type": "ia.display.view"
+                      }
+                    ],
+                    "meta": {
+                      "name": "FlexContainer_6"
+                    },
+                    "position": {
+                      "basis": "7.5%"
+                    },
+                    "props": {
+                      "direction": "column"
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "NormalLabelLeft"
+                        },
+                        "position": {
+                          "basis": "320px"
+                        },
+                        "props": {
+                          "params": {
+                            "text": "LTHW Pump Running"
+                          },
+                          "path": "prolec-global-v1/Labels/NormalLabelLeft"
+                        },
+                        "type": "ia.display.view"
+                      }
+                    ],
+                    "meta": {
+                      "name": "FlexContainer_7"
+                    },
+                    "position": {
+                      "basis": "7.5%"
+                    },
+                    "props": {
+                      "direction": "column"
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "NormalLabelLeft"
+                        },
+                        "position": {
+                          "basis": "320px"
+                        },
+                        "props": {
+                          "params": {
+                            "text": "Forced Draught Fan OK"
+                          },
+                          "path": "prolec-global-v1/Labels/NormalLabelLeft"
+                        },
+                        "type": "ia.display.view"
+                      }
+                    ],
+                    "meta": {
+                      "name": "FlexContainer_8"
+                    },
+                    "position": {
+                      "basis": "7.5%"
+                    },
+                    "props": {
+                      "direction": "column"
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "meta": {
+                      "name": "SpacerBottom"
+                    },
+                    "position": {
+                      "basis": "25%"
+                    },
+                    "type": "ia.container.flex"
+                  }
+                ],
+                "meta": {
+                  "name": "FlexContainerLabel"
+                },
+                "position": {
+                  "basis": "70%"
+                },
+                "props": {
+                  "direction": "column",
+                  "style": {
+                    "marginLeft": "5%"
+                  }
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "CheckBox"
+                        },
+                        "position": {
+                          "basis": "320px"
+                        },
+                        "props": {
+                          "params": {
+                            "tagPath": "[edge]_Prolec/Testing/Memory/Boolean1"
+                          },
+                          "path": "prolec-global-v1/Templates/CheckBox"
+                        },
+                        "type": "ia.display.view"
+                      }
+                    ],
+                    "meta": {
+                      "name": "FlexContainer"
+                    },
+                    "position": {
+                      "basis": "7.5%"
+                    },
+                    "props": {
+                      "style": {
+                        "marginLeft": "27%",
+                        "marginRight": "35%",
+                        "overflow": "hidden",
+                        "paddingBottom": "4%",
+                        "paddingTop": "4%"
+                      }
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "CheckBox"
+                        },
+                        "position": {
+                          "basis": "320px"
+                        },
+                        "props": {
+                          "params": {
+                            "tagPath": "[edge]_Prolec/Testing/Memory/Boolean1"
+                          },
+                          "path": "prolec-global-v1/Templates/CheckBox"
+                        },
+                        "type": "ia.display.view"
+                      }
+                    ],
+                    "meta": {
+                      "name": "FlexContainer_0"
+                    },
+                    "position": {
+                      "basis": "7.5%"
+                    },
+                    "props": {
+                      "style": {
+                        "marginLeft": "27%",
+                        "marginRight": "35%",
+                        "overflow": "hidden",
+                        "paddingBottom": "4%",
+                        "paddingTop": "4%"
+                      }
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "CheckBox"
+                        },
+                        "position": {
+                          "basis": "320px"
+                        },
+                        "props": {
+                          "params": {
+                            "tagPath": "[edge]_Prolec/Testing/Memory/Boolean1"
+                          },
+                          "path": "prolec-global-v1/Templates/CheckBox"
+                        },
+                        "type": "ia.display.view"
+                      }
+                    ],
+                    "meta": {
+                      "name": "FlexContainer_1"
+                    },
+                    "position": {
+                      "basis": "7.5%"
+                    },
+                    "props": {
+                      "style": {
+                        "marginLeft": "27%",
+                        "marginRight": "35%",
+                        "overflow": "hidden",
+                        "paddingBottom": "4%",
+                        "paddingTop": "4%"
+                      }
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "CheckBox"
+                        },
+                        "position": {
+                          "basis": "320px"
+                        },
+                        "props": {
+                          "params": {
+                            "tagPath": "[edge]_Prolec/Testing/Memory/Boolean1"
+                          },
+                          "path": "prolec-global-v1/Templates/CheckBox"
+                        },
+                        "type": "ia.display.view"
+                      }
+                    ],
+                    "meta": {
+                      "name": "FlexContainer_2"
+                    },
+                    "position": {
+                      "basis": "7.5%"
+                    },
+                    "props": {
+                      "style": {
+                        "marginLeft": "27%",
+                        "marginRight": "35%",
+                        "overflow": "hidden",
+                        "paddingBottom": "4%",
+                        "paddingTop": "4%"
+                      }
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "CheckBox"
+                        },
+                        "position": {
+                          "basis": "320px"
+                        },
+                        "props": {
+                          "params": {
+                            "tagPath": "[edge]_Prolec/Testing/Memory/Boolean1"
+                          },
+                          "path": "prolec-global-v1/Templates/CheckBox"
+                        },
+                        "type": "ia.display.view"
+                      }
+                    ],
+                    "meta": {
+                      "name": "FlexContainer_3"
+                    },
+                    "position": {
+                      "basis": "7.5%"
+                    },
+                    "props": {
+                      "style": {
+                        "marginLeft": "27%",
+                        "marginRight": "35%",
+                        "overflow": "hidden",
+                        "paddingBottom": "4%",
+                        "paddingTop": "4%"
+                      }
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "CheckBox"
+                        },
+                        "position": {
+                          "basis": "320px"
+                        },
+                        "props": {
+                          "params": {
+                            "tagPath": "[edge]_Prolec/Testing/Memory/Boolean1"
+                          },
+                          "path": "prolec-global-v1/Templates/CheckBox"
+                        },
+                        "type": "ia.display.view"
+                      }
+                    ],
+                    "meta": {
+                      "name": "FlexContainer_4"
+                    },
+                    "position": {
+                      "basis": "7.5%"
+                    },
+                    "props": {
+                      "style": {
+                        "marginLeft": "27%",
+                        "marginRight": "35%",
+                        "overflow": "hidden",
+                        "paddingBottom": "4%",
+                        "paddingTop": "4%"
+                      }
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "CheckBox"
+                        },
+                        "position": {
+                          "basis": "320px"
+                        },
+                        "props": {
+                          "params": {
+                            "tagPath": "[edge]_Prolec/Testing/Memory/Boolean1"
+                          },
+                          "path": "prolec-global-v1/Templates/CheckBox"
+                        },
+                        "type": "ia.display.view"
+                      }
+                    ],
+                    "meta": {
+                      "name": "FlexContainer_5"
+                    },
+                    "position": {
+                      "basis": "7.5%"
+                    },
+                    "props": {
+                      "style": {
+                        "marginLeft": "27%",
+                        "marginRight": "35%",
+                        "overflow": "hidden",
+                        "paddingBottom": "4%",
+                        "paddingTop": "4%"
+                      }
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "CheckBox"
+                        },
+                        "position": {
+                          "basis": "320px"
+                        },
+                        "props": {
+                          "params": {
+                            "tagPath": "[edge]_Prolec/Testing/Memory/Boolean1"
+                          },
+                          "path": "prolec-global-v1/Templates/CheckBox"
+                        },
+                        "type": "ia.display.view"
+                      }
+                    ],
+                    "meta": {
+                      "name": "FlexContainer_6"
+                    },
+                    "position": {
+                      "basis": "7.5%"
+                    },
+                    "props": {
+                      "style": {
+                        "marginLeft": "27%",
+                        "marginRight": "35%",
+                        "overflow": "hidden",
+                        "paddingBottom": "4%",
+                        "paddingTop": "4%"
+                      }
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "CheckBox"
+                        },
+                        "position": {
+                          "basis": "320px"
+                        },
+                        "props": {
+                          "params": {
+                            "tagPath": "[edge]_Prolec/Testing/Memory/Boolean1"
+                          },
+                          "path": "prolec-global-v1/Templates/CheckBox"
+                        },
+                        "type": "ia.display.view"
+                      }
+                    ],
+                    "meta": {
+                      "name": "FlexContainer_7"
+                    },
+                    "position": {
+                      "basis": "7.5%"
+                    },
+                    "props": {
+                      "style": {
+                        "marginLeft": "27%",
+                        "marginRight": "35%",
+                        "overflow": "hidden",
+                        "paddingBottom": "4%",
+                        "paddingTop": "4%"
+                      }
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "CheckBox"
+                        },
+                        "position": {
+                          "basis": "320px"
+                        },
+                        "props": {
+                          "params": {
+                            "tagPath": "[edge]_Prolec/Testing/Memory/Boolean1"
+                          },
+                          "path": "prolec-global-v1/Templates/CheckBox"
+                        },
+                        "type": "ia.display.view"
+                      }
+                    ],
+                    "meta": {
+                      "name": "FlexContainer_8"
+                    },
+                    "position": {
+                      "basis": "7.5%"
+                    },
+                    "props": {
+                      "style": {
+                        "marginLeft": "27%",
+                        "marginRight": "35%",
+                        "overflow": "hidden",
+                        "paddingBottom": "4%",
+                        "paddingTop": "4%"
+                      }
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "meta": {
+                      "name": "SpacerBottom"
+                    },
+                    "position": {
+                      "basis": "25%"
+                    },
+                    "type": "ia.container.flex"
+                  }
+                ],
+                "meta": {
+                  "name": "FlexContainerCheckBox"
+                },
+                "position": {
+                  "basis": "30%"
+                },
+                "props": {
+                  "direction": "column"
+                },
+                "type": "ia.container.flex"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainerB1"
+            },
+            "position": {
+              "basis": "43%"
+            },
+            "props": {
+              "style": {
+                "overflow": "hidden"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "boiler-Label"
+                    },
+                    "position": {
+                      "basis": "100%"
+                    },
+                    "props": {
+                      "style": {
+                        "classes": "prolec-styles-v1/Text/bold-align-left"
+                      },
+                      "text": "Boiler 2"
+                    },
+                    "type": "ia.display.label"
+                  }
+                ],
+                "meta": {
+                  "name": "FlexContainer-left"
+                },
+                "position": {
+                  "basis": "50%"
+                },
+                "props": {
+                  "style": {
+                    "overflow": "hidden",
+                    "paddingLeft": "5%"
+                  }
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "state-Label"
+                    },
+                    "position": {
+                      "basis": "100%"
+                    },
+                    "props": {
+                      "style": {
+                        "classes": "prolec-styles-v1/Text/bold-align-right"
+                      },
+                      "text": "State"
+                    },
+                    "type": "ia.display.label"
+                  }
+                ],
+                "meta": {
+                  "name": "FlexContainer-right"
+                },
+                "position": {
+                  "basis": "50%"
+                },
+                "props": {
+                  "style": {
+                    "overflow": "hidden",
+                    "paddingRight": "9%"
+                  }
+                },
+                "type": "ia.container.flex"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainerB2Header"
+            },
+            "position": {
+              "basis": "4%"
+            },
+            "props": {
+              "style": {
+                "marginTop": "3%",
+                "overflow": "hidden"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "NormalLabelLeft"
+                        },
+                        "position": {
+                          "basis": "320px"
+                        },
+                        "props": {
+                          "params": {
+                            "text": "Duty Selected"
+                          },
+                          "path": "prolec-global-v1/Labels/NormalLabelLeft"
+                        },
+                        "type": "ia.display.view"
+                      }
+                    ],
+                    "meta": {
+                      "name": "FlexContainer"
+                    },
+                    "position": {
+                      "basis": "7.5%"
+                    },
+                    "props": {
+                      "direction": "column"
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "NormalLabelLeft"
+                        },
+                        "position": {
+                          "basis": "320px"
+                        },
+                        "props": {
+                          "params": {
+                            "text": "Auto Switch On"
+                          },
+                          "path": "prolec-global-v1/Labels/NormalLabelLeft"
+                        },
+                        "type": "ia.display.view"
+                      }
+                    ],
+                    "meta": {
+                      "name": "FlexContainer_0"
+                    },
+                    "position": {
+                      "basis": "7.5%"
+                    },
+                    "props": {
+                      "direction": "column"
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "NormalLabelLeft"
+                        },
+                        "position": {
+                          "basis": "320px"
+                        },
+                        "props": {
+                          "params": {
+                            "text": "Over Temp OK"
+                          },
+                          "path": "prolec-global-v1/Labels/NormalLabelLeft"
+                        },
+                        "type": "ia.display.view"
+                      }
+                    ],
+                    "meta": {
+                      "name": "FlexContainer_1"
+                    },
+                    "position": {
+                      "basis": "7.5%"
+                    },
+                    "props": {
+                      "direction": "column"
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "NormalLabelLeft"
+                        },
+                        "position": {
+                          "basis": "320px"
+                        },
+                        "props": {
+                          "params": {
+                            "text": "Emergency Stop OK"
+                          },
+                          "path": "prolec-global-v1/Labels/NormalLabelLeft"
+                        },
+                        "type": "ia.display.view"
+                      }
+                    ],
+                    "meta": {
+                      "name": "FlexContainer_2"
+                    },
+                    "position": {
+                      "basis": "7.5%"
+                    },
+                    "props": {
+                      "direction": "column"
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "NormalLabelLeft"
+                        },
+                        "position": {
+                          "basis": "320px"
+                        },
+                        "props": {
+                          "params": {
+                            "text": "Sheer Pin OK"
+                          },
+                          "path": "prolec-global-v1/Labels/NormalLabelLeft"
+                        },
+                        "type": "ia.display.view"
+                      }
+                    ],
+                    "meta": {
+                      "name": "FlexContainer_3"
+                    },
+                    "position": {
+                      "basis": "7.5%"
+                    },
+                    "props": {
+                      "direction": "column"
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "NormalLabelLeft"
+                        },
+                        "position": {
+                          "basis": "320px"
+                        },
+                        "props": {
+                          "params": {
+                            "text": "Ash System OK"
+                          },
+                          "path": "prolec-global-v1/Labels/NormalLabelLeft"
+                        },
+                        "type": "ia.display.view"
+                      }
+                    ],
+                    "meta": {
+                      "name": "FlexContainer_4"
+                    },
+                    "position": {
+                      "basis": "7.5%"
+                    },
+                    "props": {
+                      "direction": "column"
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "NormalLabelLeft"
+                        },
+                        "position": {
+                          "basis": "320px"
+                        },
+                        "props": {
+                          "params": {
+                            "text": "Coal Auger OK"
+                          },
+                          "path": "prolec-global-v1/Labels/NormalLabelLeft"
+                        },
+                        "type": "ia.display.view"
+                      }
+                    ],
+                    "meta": {
+                      "name": "FlexContainer_5"
+                    },
+                    "position": {
+                      "basis": "7.5%"
+                    },
+                    "props": {
+                      "direction": "column"
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "NormalLabelLeft"
+                        },
+                        "position": {
+                          "basis": "320px"
+                        },
+                        "props": {
+                          "params": {
+                            "text": "Coal Feeder Fan OK"
+                          },
+                          "path": "prolec-global-v1/Labels/NormalLabelLeft"
+                        },
+                        "type": "ia.display.view"
+                      }
+                    ],
+                    "meta": {
+                      "name": "FlexContainer_6"
+                    },
+                    "position": {
+                      "basis": "7.5%"
+                    },
+                    "props": {
+                      "direction": "column"
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "NormalLabelLeft"
+                        },
+                        "position": {
+                          "basis": "320px"
+                        },
+                        "props": {
+                          "params": {
+                            "text": "LTHW Pump Running"
+                          },
+                          "path": "prolec-global-v1/Labels/NormalLabelLeft"
+                        },
+                        "type": "ia.display.view"
+                      }
+                    ],
+                    "meta": {
+                      "name": "FlexContainer_7"
+                    },
+                    "position": {
+                      "basis": "7.5%"
+                    },
+                    "props": {
+                      "direction": "column"
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "NormalLabelLeft"
+                        },
+                        "position": {
+                          "basis": "320px"
+                        },
+                        "props": {
+                          "params": {
+                            "text": "Forced Draught Fan OK"
+                          },
+                          "path": "prolec-global-v1/Labels/NormalLabelLeft"
+                        },
+                        "type": "ia.display.view"
+                      }
+                    ],
+                    "meta": {
+                      "name": "FlexContainer_8"
+                    },
+                    "position": {
+                      "basis": "7.5%"
+                    },
+                    "props": {
+                      "direction": "column"
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "meta": {
+                      "name": "SpacerBottom"
+                    },
+                    "position": {
+                      "basis": "25%"
+                    },
+                    "type": "ia.container.flex"
+                  }
+                ],
+                "meta": {
+                  "name": "FlexContainerLabel"
+                },
+                "position": {
+                  "basis": "70%"
+                },
+                "props": {
+                  "direction": "column",
+                  "style": {
+                    "marginLeft": "5%"
+                  }
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "CheckBox"
+                        },
+                        "position": {
+                          "basis": "320px"
+                        },
+                        "props": {
+                          "params": {
+                            "tagPath": "[edge]_Prolec/Testing/Memory/Boolean1"
+                          },
+                          "path": "prolec-global-v1/Templates/CheckBox"
+                        },
+                        "type": "ia.display.view"
+                      }
+                    ],
+                    "meta": {
+                      "name": "FlexContainer"
+                    },
+                    "position": {
+                      "basis": "7.5%"
+                    },
+                    "props": {
+                      "style": {
+                        "marginLeft": "27%",
+                        "marginRight": "35%",
+                        "overflow": "hidden",
+                        "paddingBottom": "4%",
+                        "paddingTop": "4%"
+                      }
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "CheckBox"
+                        },
+                        "position": {
+                          "basis": "320px"
+                        },
+                        "props": {
+                          "params": {
+                            "tagPath": "[edge]_Prolec/Testing/Memory/Boolean1"
+                          },
+                          "path": "prolec-global-v1/Templates/CheckBox"
+                        },
+                        "type": "ia.display.view"
+                      }
+                    ],
+                    "meta": {
+                      "name": "FlexContainer_0"
+                    },
+                    "position": {
+                      "basis": "7.5%"
+                    },
+                    "props": {
+                      "style": {
+                        "marginLeft": "27%",
+                        "marginRight": "35%",
+                        "overflow": "hidden",
+                        "paddingBottom": "4%",
+                        "paddingTop": "4%"
+                      }
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "CheckBox"
+                        },
+                        "position": {
+                          "basis": "320px"
+                        },
+                        "props": {
+                          "params": {
+                            "tagPath": "[edge]_Prolec/Testing/Memory/Boolean1"
+                          },
+                          "path": "prolec-global-v1/Templates/CheckBox"
+                        },
+                        "type": "ia.display.view"
+                      }
+                    ],
+                    "meta": {
+                      "name": "FlexContainer_1"
+                    },
+                    "position": {
+                      "basis": "7.5%"
+                    },
+                    "props": {
+                      "style": {
+                        "marginLeft": "27%",
+                        "marginRight": "35%",
+                        "overflow": "hidden",
+                        "paddingBottom": "4%",
+                        "paddingTop": "4%"
+                      }
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "CheckBox"
+                        },
+                        "position": {
+                          "basis": "320px"
+                        },
+                        "props": {
+                          "params": {
+                            "tagPath": "[edge]_Prolec/Testing/Memory/Boolean1"
+                          },
+                          "path": "prolec-global-v1/Templates/CheckBox"
+                        },
+                        "type": "ia.display.view"
+                      }
+                    ],
+                    "meta": {
+                      "name": "FlexContainer_2"
+                    },
+                    "position": {
+                      "basis": "7.5%"
+                    },
+                    "props": {
+                      "style": {
+                        "marginLeft": "27%",
+                        "marginRight": "35%",
+                        "overflow": "hidden",
+                        "paddingBottom": "4%",
+                        "paddingTop": "4%"
+                      }
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "CheckBox"
+                        },
+                        "position": {
+                          "basis": "320px"
+                        },
+                        "props": {
+                          "params": {
+                            "tagPath": "[edge]_Prolec/Testing/Memory/Boolean1"
+                          },
+                          "path": "prolec-global-v1/Templates/CheckBox"
+                        },
+                        "type": "ia.display.view"
+                      }
+                    ],
+                    "meta": {
+                      "name": "FlexContainer_3"
+                    },
+                    "position": {
+                      "basis": "7.5%"
+                    },
+                    "props": {
+                      "style": {
+                        "marginLeft": "27%",
+                        "marginRight": "35%",
+                        "overflow": "hidden",
+                        "paddingBottom": "4%",
+                        "paddingTop": "4%"
+                      }
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "CheckBox"
+                        },
+                        "position": {
+                          "basis": "320px"
+                        },
+                        "props": {
+                          "params": {
+                            "tagPath": "[edge]_Prolec/Testing/Memory/Boolean1"
+                          },
+                          "path": "prolec-global-v1/Templates/CheckBox"
+                        },
+                        "type": "ia.display.view"
+                      }
+                    ],
+                    "meta": {
+                      "name": "FlexContainer_4"
+                    },
+                    "position": {
+                      "basis": "7.5%"
+                    },
+                    "props": {
+                      "style": {
+                        "marginLeft": "27%",
+                        "marginRight": "35%",
+                        "overflow": "hidden",
+                        "paddingBottom": "4%",
+                        "paddingTop": "4%"
+                      }
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "CheckBox"
+                        },
+                        "position": {
+                          "basis": "320px"
+                        },
+                        "props": {
+                          "params": {
+                            "tagPath": "[edge]_Prolec/Testing/Memory/Boolean1"
+                          },
+                          "path": "prolec-global-v1/Templates/CheckBox"
+                        },
+                        "type": "ia.display.view"
+                      }
+                    ],
+                    "meta": {
+                      "name": "FlexContainer_5"
+                    },
+                    "position": {
+                      "basis": "7.5%"
+                    },
+                    "props": {
+                      "style": {
+                        "marginLeft": "27%",
+                        "marginRight": "35%",
+                        "overflow": "hidden",
+                        "paddingBottom": "4%",
+                        "paddingTop": "4%"
+                      }
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "CheckBox"
+                        },
+                        "position": {
+                          "basis": "320px"
+                        },
+                        "props": {
+                          "params": {
+                            "tagPath": "[edge]_Prolec/Testing/Memory/Boolean1"
+                          },
+                          "path": "prolec-global-v1/Templates/CheckBox"
+                        },
+                        "type": "ia.display.view"
+                      }
+                    ],
+                    "meta": {
+                      "name": "FlexContainer_6"
+                    },
+                    "position": {
+                      "basis": "7.5%"
+                    },
+                    "props": {
+                      "style": {
+                        "marginLeft": "27%",
+                        "marginRight": "35%",
+                        "overflow": "hidden",
+                        "paddingBottom": "4%",
+                        "paddingTop": "4%"
+                      }
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "CheckBox"
+                        },
+                        "position": {
+                          "basis": "320px"
+                        },
+                        "props": {
+                          "params": {
+                            "tagPath": "[edge]_Prolec/Testing/Memory/Boolean1"
+                          },
+                          "path": "prolec-global-v1/Templates/CheckBox"
+                        },
+                        "type": "ia.display.view"
+                      }
+                    ],
+                    "meta": {
+                      "name": "FlexContainer_7"
+                    },
+                    "position": {
+                      "basis": "7.5%"
+                    },
+                    "props": {
+                      "style": {
+                        "marginLeft": "27%",
+                        "marginRight": "35%",
+                        "overflow": "hidden",
+                        "paddingBottom": "4%",
+                        "paddingTop": "4%"
+                      }
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "CheckBox"
+                        },
+                        "position": {
+                          "basis": "320px"
+                        },
+                        "props": {
+                          "params": {
+                            "tagPath": "[edge]_Prolec/Testing/Memory/Boolean1"
+                          },
+                          "path": "prolec-global-v1/Templates/CheckBox"
+                        },
+                        "type": "ia.display.view"
+                      }
+                    ],
+                    "meta": {
+                      "name": "FlexContainer_8"
+                    },
+                    "position": {
+                      "basis": "7.5%"
+                    },
+                    "props": {
+                      "style": {
+                        "marginLeft": "27%",
+                        "marginRight": "35%",
+                        "overflow": "hidden",
+                        "paddingBottom": "4%",
+                        "paddingTop": "4%"
+                      }
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "meta": {
+                      "name": "SpacerBottom"
+                    },
+                    "position": {
+                      "basis": "25%"
+                    },
+                    "type": "ia.container.flex"
+                  }
+                ],
+                "meta": {
+                  "name": "FlexContainerCheckBox"
+                },
+                "position": {
+                  "basis": "30%"
+                },
+                "props": {
+                  "direction": "column"
+                },
+                "type": "ia.container.flex"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainerB2"
+            },
+            "position": {
+              "basis": "43%"
+            },
+            "props": {
+              "style": {
+                "overflow": "hidden"
+              }
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "FlexContainer-background"
+        },
+        "position": {
+          "basis": "100%"
+        },
+        "props": {
+          "direction": "column",
+          "style": {
+            "classes": "prolec-styles-v1/Labels/rounded-border-dark",
+            "overflow": "hidden"
+          }
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "overflow": "hidden"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

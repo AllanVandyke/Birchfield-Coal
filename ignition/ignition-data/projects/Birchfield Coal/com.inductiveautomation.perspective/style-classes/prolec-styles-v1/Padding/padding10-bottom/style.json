@@ -1,0 +1,7 @@
+{
+  "base": {
+    "style": {
+      "paddingBottom": "var(--padding-10)"
+    }
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "custom": {},
+  "params": {
+    "align": "left",
+    "enable": true,
+    "tagPath": "[edge]Boiler/Devices/DrumLevel/Config/RawMin",
+    "text": "Hello World!"
+  },
+  "propConfig": {
+    "params.align": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.enable": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.tagPath": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.text": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 40,
+      "width": 300
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Analogue"
+        },
+        "position": {
+          "basis": "45%",
+          "grow": 1
+        },
+        "propConfig": {
+          "props.params.enable": {
+            "binding": {
+              "config": {
+                "bidirectional": true,
+                "path": "view.params.enable"
+              },
+              "type": "property"
+            }
+          },
+          "props.params.tagPath": {
+            "binding": {
+              "config": {
+                "path": "view.params.tagPath"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "path": "prolec-global-v1/Analogues/analogue-entry-base",
+          "style": {
+            "overflow": "hidden"
+          },
+          "useDefaultViewHeight": true,
+          "useDefaultViewWidth": true
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "Label"
+        },
+        "position": {
+          "basis": "56%"
+        },
+        "propConfig": {
+          "props.params.align": {
+            "binding": {
+              "config": {
+                "path": "view.params.align"
+              },
+              "type": "property"
+            }
+          },
+          "props.params.text": {
+            "binding": {
+              "config": {
+                "path": "view.params.text"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "path": "prolec-global-v1/Labels/label",
+          "style": {
+            "classes": "prolec-styles-v1/Labels/bold-black-15px prolec-styles-v1/Padding/padding3-left"
+          },
+          "useDefaultViewHeight": true
+        },
+        "type": "ia.display.view"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "style": {
+        "overflow": "hidden"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

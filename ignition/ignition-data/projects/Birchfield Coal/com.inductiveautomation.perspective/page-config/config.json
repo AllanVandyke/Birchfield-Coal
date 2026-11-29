@@ -1,0 +1,71 @@
+{
+  "pages": {
+    "/": {
+      "title": "Overview",
+      "viewPath": "Batching/Views/Overview"
+    },
+    "/alarm-status": {
+      "title": "",
+      "viewPath": "Batching/Views/Alarms/alarm-status"
+    },
+    "/blends": {
+      "title": "Blends",
+      "viewPath": "Batching/Views/Blends"
+    },
+    "/calibration": {
+      "title": "",
+      "viewPath": "Batching/Views/Cal/calibration"
+    },
+    "/plc": {
+      "title": "Digital IO",
+      "viewPath": "Batching/Views/PLC/Digitals/Digital-IO"
+    },
+    "/support": {
+      "viewPath": "Batching/Views/Support/support"
+    },
+    "/trends": {
+      "title": "",
+      "viewPath": "AdHocTrends/AdHocTrendsEdge"
+    }
+  },
+  "sharedDocks": {
+    "cornerPriority": "top-bottom",
+    "left": [
+      {
+        "anchor": "fixed",
+        "autoBreakpoint": 768,
+        "content": "cover",
+        "handle": "hide",
+        "iconUrl": "",
+        "id": "menu",
+        "modal": false,
+        "resizable": false,
+        "show": "onDemand",
+        "size": 210,
+        "viewParams": {},
+        "viewPath": "prolec-global-v1/Navigation/Docks/menu--vertical"
+      }
+    ],
+    "top": [
+      {
+        "anchor": "fixed",
+        "autoBreakpoint": 480,
+        "content": "push",
+        "handle": "hide",
+        "iconUrl": "",
+        "id": "",
+        "modal": false,
+        "resizable": false,
+        "show": "visible",
+        "size": 75,
+        "viewParams": {
+          "breakpointLarge": "820",
+          "breakpointMedium": "710",
+          "params": {},
+          "path": "prolec-global-v1/Navigation/Header/header"
+        },
+        "viewPath": "prolec-global-v1/Navigation/Framework/breakpoint"
+      }
+    ]
+  }
+}

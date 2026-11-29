@@ -1,0 +1,170 @@
+{
+  "custom": {},
+  "params": {
+    "UDT": {
+      "Alarming": {
+        "CriticalAlarm": false,
+        "LowAlarm": false,
+        "UnacknowledgedAlarm": false,
+        "WarningAlarm": false
+      },
+      "Config": {
+        "InEngMax": 0,
+        "InEngMin": 0,
+        "InRawMax": 0,
+        "InRawMin": 0,
+        "OutEngMax": 0,
+        "OutEngMin": 0,
+        "OutRawMax": 0,
+        "OutRawMin": 0
+      },
+      "Faulted": false,
+      "Interlocked": false,
+      "Manual": false,
+      "Position": 50,
+      "PositionAuto": 0,
+      "PositionManual": 0,
+      "RampRate": 0,
+      "Reset": false,
+      "_Description": "Primary Damper",
+      "_ignTagPath": "Boiler/Devices/PrimaryDamper",
+      "_plcTagPath": null
+    },
+    "align": "left",
+    "enable": true,
+    "showText": false,
+    "useShowTags": true
+  },
+  "propConfig": {
+    "params.UDT": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.align": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.enable": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.showText": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.useShowTags": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 35,
+      "width": 200
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Analogue"
+        },
+        "position": {
+          "basis": "90px"
+        },
+        "propConfig": {
+          "props.params.UDT": {
+            "binding": {
+              "config": {
+                "path": "view.params.UDT"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "params": {
+            "showText": true,
+            "useShowTags": true
+          },
+          "path": "prolec-global-v1/BaseUDTs/ValveControl/valve-control-base",
+          "useDefaultViewWidth": true
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "Label"
+        },
+        "position": {
+          "basis": "110px",
+          "grow": 1
+        },
+        "propConfig": {
+          "meta.visible": {
+            "binding": {
+              "config": {
+                "expression": "if({view.params.useShowTags},\r\n\tif({session.custom.showTags},True,False),\r\n\t\t(if({view.params.showText},True,False)))\r\n\r\n"
+              },
+              "type": "expr"
+            }
+          },
+          "props.params.align": {
+            "binding": {
+              "config": {
+                "path": "view.params.align"
+              },
+              "type": "property"
+            }
+          },
+          "props.params.text": {
+            "binding": {
+              "config": {
+                "path": "view.params.UDT._Description"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "path": "prolec-global-v1/Labels/label",
+          "useDefaultViewHeight": true
+        },
+        "type": "ia.display.view"
+      }
+    ],
+    "events": {
+      "dom": {
+        "onClick": {
+          "config": {
+            "script": "\tsystem.perspective.openPopup(\n\t\tid\u003d\u0027popup-valve-control\u0027,\n\t\tview\u003d\u0027prolec-global-v1/Popups/popup-valve-control\u0027,\n\t\tparams\u003d{\n\t\t\t\"tagPath\": self.view.params.UDT._ignTagPath\n\t\t},\n\t\ttitle\u003d\u0027\u0027,\n\t\tdraggable\u003dFalse,\n\t\tresizable\u003dFalse,\n\t\tmodal\u003dFalse,\n\t\tshowCloseIcon\u003dFalse,\n\t)"
+          },
+          "scope": "G",
+          "type": "script"
+        }
+      }
+    },
+    "meta": {
+      "name": "root",
+      "tooltip": {
+        "enabled": true
+      }
+    },
+    "propConfig": {
+      "meta.tooltip.text": {
+        "binding": {
+          "config": {
+            "expression": "{view.params.UDT._ignTagPath} + \"\\n\" + \r\n{view.params.UDT._plcTagPath}\r\n"
+          },
+          "type": "expr"
+        }
+      }
+    },
+    "props": {
+      "style": {
+        "overflow": "hidden"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

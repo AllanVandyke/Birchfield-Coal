@@ -1,0 +1,1041 @@
+[
+  {
+    "name": "AlarmWord16",
+    "parameters": {
+      "AlarmMessage00": {
+        "dataType": "String",
+        "value": null
+      },
+      "AlarmMessage01": {
+        "dataType": "String",
+        "value": null
+      },
+      "AlarmMessage02": {
+        "dataType": "String",
+        "value": null
+      },
+      "AlarmMessage03": {
+        "dataType": "String",
+        "value": null
+      },
+      "AlarmMessage04": {
+        "dataType": "String",
+        "value": null
+      },
+      "AlarmMessage05": {
+        "dataType": "String",
+        "value": null
+      },
+      "AlarmMessage06": {
+        "dataType": "String",
+        "value": null
+      },
+      "AlarmMessage07": {
+        "dataType": "String",
+        "value": null
+      },
+      "AlarmMessage08": {
+        "dataType": "String",
+        "value": null
+      },
+      "AlarmMessage09": {
+        "dataType": "String",
+        "value": null
+      },
+      "AlarmMessage10": {
+        "dataType": "String",
+        "value": null
+      },
+      "AlarmMessage11": {
+        "dataType": "String",
+        "value": null
+      },
+      "AlarmMessage12": {
+        "dataType": "String",
+        "value": null
+      },
+      "AlarmMessage13": {
+        "dataType": "String",
+        "value": null
+      },
+      "AlarmMessage14": {
+        "dataType": "String",
+        "value": null
+      },
+      "AlarmMessage15": {
+        "dataType": "String",
+        "value": null
+      },
+      "cfgPLC": {
+        "dataType": "String",
+        "value": "PROLEC_PLC_BATCHING"
+      }
+    },
+    "tagType": "UdtType",
+    "typeId": "_v1/Utility/AlarmWord16"
+  },
+  {
+    "name": "AnalogueInput",
+    "parameters": {
+      "cfgPLC": {
+        "dataType": "String",
+        "value": "PROLEC_PLC_BATCHING"
+      },
+      "cfgRegNum": {
+        "dataType": "Integer",
+        "value": null
+      },
+      "cfgRole": {
+        "dataType": "String",
+        "value": "Authenticated/Roles/Prolec_Ignition_Boiler_Engineer"
+      },
+      "popupTemplate": {
+        "dataType": "String",
+        "value": ""
+      }
+    },
+    "tagType": "UdtType",
+    "typeId": "_v1/BaseUDTs/AnalogueInput",
+    "tags": [
+      {
+        "name": "Config",
+        "tagType": "Folder",
+        "tags": [
+          {
+            "name": "EngMax",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "{cfgOPCPath}[{cfgPLC}]F13:{cfgRegNum+2}"
+            },
+            "opcServer": {
+              "bindType": "parameter",
+              "binding": "{cfgOPCServer}"
+            },
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "name": "EngMin",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "{cfgOPCPath}[{cfgPLC}]F13:{cfgRegNum+1}"
+            },
+            "opcServer": {
+              "bindType": "parameter",
+              "binding": "{cfgOPCServer}"
+            },
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "name": "RawMax",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "{cfgOPCPath}[{cfgPLC}]N12:{cfgRegNum+2}"
+            },
+            "opcServer": {
+              "bindType": "parameter",
+              "binding": "{cfgOPCServer}"
+            },
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "name": "RawMin",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "{cfgOPCPath}[{cfgPLC}]N12:{cfgRegNum+1}"
+            },
+            "opcServer": {
+              "bindType": "parameter",
+              "binding": "{cfgOPCServer}"
+            },
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          }
+        ]
+      },
+      {
+        "name": "Eng",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCPath}[{cfgPLC}]F13:{cfgRegNum}"
+        },
+        "opcServer": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCServer}"
+        },
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      },
+      {
+        "name": "Raw",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCPath}[{cfgPLC}]N12:{cfgRegNum}"
+        },
+        "opcServer": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCServer}"
+        },
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      }
+    ]
+  },
+  {
+    "name": "AnalogueOutput",
+    "parameters": {
+      "cfgPLC": {
+        "dataType": "String",
+        "value": "PROLEC_PLC_BATCHING"
+      },
+      "cfgRegNum": {
+        "dataType": "String",
+        "value": null
+      },
+      "cfgRole": {
+        "dataType": "String",
+        "value": "Authenticated/Roles/Prolec_Ignition_Boiler_Engineer"
+      },
+      "popupTemplate": {
+        "dataType": "String",
+        "value": ""
+      }
+    },
+    "tagType": "UdtType",
+    "typeId": "_v1/BaseUDTs/AnalogueOutput",
+    "tags": [
+      {
+        "name": "Config",
+        "tagType": "Folder",
+        "tags": [
+          {
+            "name": "EngMax",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "{cfgOPCPath}[{cfgPLC}]F102:{cfgRegNum+2}"
+            },
+            "opcServer": {
+              "bindType": "parameter",
+              "binding": "{cfgOPCServer}"
+            },
+            "scaleMode": "Linear",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "name": "EngMin",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "{cfgOPCPath}[{cfgPLC}]F102:{cfgRegNum+1}"
+            },
+            "opcServer": {
+              "bindType": "parameter",
+              "binding": "{cfgOPCServer}"
+            },
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "name": "RawMax",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "{cfgOPCPath}[{cfgPLC}]N103:{cfgRegNum+2}"
+            },
+            "opcServer": {
+              "bindType": "parameter",
+              "binding": "{cfgOPCServer}"
+            },
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "name": "RawMin",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "{cfgOPCPath}[{cfgPLC}]N103:{cfgRegNum+1}"
+            },
+            "opcServer": {
+              "bindType": "parameter",
+              "binding": "{cfgOPCServer}"
+            },
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          }
+        ]
+      },
+      {
+        "name": "Eng",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCPath}[{cfgPLC}]F102:{cfgRegNum}"
+        },
+        "opcServer": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCServer}"
+        },
+        "scaleMode": "Linear",
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      },
+      {
+        "name": "Raw",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCPath}[{cfgPLC}]N103:{cfgRegNum}"
+        },
+        "opcServer": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCServer}"
+        },
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      }
+    ]
+  },
+  {
+    "name": "AnaloguePoint",
+    "parameters": {
+      "EngMax": {
+        "dataType": "Float",
+        "value": 100.0
+      },
+      "EngMin": {
+        "dataType": "Float",
+        "value": 0.0
+      },
+      "EngUnits": {
+        "dataType": "String",
+        "value": "%"
+      },
+      "cfgPLC": {
+        "dataType": "String",
+        "value": "PROLEC_PLC_BATCHING"
+      },
+      "popupTemplate": {
+        "dataType": "String",
+        "value": ""
+      }
+    },
+    "tagType": "UdtType",
+    "typeId": "_v1/BaseUDTs/AnaloguePoint",
+    "tags": [
+      {
+        "historyProvider": "Edge Historian",
+        "name": "value",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCPath}[{cfgPLC}]{cfgTagPath}"
+        },
+        "opcServer": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCServer}"
+        },
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      }
+    ]
+  },
+  {
+    "name": "DayTotal",
+    "parameters": {
+      "cfgPLC": {
+        "dataType": "String",
+        "value": "PROLEC_PLC_BATCHING"
+      },
+      "cfgRegNum": {
+        "dataType": "Integer",
+        "value": 0
+      }
+    },
+    "tagType": "UdtType",
+    "typeId": "_v1/BaseUDTs/DayTotal"
+  },
+  {
+    "name": "DigitalInput",
+    "parameters": {
+      "cfgPLC": {
+        "dataType": "String",
+        "value": "PROLEC_PLC_BATCHING"
+      }
+    },
+    "tagType": "UdtType",
+    "typeId": "_v1/BaseUDTs/DigitalInput",
+    "tags": [
+      {
+        "alarmEvalEnabled": false,
+        "name": "value",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCPath}[{cfgPLC}]{cfgTagPath}"
+        },
+        "opcServer": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCServer}"
+        },
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      }
+    ]
+  },
+  {
+    "name": "DigitalOutput",
+    "parameters": {
+      "cfgPLC": {
+        "dataType": "String",
+        "value": "PROLEC_PLC_BATCHING"
+      }
+    },
+    "tagType": "UdtType",
+    "typeId": "_v1/BaseUDTs/DigitalOutput"
+  },
+  {
+    "name": "DigitalPoint",
+    "parameters": {
+      "cfgPLC": {
+        "dataType": "String",
+        "value": "PROLEC_PLC_BATCHING"
+      },
+      "cfgRole": {
+        "dataType": "String",
+        "value": "Authenticated/Roles/Prolec_Ignition_Boiler_Engineer"
+      },
+      "popupTemplate": {
+        "dataType": "String",
+        "value": ""
+      }
+    },
+    "tagType": "UdtType",
+    "typeId": "_v1/BaseUDTs/DigitalPoint",
+    "tags": [
+      {
+        "name": "value",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCPath}[{cfgPLC}]{cfgTagPath}"
+        },
+        "opcServer": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCServer}"
+        },
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      }
+    ]
+  },
+  {
+    "name": "DOL",
+    "parameters": {
+      "cfgPLC": {
+        "dataType": "String",
+        "value": "PROLEC_PLC_BATCHING"
+      },
+      "popupTemplate": {
+        "dataType": "String",
+        "value": ""
+      }
+    },
+    "tagType": "UdtType",
+    "typeId": "_v1/BaseUDTs/DOL",
+    "tags": [
+      {
+        "expression": "{[.]State}\u003d2",
+        "name": "Faulted",
+        "tagType": "AtomicTag",
+        "valueSource": "expr"
+      },
+      {
+        "name": "Manual",
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      },
+      {
+        "name": "RunHours",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCPath}[{cfgPLC}]"
+        },
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      },
+      {
+        "expression": "{[.]State}\u003d1",
+        "name": "Running",
+        "tagType": "AtomicTag",
+        "valueSource": "expr"
+      },
+      {
+        "historyEnabled": true,
+        "historyProvider": "Edge Historian",
+        "name": "State",
+        "tagType": "AtomicTag"
+      }
+    ]
+  },
+  {
+    "name": "LabelText",
+    "parameters": {
+      "cfgOPCPath": {
+        "dataType": "String",
+        "value": "ns\u003d1;s\u003d"
+      },
+      "cfgOPCServer": {
+        "dataType": "String",
+        "value": "Ignition OPC UA Server"
+      },
+      "cfgPLC": {
+        "dataType": "String",
+        "value": "PROLEC_PLC_BATCHING"
+      },
+      "cfgTagPath": {
+        "dataType": "String",
+        "value": null
+      }
+    },
+    "tagType": "UdtType",
+    "typeColor": -1369834,
+    "typeId": "_v1/BaseUDTs/LabelText",
+    "tags": [
+      {
+        "name": "LabelText",
+        "tagType": "AtomicTag",
+        "value": "{\"columns\":[{\"name\":\"Value\",\"type\":\"java.lang.Integer\"},{\"name\":\"Text\",\"type\":\"java.lang.String\"}],\"rows\":[[0,\"Label\"]]}"
+      }
+    ]
+  },
+  {
+    "name": "Sequence",
+    "parameters": {
+      "cfgPLC": {
+        "dataType": "String",
+        "value": "PROLEC_PLC_BATCHING"
+      }
+    },
+    "tagType": "UdtType",
+    "typeId": "_v1/BaseUDTs/Sequence",
+    "tags": [
+      {
+        "name": "StepNumber",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCPath}[{cfgPLC}]{cfgTagPath}"
+        },
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      }
+    ]
+  },
+  {
+    "name": "Setpoint",
+    "parameters": {
+      "cfgPLC": {
+        "dataType": "String",
+        "value": "PROLEC_PLC_BATCHING"
+      },
+      "cfgRole": {
+        "dataType": "String",
+        "value": "Authenticated/Roles/Prolec_Ignition_Boiler_Engineer"
+      },
+      "popupTemplate": {
+        "dataType": "String",
+        "value": ""
+      }
+    },
+    "tagType": "UdtType",
+    "typeId": "_v1/BaseUDTs/Setpoint",
+    "tags": [
+      {
+        "dataType": "String",
+        "name": "_cfgTagPath",
+        "tagType": "AtomicTag",
+        "value": {
+          "bindType": "parameter",
+          "binding": "{cfgTagPath}"
+        }
+      },
+      {
+        "dataType": "String",
+        "name": "_Description",
+        "tagType": "AtomicTag",
+        "value": {
+          "bindType": "parameter",
+          "binding": "{Description}"
+        }
+      },
+      {
+        "dataType": "String",
+        "name": "_ignTagPath",
+        "tagType": "AtomicTag",
+        "value": {
+          "bindType": "parameter",
+          "binding": "{PathToParentFolder}"
+        }
+      },
+      {
+        "dataType": "String",
+        "name": "_plcTagPath",
+        "tagType": "AtomicTag",
+        "value": {
+          "bindType": "parameter",
+          "binding": "{cfgTagPath}"
+        }
+      },
+      {
+        "dataType": "String",
+        "name": "_Role",
+        "tagType": "AtomicTag",
+        "value": {
+          "bindType": "parameter",
+          "binding": "{cfgRole}"
+        }
+      },
+      {
+        "dataType": "String",
+        "name": "_TagPath",
+        "tagType": "AtomicTag",
+        "value": {
+          "bindType": "parameter",
+          "binding": "{pvtTagPath}"
+        }
+      },
+      {
+        "name": "value",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCPath}[{cfgPLC}]{cfgTagPath}"
+        },
+        "opcServer": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCServer}"
+        },
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      }
+    ]
+  },
+  {
+    "name": "Totals",
+    "tagType": "UdtType",
+    "typeId": ""
+  },
+  {
+    "name": "ValveControl",
+    "parameters": {
+      "Description": {
+        "dataType": "String",
+        "value": "Valve Control 01"
+      },
+      "cfgInReg": {
+        "dataType": "String",
+        "value": null
+      },
+      "cfgInRegNum": {
+        "dataType": "Integer",
+        "value": null
+      },
+      "cfgOutReg": {
+        "dataType": "String",
+        "value": null
+      },
+      "cfgOutRegNum": {
+        "dataType": "Integer",
+        "value": null
+      },
+      "cfgPLC": {
+        "dataType": "String",
+        "value": "PROLEC_PLC_BATCHING"
+      },
+      "cfgRole": {
+        "dataType": "String",
+        "value": "Authenticated/Roles/Prolec_Ignition_Boiler_Engineer"
+      },
+      "popupTemplate": {
+        "dataType": "String",
+        "value": ""
+      }
+    },
+    "tagType": "UdtType",
+    "typeId": "_v1/BaseUDTs/ValveControl",
+    "tags": [
+      {
+        "name": "Config",
+        "tagType": "Folder",
+        "tags": [
+          {
+            "name": "InEngMax",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "{cfgOPCPath}[{cfgPLC}]{cfgInReg}:{cfgInRegNum+4}"
+            },
+            "opcServer": {
+              "bindType": "parameter",
+              "binding": "{cfgOPCServer}"
+            },
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "name": "InEngMin",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "{cfgOPCPath}[{cfgPLC}]{cfgInReg}:{cfgInRegNum+3}"
+            },
+            "opcServer": {
+              "bindType": "parameter",
+              "binding": "{cfgOPCServer}"
+            },
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "engHigh": 32767.0,
+            "engLow": -32767.0,
+            "engUnit": "",
+            "name": "InRawMax",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "{cfgOPCPath}[{cfgPLC}]{cfgInReg}:{cfgInRegNum+2}"
+            },
+            "opcServer": {
+              "bindType": "parameter",
+              "binding": "{cfgOPCServer}"
+            },
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "name": "InRawMin",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "{cfgOPCPath}[{cfgPLC}]{cfgInReg}:{cfgInRegNum+1}"
+            },
+            "opcServer": {
+              "bindType": "parameter",
+              "binding": "{cfgOPCServer}"
+            },
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "name": "OutEngMax",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "{cfgOPCPath}[{cfgPLC}]{cfgOutReg}:{cfgOutRegNum+1}"
+            },
+            "opcServer": {
+              "bindType": "parameter",
+              "binding": "{cfgOPCServer}"
+            },
+            "scaleMode": "Linear",
+            "scaledHigh": 1.0,
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "name": "OutEngMin",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "{cfgOPCPath}[{cfgPLC}]{cfgOutReg}:{cfgOutRegNum}"
+            },
+            "opcServer": {
+              "bindType": "parameter",
+              "binding": "{cfgOPCServer}"
+            },
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "name": "OutRawMax",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "{cfgOPCPath}[{cfgPLC}]{cfgOutReg}:{cfgOutRegNum+3}"
+            },
+            "opcServer": {
+              "bindType": "parameter",
+              "binding": "{cfgOPCServer}"
+            },
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "name": "OutRawMin",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "{cfgOPCPath}[{cfgPLC}]{cfgOutReg}:{cfgOutRegNum+2}"
+            },
+            "opcServer": {
+              "bindType": "parameter",
+              "binding": "{cfgOPCServer}"
+            },
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          }
+        ]
+      },
+      {
+        "name": "InRaw",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCPath}[{cfgPLC}]{cfgInReg}:{cfgInRegNum}"
+        },
+        "opcServer": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCServer}"
+        },
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      },
+      {
+        "name": "OutRaw",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCPath}[{cfgPLC}]{cfgOutReg}:{cfgOutRegNum+4}"
+        },
+        "opcServer": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCServer}"
+        },
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      },
+      {
+        "name": "Position",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCPath}[{cfgPLC}]{cfgTagPath}"
+        },
+        "opcServer": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCServer}"
+        },
+        "scaleMode": "Linear",
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      },
+      {
+        "name": "PositionAuto",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCPath}[{cfgPLC}]{cfgTagPath}"
+        },
+        "opcServer": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCServer}"
+        },
+        "scaleMode": "Linear",
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      }
+    ]
+  },
+  {
+    "name": "ValveDigital",
+    "parameters": {
+      "cfgPLC": {
+        "dataType": "String",
+        "value": "PROLEC_PLC_BATCHING"
+      },
+      "popupTemplate": {
+        "dataType": "String",
+        "value": ""
+      }
+    },
+    "tagType": "UdtType",
+    "typeId": "_v1/BaseUDTs/ValveDigital",
+    "tags": [
+      {
+        "expression": "if({[.]State}\u003d1,true,false)",
+        "name": "Opened",
+        "tagType": "AtomicTag",
+        "valueSource": "expr"
+      },
+      {
+        "name": "State",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCPath}[{cfgPLC}]{cfgTagPath}"
+        },
+        "opcServer": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCServer}"
+        },
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      }
+    ]
+  },
+  {
+    "name": "VSD",
+    "parameters": {
+      "cfgPLC": {
+        "dataType": "String",
+        "value": "PROLEC_PLC_BATCHING"
+      },
+      "cfgRunConfirm": {
+        "dataType": "String",
+        "value": null
+      },
+      "cfgRunFault": {
+        "dataType": "String",
+        "value": null
+      }
+    },
+    "tagType": "UdtType",
+    "typeId": "_v1/BaseUDTs/VSD",
+    "tags": [
+      {
+        "name": "Faulted",
+        "tagType": "AtomicTag",
+        "valueSource": "expr"
+      },
+      {
+        "name": "Manual",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCPath}[{cfgPLC}]"
+        },
+        "opcServer": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCServer}"
+        },
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      },
+      {
+        "name": "Offset",
+        "tagType": "AtomicTag"
+      },
+      {
+        "name": "Reset",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCPath}[{cfgPLC}]B3:0/0"
+        },
+        "opcServer": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCServer}"
+        },
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      },
+      {
+        "name": "RunAuto",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCPath}[{cfgPLC}]"
+        },
+        "opcServer": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCServer}"
+        },
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      },
+      {
+        "dataType": "Boolean",
+        "historicalDeadbandStyle": "Discrete",
+        "historyEnabled": false,
+        "historyProvider": "DB",
+        "name": "RunConfirm",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCPath}[{cfgPLC}]{cfgRunConfirm}"
+        },
+        "opcServer": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCServer}"
+        },
+        "tagType": "AtomicTag",
+        "value": false,
+        "valueSource": "opc"
+      },
+      {
+        "dataType": "Boolean",
+        "historicalDeadbandStyle": "Discrete",
+        "historyEnabled": false,
+        "historyProvider": "DB",
+        "name": "RunFault",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCPath}[{cfgPLC}]{cfgRunFault}"
+        },
+        "opcServer": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCServer}"
+        },
+        "tagType": "AtomicTag",
+        "value": false,
+        "valueSource": "opc"
+      },
+      {
+        "name": "RunManual",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCPath}[{cfgPLC}]"
+        },
+        "opcServer": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCServer}"
+        },
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      },
+      {
+        "expression": "{[.]State}\u003d1",
+        "name": "Running",
+        "tagType": "AtomicTag",
+        "valueSource": "expr"
+      },
+      {
+        "name": "SpeedAuto",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCPath}[{cfgPLC}]"
+        },
+        "opcServer": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCServer}"
+        },
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      },
+      {
+        "name": "SpeedManual",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCPath}[{cfgPLC}]"
+        },
+        "opcServer": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCServer}"
+        },
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      },
+      {
+        "expression": "try(\r\nif({[.]RunFault},3,if({[.]RunConfirm},1,0)),\r\n0)",
+        "historyEnabled": true,
+        "historyProvider": "Edge Historian",
+        "name": "State",
+        "tagType": "AtomicTag",
+        "valueSource": "expr"
+      }
+    ]
+  },
+  {
+    "name": "WeekTotal",
+    "parameters": {
+      "cfgPLC": {
+        "dataType": "String",
+        "value": "PROLEC_PLC_BATCHING"
+      },
+      "cfgRegNum": {
+        "dataType": "Integer",
+        "value": 0
+      }
+    },
+    "tagType": "UdtType",
+    "typeId": "_v1/BaseUDTs/WeekTotal"
+  }
+]

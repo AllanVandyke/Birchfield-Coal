@@ -1,0 +1,374 @@
+[
+  {
+    "name": "Conveyor1MaxHz",
+    "parameters": {
+      "Description": {
+        "dataType": "String",
+        "value": "Silo 1 Conveyor VSD Maximum Hz"
+      },
+      "EngMin": {
+        "dataType": "Float",
+        "value": 0.0
+      },
+      "EngUnits": {
+        "dataType": "String",
+        "value": "Hz"
+      },
+      "cfgTagPath": {
+        "dataType": "String",
+        "value": "F30:10"
+      }
+    },
+    "tagType": "UdtInstance",
+    "typeId": "Batching/DerivedUDTs/Setpoint"
+  },
+  {
+    "name": "Conveyor1MaxMassflow",
+    "parameters": {
+      "Description": {
+        "dataType": "String",
+        "value": "Silo 1 Conveyor Maximum Massflow"
+      },
+      "EngMin": {
+        "dataType": "Float",
+        "value": 0.0
+      },
+      "EngUnits": {
+        "dataType": "String",
+        "value": "kg/s"
+      },
+      "cfgTagPath": {
+        "dataType": "String",
+        "value": "F30:8"
+      }
+    },
+    "tagType": "UdtInstance",
+    "typeId": "Batching/DerivedUDTs/Setpoint"
+  },
+  {
+    "name": "Conveyor1SlowdownHz",
+    "parameters": {
+      "Description": {
+        "dataType": "String",
+        "value": "Silo 1 Conveyor Slowdown Hz"
+      },
+      "EngMin": {
+        "dataType": "Float",
+        "value": 0.0
+      },
+      "EngUnits": {
+        "dataType": "String",
+        "value": "Hz"
+      },
+      "cfgTagPath": {
+        "dataType": "String",
+        "value": "F30:16"
+      }
+    },
+    "tagType": "UdtInstance",
+    "typeId": "Batching/DerivedUDTs/Setpoint"
+  },
+  {
+    "name": "Conveyor1SlowdownWeight",
+    "parameters": {
+      "Description": {
+        "dataType": "String",
+        "value": "Silo 1 Conveyor Slowdown Weight"
+      },
+      "EngMin": {
+        "dataType": "Float",
+        "value": 0.0
+      },
+      "EngUnits": {
+        "dataType": "String",
+        "value": "kg"
+      },
+      "cfgTagPath": {
+        "dataType": "String",
+        "value": "F30:14"
+      }
+    },
+    "tagType": "UdtInstance",
+    "typeId": "Batching/DerivedUDTs/Setpoint"
+  },
+  {
+    "name": "Conveyor1SpeedPerHz",
+    "parameters": {
+      "Description": {
+        "dataType": "String",
+        "value": "Silo 1 Conveyor Speed per Hz"
+      },
+      "EngMin": {
+        "dataType": "Float",
+        "value": 0.0
+      },
+      "EngUnits": {
+        "dataType": "String",
+        "value": "m/s/Hz"
+      },
+      "cfgTagPath": {
+        "dataType": "String",
+        "value": "F30:3"
+      }
+    },
+    "tagType": "UdtInstance",
+    "typeId": "Batching/DerivedUDTs/Setpoint"
+  },
+  {
+    "name": "Conveyor1WeightScaler",
+    "parameters": {
+      "Description": {
+        "dataType": "String",
+        "value": "Silo 1 Conveyor Weight Scaler"
+      },
+      "EngMin": {
+        "dataType": "Float",
+        "value": 0.0
+      },
+      "EngUnits": {
+        "dataType": "String",
+        "value": ""
+      },
+      "cfgTagPath": {
+        "dataType": "String",
+        "value": "F30:5"
+      }
+    },
+    "tagType": "UdtInstance",
+    "typeId": "Batching/DerivedUDTs/Setpoint"
+  },
+  {
+    "name": "Conveyor2MaxHz",
+    "parameters": {
+      "Description": {
+        "dataType": "String",
+        "value": "Silo 2 Conveyor VSD Maximum Hz"
+      },
+      "EngMin": {
+        "dataType": "Float",
+        "value": 0.0
+      },
+      "EngUnits": {
+        "dataType": "String",
+        "value": "Hz"
+      },
+      "cfgTagPath": {
+        "dataType": "String",
+        "value": "F30:11"
+      }
+    },
+    "tagType": "UdtInstance",
+    "typeId": "Batching/DerivedUDTs/Setpoint"
+  },
+  {
+    "name": "Conveyor2MaxMassflow",
+    "parameters": {
+      "Description": {
+        "dataType": "String",
+        "value": "Silo 2 Conveyor Maximum Massflow"
+      },
+      "EngMin": {
+        "dataType": "Float",
+        "value": 0.0
+      },
+      "EngUnits": {
+        "dataType": "String",
+        "value": "kg/s"
+      },
+      "cfgTagPath": {
+        "dataType": "String",
+        "value": "F30:9"
+      }
+    },
+    "tagType": "UdtInstance",
+    "typeId": "Batching/DerivedUDTs/Setpoint"
+  },
+  {
+    "name": "Conveyor2SlowdownHz",
+    "parameters": {
+      "Description": {
+        "dataType": "String",
+        "value": "Silo 2 Conveyor Slowdown Hz"
+      },
+      "EngMax": {
+        "dataType": "Float",
+        "value": 0.0
+      },
+      "EngMin": {
+        "dataType": "Float",
+        "value": 0.0
+      },
+      "EngUnits": {
+        "dataType": "String",
+        "value": "Hz"
+      },
+      "cfgTagPath": {
+        "dataType": "String",
+        "value": "F30:17"
+      }
+    },
+    "tagType": "UdtInstance",
+    "typeId": "Batching/DerivedUDTs/Setpoint"
+  },
+  {
+    "name": "Conveyor2SlowdownWeight",
+    "parameters": {
+      "Description": {
+        "dataType": "String",
+        "value": "Silo 2 Conveyor Slowdown Weight"
+      },
+      "EngMin": {
+        "dataType": "Float",
+        "value": 0.0
+      },
+      "EngUnits": {
+        "dataType": "String",
+        "value": "kg"
+      },
+      "cfgTagPath": {
+        "dataType": "String",
+        "value": "F30:15"
+      }
+    },
+    "tagType": "UdtInstance",
+    "typeId": "Batching/DerivedUDTs/Setpoint"
+  },
+  {
+    "name": "Conveyor2SpeedPerHz",
+    "parameters": {
+      "Description": {
+        "dataType": "String",
+        "value": "Silo 2 Conveyor Speed per Hz"
+      },
+      "EngMin": {
+        "dataType": "Float",
+        "value": 0.0
+      },
+      "EngUnits": {
+        "dataType": "String",
+        "value": "m/s/Hz"
+      },
+      "cfgTagPath": {
+        "dataType": "String",
+        "value": "F30:4"
+      }
+    },
+    "tagType": "UdtInstance",
+    "typeId": "Batching/DerivedUDTs/Setpoint"
+  },
+  {
+    "name": "Conveyor2WeightScaler",
+    "parameters": {
+      "Description": {
+        "dataType": "String",
+        "value": "Silo 2 Conveyor Weight Scaler"
+      },
+      "EngMin": {
+        "dataType": "Float",
+        "value": 0.0
+      },
+      "EngUnits": {
+        "dataType": "String",
+        "value": ""
+      },
+      "cfgTagPath": {
+        "dataType": "String",
+        "value": "F30:6"
+      }
+    },
+    "tagType": "UdtInstance",
+    "typeId": "Batching/DerivedUDTs/Setpoint"
+  },
+  {
+    "name": "Conveyor3MaxHz",
+    "parameters": {
+      "Description": {
+        "dataType": "String",
+        "value": "Group 1 Common Conveyor Maximum Speed"
+      },
+      "EngMin": {
+        "dataType": "Float",
+        "value": 0.0
+      },
+      "EngUnits": {
+        "dataType": "String",
+        "value": "Hz"
+      },
+      "cfgTagPath": {
+        "dataType": "String",
+        "value": "F30:13"
+      }
+    },
+    "tagType": "UdtInstance",
+    "typeId": "Batching/DerivedUDTs/Setpoint"
+  },
+  {
+    "name": "Conveyor3RunOnTime",
+    "parameters": {
+      "Description": {
+        "dataType": "String",
+        "value": "Group 1 Common Conveyor Run On Time"
+      },
+      "EngMin": {
+        "dataType": "Float",
+        "value": 0.0
+      },
+      "EngUnits": {
+        "dataType": "String",
+        "value": "s"
+      },
+      "cfgTagPath": {
+        "dataType": "String",
+        "value": "F30:18"
+      }
+    },
+    "tagType": "UdtInstance",
+    "typeId": "Batching/DerivedUDTs/Setpoint"
+  },
+  {
+    "name": "Conveyor3Speed",
+    "parameters": {
+      "Description": {
+        "dataType": "String",
+        "value": "Group 1 Common Conveyor Target Speed"
+      },
+      "EngMin": {
+        "dataType": "Float",
+        "value": 0.0
+      },
+      "EngUnits": {
+        "dataType": "String",
+        "value": "Hz"
+      },
+      "cfgTagPath": {
+        "dataType": "String",
+        "value": "F30:12"
+      }
+    },
+    "tagType": "UdtInstance",
+    "typeId": "Batching/DerivedUDTs/Setpoint"
+  },
+  {
+    "name": "TargetMassflow",
+    "parameters": {
+      "Description": {
+        "dataType": "String",
+        "value": "Group 1 Target Massflow"
+      },
+      "EngMin": {
+        "dataType": "Float",
+        "value": 0.0
+      },
+      "EngUnits": {
+        "dataType": "String",
+        "value": "kg/s"
+      },
+      "cfgTagPath": {
+        "dataType": "String",
+        "value": "F30:0"
+      }
+    },
+    "tagType": "UdtInstance",
+    "typeId": "Batching/DerivedUDTs/Setpoint"
+  }
+]

@@ -1,0 +1,18 @@
+{
+  "scope": "G",
+  "version": 1,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "handleMessage.py"
+  ],
+  "attributes": {
+    "lastModificationSignature": "895db1b6029bf6157dd78c08130a5e66c02668b4ded49837e5ea8f502b320712",
+    "lastModification": {
+      "actor": "Prolec",
+      "timestamp": "2026-09-21T19:53:16Z"
+    },
+    "threadType": "Shared",
+    "enabled": true
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "scope": "G",
+  "version": 1,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "style.json"
+  ],
+  "attributes": {
+    "lastModification": {
+      "actor": "allan.vandyke",
+      "timestamp": "2026-04-21T02:05:38Z"
+    },
+    "lastModificationSignature": "929996ffa3b63d86217a016ae4955c61acf04090f01e456d39c9a30f66c5b36c"
+  }
+}

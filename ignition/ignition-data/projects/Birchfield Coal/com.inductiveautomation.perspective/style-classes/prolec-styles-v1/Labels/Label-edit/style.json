@@ -1,0 +1,12 @@
+{
+  "base": {
+    "style": {
+      "backgroundColor": "var(--bg-colour-dropdn-label)",
+      "color": "var(--font-colour-label)",
+      "fontFamily": "var(--font-label)",
+      "fontSize": "var(--font-size-label)",
+      "fontWeight": "normal",
+      "textAlign": "center"
+    }
+  }
+}

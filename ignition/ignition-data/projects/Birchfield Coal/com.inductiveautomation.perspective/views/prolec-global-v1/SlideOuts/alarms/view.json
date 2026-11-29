@@ -1,0 +1,161 @@
+{
+  "custom": {
+    "endDate": "2026-04-23 12:35:27",
+    "startDate": null,
+    "tagName": null
+  },
+  "params": {
+    "tagPath": "[edge]Boiler/Devices/VSD/VSD01"
+  },
+  "propConfig": {
+    "custom.endDate": {
+      "binding": {
+        "config": {
+          "expression": "dateFormat(now(5000),\"YYYY-MM-dd HH:mm:ss\")"
+        },
+        "type": "expr"
+      },
+      "persistent": true
+    },
+    "custom.startDate": {
+      "binding": {
+        "config": {
+          "expression": "dateFormat(dateArithmetic({view.custom.endDate},{/root/Controls/NumericEntryField.props.value}*-1,{/root/Controls/Dropdown.props.value}),\"YYYY-MM-dd HH:mm:ss\")\r\n"
+        },
+        "type": "expr"
+      },
+      "persistent": true
+    },
+    "custom.tagName": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "tagPath": "{view.params.tagPath}"
+          },
+          "tagPath": "{tagPath}.TagName"
+        },
+        "type": "tag"
+      },
+      "persistent": true
+    },
+    "params.tagPath": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 480,
+      "width": 600
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "custom": {
+          "filterEnable": false
+        },
+        "meta": {
+          "name": "AlarmJournalTable"
+        },
+        "position": {
+          "basis": "460px",
+          "grow": 1
+        },
+        "propConfig": {
+          "props.dateRange.historical.endDate": {
+            "binding": {
+              "config": {
+                "bidirectional": true,
+                "path": "view.custom.endDate"
+              },
+              "enabled": false,
+              "type": "property"
+            }
+          },
+          "props.dateRange.historical.startDate": {
+            "binding": {
+              "config": {
+                "bidirectional": true,
+                "path": "view.custom.startDate"
+              },
+              "enabled": false,
+              "type": "property"
+            }
+          },
+          "props.filter.conditions.displayPath": {
+            "binding": {
+              "config": {
+                "expression": "concat(\u0027*\u0027,{view.custom.tagName},\u0027*\u0027)"
+              },
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "columns": {
+            "eventId": {
+              "enabled": false
+            },
+            "label": {
+              "enabled": true
+            },
+            "source": {
+              "enabled": false
+            }
+          },
+          "dateFormat": "DD/MM/YY HH:mm:ss",
+          "dateRange": {
+            "historical": {
+              "endDate": {
+                "$": [
+                  "ts",
+                  0,
+                  1717985554782
+                ],
+                "$ts": 1717981493401
+              },
+              "startDate": {
+                "$": [
+                  "ts",
+                  0,
+                  1717985554782
+                ],
+                "$ts": 1717956293401
+              }
+            },
+            "realtime": {
+              "interval": 30,
+              "unit": "minutes"
+            }
+          },
+          "filter": {
+            "conditions": {},
+            "priorities": {
+              "diagnostic": true
+            }
+          },
+          "name": "EdgeJournal",
+          "refreshRate": 10000,
+          "toolbar": {
+            "enableConfiguration": false,
+            "enableFilter": false,
+            "enableFilterResults": false,
+            "enablePreFilters": false,
+            "toggleableFilter": false
+          }
+        },
+        "type": "ia.display.alarmjournaltable"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column"
+    },
+    "type": "ia.container.flex"
+  }
+}

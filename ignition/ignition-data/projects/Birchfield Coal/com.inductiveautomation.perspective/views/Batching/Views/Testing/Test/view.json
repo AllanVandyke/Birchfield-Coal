@@ -1,0 +1,2411 @@
+{
+  "custom": {
+    "KeyValue": [
+      {
+        "ACTUAL-PAYLOAD-WEIGHT": {
+          "Alarming": {
+            "CriticalAlarm": false,
+            "LowAlarm": false,
+            "UnacknowledgedAlarm": false,
+            "WarningAlarm": false
+          },
+          "Config": {
+            "EngMax": 0,
+            "EngMin": 0,
+            "HighDelay": 0,
+            "HighEnable": false,
+            "HighHighDelay": 0,
+            "HighHighEnable": false,
+            "HighHighValue": 0,
+            "HighValue": 0,
+            "LowDelay": 0,
+            "LowEnable": false,
+            "LowLowDelay": 0,
+            "LowLowEnable": false,
+            "LowLowValue": 0,
+            "LowValue": 0,
+            "Offset": null,
+            "RawMax": 0,
+            "RawMin": 0
+          },
+          "Eng": 0,
+          "Faulted": false,
+          "HighAlarm": false,
+          "HighHighAlarm": false,
+          "LowAlarm": false,
+          "LowLowAlarm": false,
+          "Raw": 0,
+          "Reset": false,
+          "Setpoint": 0,
+          "_EngMax": 10000,
+          "_EngMin": 0,
+          "_EngUnits": "Kg",
+          "_Meta": {
+            "_Description": "Actual Payload Weight",
+            "_Role": "Prolec_Ignition_Boiler_Operator",
+            "_ignTagPath": "Batching/Recipes/BlendsRDC/Ablaze/ACTUAL-PAYLOAD-WEIGHT/_Meta",
+            "_plcTagPath": "",
+            "regNum": null
+          }
+        },
+        "BLEND": "Blend 01",
+        "CUSTOMER": "Ablaze",
+        "MANMODE": null,
+        "PAUSE": null,
+        "PAYLOAD-ENTRY-WEIGHT": {
+          "_Description": null,
+          "_EngMax": 10000,
+          "_EngMin": 0,
+          "_EngUnits": "Kg",
+          "_Role": "Authenticated/Roles/Prolec_Ignition_Boiler_Operator",
+          "_ignTagPath": "Batching/Recipes/BlendsRDC/Ablaze/PAYLOAD-ENTRY-WEIGHT",
+          "_plcTagPath": null,
+          "value": 0
+        },
+        "PAYLOAD-TIME-REMAINING": 10,
+        "PROCESSRUNNING": false,
+        "PRODUCT-1": "Giles Peas",
+        "PRODUCT-1-PERCENT": "60",
+        "PRODUCT-2": "Strongman Peas",
+        "PRODUCT-2-PERCENT": "40",
+        "RecipeObject": {
+          "BLEND": "Blend 01",
+          "CUSTOMER": "Ablaze",
+          "PRODUCT-1": "Giles Peas",
+          "PRODUCT-1-PERCENT": "60",
+          "PRODUCT-2": "Strongman Peas",
+          "PRODUCT-2-PERCENT": "40"
+        },
+        "START": null,
+        "VISIBILITY": false
+      },
+      {
+        "ACTUAL-PAYLOAD-WEIGHT": {
+          "Alarming": {
+            "CriticalAlarm": false,
+            "LowAlarm": false,
+            "UnacknowledgedAlarm": false,
+            "WarningAlarm": false
+          },
+          "Config": {
+            "EngMax": 0,
+            "EngMin": 0,
+            "HighDelay": 0,
+            "HighEnable": false,
+            "HighHighDelay": 0,
+            "HighHighEnable": false,
+            "HighHighValue": 0,
+            "HighValue": 0,
+            "LowDelay": 0,
+            "LowEnable": false,
+            "LowLowDelay": 0,
+            "LowLowEnable": false,
+            "LowLowValue": 0,
+            "LowValue": 0,
+            "Offset": null,
+            "RawMax": 0,
+            "RawMin": 0
+          },
+          "Eng": 0,
+          "Faulted": false,
+          "HighAlarm": false,
+          "HighHighAlarm": false,
+          "LowAlarm": false,
+          "LowLowAlarm": false,
+          "Raw": 0,
+          "Reset": false,
+          "Setpoint": 0,
+          "_EngMax": 10000,
+          "_EngMin": 0,
+          "_EngUnits": "Kg",
+          "_Meta": {
+            "_Description": "Actual Payload Weight",
+            "_Role": "Prolec_Ignition_Boiler_Operator",
+            "_ignTagPath": "Batching/Recipes/BlendsRDC/Alliance Pukeuri/ACTUAL-PAYLOAD-WEIGHT/_Meta",
+            "_plcTagPath": "",
+            "regNum": null
+          }
+        },
+        "BLEND": "Blend 32",
+        "CUSTOMER": "Alliance Pukeuri",
+        "MANMODE": null,
+        "PAUSE": null,
+        "PAYLOAD-ENTRY-WEIGHT": {
+          "_Description": null,
+          "_EngMax": 10000,
+          "_EngMin": 0,
+          "_EngUnits": "Kg",
+          "_Role": "Authenticated/Roles/Prolec_Ignition_Boiler_Operator",
+          "_ignTagPath": "Batching/Recipes/BlendsRDC/Alliance Pukeuri/PAYLOAD-ENTRY-WEIGHT",
+          "_plcTagPath": null,
+          "value": 0
+        },
+        "PAYLOAD-TIME-REMAINING": 10,
+        "PROCESSRUNNING": false,
+        "PRODUCT-1": "Strongman Chip",
+        "PRODUCT-1-PERCENT": "50",
+        "PRODUCT-2": "Giles Chip",
+        "PRODUCT-2-PERCENT": "50",
+        "RecipeObject": {
+          "BLEND": "Blend 32",
+          "CUSTOMER": "Alliance Pukeuri",
+          "PRODUCT-1": "Strongman Chip",
+          "PRODUCT-1-PERCENT": "50",
+          "PRODUCT-2": "Giles Chip",
+          "PRODUCT-2-PERCENT": "50"
+        },
+        "START": null,
+        "VISIBILITY": false
+      },
+      {
+        "ACTUAL-PAYLOAD-WEIGHT": {
+          "Alarming": {
+            "CriticalAlarm": false,
+            "LowAlarm": false,
+            "UnacknowledgedAlarm": false,
+            "WarningAlarm": false
+          },
+          "Config": {
+            "EngMax": 0,
+            "EngMin": 0,
+            "HighDelay": 0,
+            "HighEnable": false,
+            "HighHighDelay": 0,
+            "HighHighEnable": false,
+            "HighHighValue": 0,
+            "HighValue": 0,
+            "LowDelay": 0,
+            "LowEnable": false,
+            "LowLowDelay": 0,
+            "LowLowEnable": false,
+            "LowLowValue": 0,
+            "LowValue": 0,
+            "Offset": null,
+            "RawMax": 0,
+            "RawMin": 0
+          },
+          "Eng": 0,
+          "Faulted": false,
+          "HighAlarm": false,
+          "HighHighAlarm": false,
+          "LowAlarm": false,
+          "LowLowAlarm": false,
+          "Raw": 0,
+          "Reset": false,
+          "Setpoint": 0,
+          "_EngMax": 10000,
+          "_EngMin": 0,
+          "_EngUnits": "Kg",
+          "_Meta": {
+            "_Description": "Actual Payload Weight",
+            "_Role": "Prolec_Ignition_Boiler_Operator",
+            "_ignTagPath": "Batching/Recipes/BlendsRDC/BRM Development SFF/ACTUAL-PAYLOAD-WEIGHT/_Meta",
+            "_plcTagPath": "",
+            "regNum": null
+          }
+        },
+        "BLEND": "Blend 02",
+        "CUSTOMER": "BRM Developments SFF",
+        "MANMODE": null,
+        "PAUSE": null,
+        "PAYLOAD-ENTRY-WEIGHT": {
+          "_Description": null,
+          "_EngMax": 10000,
+          "_EngMin": 0,
+          "_EngUnits": "Kg",
+          "_Role": "Authenticated/Roles/Prolec_Ignition_Boiler_Operator",
+          "_ignTagPath": "Batching/Recipes/BlendsRDC/BRM Development SFF/PAYLOAD-ENTRY-WEIGHT",
+          "_plcTagPath": null,
+          "value": 0
+        },
+        "PAYLOAD-TIME-REMAINING": 10,
+        "PROCESSRUNNING": false,
+        "PRODUCT-1": "Giles Peas",
+        "PRODUCT-1-PERCENT": "70",
+        "PRODUCT-2": "Strongman Peas",
+        "PRODUCT-2-PERCENT": "30",
+        "RecipeObject": {
+          "BLEND": "Blend 02",
+          "CUSTOMER": "BRM Developments SFF",
+          "PRODUCT-1": "Giles Peas",
+          "PRODUCT-1-PERCENT": "70",
+          "PRODUCT-2": "Strongman Peas",
+          "PRODUCT-2-PERCENT": "30"
+        },
+        "START": null,
+        "VISIBILITY": false
+      },
+      {
+        "ACTUAL-PAYLOAD-WEIGHT": {
+          "Alarming": {
+            "CriticalAlarm": false,
+            "LowAlarm": false,
+            "UnacknowledgedAlarm": false,
+            "WarningAlarm": false
+          },
+          "Config": {
+            "EngMax": 0,
+            "EngMin": 0,
+            "HighDelay": 0,
+            "HighEnable": false,
+            "HighHighDelay": 0,
+            "HighHighEnable": false,
+            "HighHighValue": 0,
+            "HighValue": 0,
+            "LowDelay": 0,
+            "LowEnable": false,
+            "LowLowDelay": 0,
+            "LowLowEnable": false,
+            "LowLowValue": 0,
+            "LowValue": 0,
+            "Offset": null,
+            "RawMax": 0,
+            "RawMin": 0
+          },
+          "Eng": 0,
+          "Faulted": false,
+          "HighAlarm": false,
+          "HighHighAlarm": false,
+          "LowAlarm": false,
+          "LowLowAlarm": false,
+          "Raw": 0,
+          "Reset": false,
+          "Setpoint": 0,
+          "_EngMax": 10000,
+          "_EngMin": 0,
+          "_EngUnits": "Kg",
+          "_Meta": {
+            "_Description": "Actual Payload Weight",
+            "_Role": "Prolec_Ignition_Boiler_Operator",
+            "_ignTagPath": "Batching/Recipes/BlendsRDC/Canterbury Woolscours/ACTUAL-PAYLOAD-WEIGHT/_Meta",
+            "_plcTagPath": "",
+            "regNum": null
+          }
+        },
+        "BLEND": "Blend 11",
+        "CUSTOMER": "Canterbury Woolscours",
+        "MANMODE": null,
+        "PAUSE": null,
+        "PAYLOAD-ENTRY-WEIGHT": {
+          "_Description": null,
+          "_EngMax": 10000,
+          "_EngMin": 0,
+          "_EngUnits": "Kg",
+          "_Role": "Authenticated/Roles/Prolec_Ignition_Boiler_Operator",
+          "_ignTagPath": "Batching/Recipes/BlendsRDC/Canterbury Woolscours/PAYLOAD-ENTRY-WEIGHT",
+          "_plcTagPath": null,
+          "value": 0
+        },
+        "PAYLOAD-TIME-REMAINING": 10,
+        "PROCESSRUNNING": false,
+        "PRODUCT-1": "Strongman Peas",
+        "PRODUCT-1-PERCENT": "75",
+        "PRODUCT-2": "Giles Peas",
+        "PRODUCT-2-PERCENT": "25",
+        "RecipeObject": {
+          "BLEND": "Blend 11",
+          "CUSTOMER": "Canterbury Woolscours",
+          "PRODUCT-1": "Strongman Peas",
+          "PRODUCT-1-PERCENT": "75",
+          "PRODUCT-2": "Giles Peas",
+          "PRODUCT-2-PERCENT": "25"
+        },
+        "START": null,
+        "VISIBILITY": false
+      },
+      {
+        "ACTUAL-PAYLOAD-WEIGHT": {
+          "Alarming": {
+            "CriticalAlarm": false,
+            "LowAlarm": false,
+            "UnacknowledgedAlarm": false,
+            "WarningAlarm": false
+          },
+          "Config": {
+            "EngMax": 0,
+            "EngMin": 0,
+            "HighDelay": 0,
+            "HighEnable": false,
+            "HighHighDelay": 0,
+            "HighHighEnable": false,
+            "HighHighValue": 0,
+            "HighValue": 0,
+            "LowDelay": 0,
+            "LowEnable": false,
+            "LowLowDelay": 0,
+            "LowLowEnable": false,
+            "LowLowValue": 0,
+            "LowValue": 0,
+            "Offset": null,
+            "RawMax": 0,
+            "RawMin": 0
+          },
+          "Eng": 0,
+          "Faulted": false,
+          "HighAlarm": false,
+          "HighHighAlarm": false,
+          "LowAlarm": false,
+          "LowLowAlarm": false,
+          "Raw": 0,
+          "Reset": false,
+          "Setpoint": 0,
+          "_EngMax": 10000,
+          "_EngMin": 0,
+          "_EngUnits": "Kg",
+          "_Meta": {
+            "_Description": "Actual Payload Weight",
+            "_Role": "Prolec_Ignition_Boiler_Operator",
+            "_ignTagPath": "Batching/Recipes/BlendsRDC/Coal Power (winter blend)/ACTUAL-PAYLOAD-WEIGHT/_Meta",
+            "_plcTagPath": "",
+            "regNum": null
+          }
+        },
+        "BLEND": "Blend 32",
+        "CUSTOMER": "Coal Power (winter blend)",
+        "MANMODE": null,
+        "PAUSE": null,
+        "PAYLOAD-ENTRY-WEIGHT": {
+          "_Description": null,
+          "_EngMax": 10000,
+          "_EngMin": 0,
+          "_EngUnits": "Kg",
+          "_Role": "Authenticated/Roles/Prolec_Ignition_Boiler_Operator",
+          "_ignTagPath": "Batching/Recipes/BlendsRDC/Coal Power (winter blend)/PAYLOAD-ENTRY-WEIGHT",
+          "_plcTagPath": null,
+          "value": 0
+        },
+        "PAYLOAD-TIME-REMAINING": 10,
+        "PROCESSRUNNING": false,
+        "PRODUCT-1": "Strongman Chip",
+        "PRODUCT-1-PERCENT": "50",
+        "PRODUCT-2": "Giles Chip",
+        "PRODUCT-2-PERCENT": "50",
+        "RecipeObject": {
+          "BLEND": "Blend 32",
+          "CUSTOMER": "Coal Power (winter blend)",
+          "PRODUCT-1": "Strongman Chip",
+          "PRODUCT-1-PERCENT": "50",
+          "PRODUCT-2": "Giles Chip",
+          "PRODUCT-2-PERCENT": "50"
+        },
+        "START": null,
+        "VISIBILITY": false
+      },
+      {
+        "ACTUAL-PAYLOAD-WEIGHT": {
+          "Alarming": {
+            "CriticalAlarm": false,
+            "LowAlarm": false,
+            "UnacknowledgedAlarm": false,
+            "WarningAlarm": false
+          },
+          "Config": {
+            "EngMax": 0,
+            "EngMin": 0,
+            "HighDelay": 0,
+            "HighEnable": false,
+            "HighHighDelay": 0,
+            "HighHighEnable": false,
+            "HighHighValue": 0,
+            "HighValue": 0,
+            "LowDelay": 0,
+            "LowEnable": false,
+            "LowLowDelay": 0,
+            "LowLowEnable": false,
+            "LowLowValue": 0,
+            "LowValue": 0,
+            "Offset": null,
+            "RawMax": 0,
+            "RawMin": 0
+          },
+          "Eng": 0,
+          "Faulted": false,
+          "HighAlarm": false,
+          "HighHighAlarm": false,
+          "LowAlarm": false,
+          "LowLowAlarm": false,
+          "Raw": 0,
+          "Reset": false,
+          "Setpoint": 0,
+          "_EngMax": 10000,
+          "_EngMin": 0,
+          "_EngUnits": "Kg",
+          "_Meta": {
+            "_Description": "Actual Payload Weight",
+            "_Role": "Prolec_Ignition_Boiler_Operator",
+            "_ignTagPath": "Batching/Recipes/BlendsRDC/DOMESTIC/ACTUAL-PAYLOAD-WEIGHT/_Meta",
+            "_plcTagPath": "",
+            "regNum": null
+          }
+        },
+        "BLEND": "Blend 03",
+        "CUSTOMER": "DOMESTIC",
+        "MANMODE": null,
+        "PAUSE": null,
+        "PAYLOAD-ENTRY-WEIGHT": {
+          "_Description": null,
+          "_EngMax": 10000,
+          "_EngMin": 0,
+          "_EngUnits": "Kg",
+          "_Role": "Authenticated/Roles/Prolec_Ignition_Boiler_Operator",
+          "_ignTagPath": "Batching/Recipes/BlendsRDC/DOMESTIC/PAYLOAD-ENTRY-WEIGHT",
+          "_plcTagPath": null,
+          "value": 0
+        },
+        "PAYLOAD-TIME-REMAINING": 10,
+        "PROCESSRUNNING": false,
+        "PRODUCT-1": "Giles Nuts",
+        "PRODUCT-1-PERCENT": "50",
+        "PRODUCT-2": "Strongman Nuts",
+        "PRODUCT-2-PERCENT": "50",
+        "RecipeObject": {
+          "BLEND": "Blend 03",
+          "CUSTOMER": "DOMESTIC",
+          "PRODUCT-1": "Giles Nuts",
+          "PRODUCT-1-PERCENT": "50",
+          "PRODUCT-2": "Strongman Nuts",
+          "PRODUCT-2-PERCENT": "50"
+        },
+        "START": null,
+        "VISIBILITY": false
+      },
+      {
+        "ACTUAL-PAYLOAD-WEIGHT": {
+          "Alarming": {
+            "CriticalAlarm": false,
+            "LowAlarm": false,
+            "UnacknowledgedAlarm": false,
+            "WarningAlarm": false
+          },
+          "Config": {
+            "EngMax": 0,
+            "EngMin": 0,
+            "HighDelay": 0,
+            "HighEnable": false,
+            "HighHighDelay": 0,
+            "HighHighEnable": false,
+            "HighHighValue": 0,
+            "HighValue": 0,
+            "LowDelay": 0,
+            "LowEnable": false,
+            "LowLowDelay": 0,
+            "LowLowEnable": false,
+            "LowLowValue": 0,
+            "LowValue": 0,
+            "Offset": null,
+            "RawMax": 0,
+            "RawMin": 0
+          },
+          "Eng": 0,
+          "Faulted": false,
+          "HighAlarm": false,
+          "HighHighAlarm": false,
+          "LowAlarm": false,
+          "LowLowAlarm": false,
+          "Raw": 0,
+          "Reset": false,
+          "Setpoint": 0,
+          "_EngMax": 10000,
+          "_EngMin": 0,
+          "_EngUnits": "Kg",
+          "_Meta": {
+            "_Description": "Actual Payload Weight",
+            "_Role": "Prolec_Ignition_Boiler_Operator",
+            "_ignTagPath": "Batching/Recipes/BlendsRDC/Dominion Salt/ACTUAL-PAYLOAD-WEIGHT/_Meta",
+            "_plcTagPath": "",
+            "regNum": null
+          }
+        },
+        "BLEND": "Blend 32",
+        "CUSTOMER": "Dominion Salt",
+        "MANMODE": null,
+        "PAUSE": null,
+        "PAYLOAD-ENTRY-WEIGHT": {
+          "_Description": null,
+          "_EngMax": 10000,
+          "_EngMin": 0,
+          "_EngUnits": "Kg",
+          "_Role": "Authenticated/Roles/Prolec_Ignition_Boiler_Operator",
+          "_ignTagPath": "Batching/Recipes/BlendsRDC/Dominion Salt/PAYLOAD-ENTRY-WEIGHT",
+          "_plcTagPath": null,
+          "value": 0
+        },
+        "PAYLOAD-TIME-REMAINING": 10,
+        "PROCESSRUNNING": false,
+        "PRODUCT-1": "Strongman Chip",
+        "PRODUCT-1-PERCENT": "50",
+        "PRODUCT-2": "Giles Chip",
+        "PRODUCT-2-PERCENT": "50",
+        "RecipeObject": {
+          "BLEND": "Blend 32",
+          "CUSTOMER": "Dominion Salt",
+          "PRODUCT-1": "Strongman Chip",
+          "PRODUCT-1-PERCENT": "50",
+          "PRODUCT-2": "Giles Chip",
+          "PRODUCT-2-PERCENT": "50"
+        },
+        "START": null,
+        "VISIBILITY": false
+      },
+      {
+        "ACTUAL-PAYLOAD-WEIGHT": {
+          "Alarming": {
+            "CriticalAlarm": false,
+            "LowAlarm": false,
+            "UnacknowledgedAlarm": false,
+            "WarningAlarm": false
+          },
+          "Config": {
+            "EngMax": 0,
+            "EngMin": 0,
+            "HighDelay": 0,
+            "HighEnable": false,
+            "HighHighDelay": 0,
+            "HighHighEnable": false,
+            "HighHighValue": 0,
+            "HighValue": 0,
+            "LowDelay": 0,
+            "LowEnable": false,
+            "LowLowDelay": 0,
+            "LowLowEnable": false,
+            "LowLowValue": 0,
+            "LowValue": 0,
+            "Offset": null,
+            "RawMax": 0,
+            "RawMin": 0
+          },
+          "Eng": 0,
+          "Faulted": false,
+          "HighAlarm": false,
+          "HighHighAlarm": false,
+          "LowAlarm": false,
+          "LowLowAlarm": false,
+          "Raw": 0,
+          "Reset": false,
+          "Setpoint": 0,
+          "_EngMax": 10000,
+          "_EngMin": 0,
+          "_EngUnits": "Kg",
+          "_Meta": {
+            "_Description": "Actual Payload Weight",
+            "_Role": "Prolec_Ignition_Boiler_Operator",
+            "_ignTagPath": "Batching/Recipes/BlendsRDC/Generic Customer/ACTUAL-PAYLOAD-WEIGHT/_Meta",
+            "_plcTagPath": "",
+            "regNum": null
+          }
+        },
+        "BLEND": "Blend 52",
+        "CUSTOMER": "Generic Customer",
+        "MANMODE": null,
+        "PAUSE": null,
+        "PAYLOAD-ENTRY-WEIGHT": {
+          "_Description": null,
+          "_EngMax": 10000,
+          "_EngMin": 0,
+          "_EngUnits": "Kg",
+          "_Role": "Authenticated/Roles/Prolec_Ignition_Boiler_Operator",
+          "_ignTagPath": "Batching/Recipes/BlendsRDC/Generic Customer/PAYLOAD-ENTRY-WEIGHT",
+          "_plcTagPath": null,
+          "value": 0
+        },
+        "PAYLOAD-TIME-REMAINING": 10,
+        "PROCESSRUNNING": false,
+        "PRODUCT-1": "Giles Chip",
+        "PRODUCT-1-PERCENT": "70",
+        "PRODUCT-2": "Strongman Chip",
+        "PRODUCT-2-PERCENT": "30",
+        "RecipeObject": {
+          "BLEND": "Blend 52",
+          "CUSTOMER": "Generic Customer",
+          "PRODUCT-1": "Giles Chip",
+          "PRODUCT-1-PERCENT": "70",
+          "PRODUCT-2": "Strongman Chip",
+          "PRODUCT-2-PERCENT": "30"
+        },
+        "START": null,
+        "VISIBILITY": false
+      },
+      {
+        "ACTUAL-PAYLOAD-WEIGHT": {
+          "Alarming": {
+            "CriticalAlarm": false,
+            "LowAlarm": false,
+            "UnacknowledgedAlarm": false,
+            "WarningAlarm": false
+          },
+          "Config": {
+            "EngMax": 0,
+            "EngMin": 0,
+            "HighDelay": 0,
+            "HighEnable": false,
+            "HighHighDelay": 0,
+            "HighHighEnable": false,
+            "HighHighValue": 0,
+            "HighValue": 0,
+            "LowDelay": 0,
+            "LowEnable": false,
+            "LowLowDelay": 0,
+            "LowLowEnable": false,
+            "LowLowValue": 0,
+            "LowValue": 0,
+            "Offset": null,
+            "RawMax": 0,
+            "RawMin": 0
+          },
+          "Eng": 0,
+          "Faulted": false,
+          "HighAlarm": false,
+          "HighHighAlarm": false,
+          "LowAlarm": false,
+          "LowLowAlarm": false,
+          "Raw": 0,
+          "Reset": false,
+          "Setpoint": 0,
+          "_EngMax": 10000,
+          "_EngMin": 0,
+          "_EngUnits": "Kg",
+          "_Meta": {
+            "_Description": "Actual Payload Weight",
+            "_Role": "Prolec_Ignition_Boiler_Operator",
+            "_ignTagPath": "Batching/Recipes/BlendsRDC/Gladfield Malt/ACTUAL-PAYLOAD-WEIGHT/_Meta",
+            "_plcTagPath": "",
+            "regNum": null
+          }
+        },
+        "BLEND": "Blend 05",
+        "CUSTOMER": "Gladfield Malt",
+        "MANMODE": null,
+        "PAUSE": null,
+        "PAYLOAD-ENTRY-WEIGHT": {
+          "_Description": null,
+          "_EngMax": 10000,
+          "_EngMin": 0,
+          "_EngUnits": "Kg",
+          "_Role": "Authenticated/Roles/Prolec_Ignition_Boiler_Operator",
+          "_ignTagPath": "Batching/Recipes/BlendsRDC/Gladfield Malt/PAYLOAD-ENTRY-WEIGHT",
+          "_plcTagPath": null,
+          "value": 0
+        },
+        "PAYLOAD-TIME-REMAINING": 10,
+        "PROCESSRUNNING": false,
+        "PRODUCT-1": "Giles Chip",
+        "PRODUCT-1-PERCENT": "60",
+        "PRODUCT-2": "Strongman Chip",
+        "PRODUCT-2-PERCENT": "40",
+        "RecipeObject": {
+          "BLEND": "Blend 05",
+          "CUSTOMER": "Gladfield Malt",
+          "PRODUCT-1": "Giles Chip",
+          "PRODUCT-1-PERCENT": "60",
+          "PRODUCT-2": "Strongman Chip",
+          "PRODUCT-2-PERCENT": "40"
+        },
+        "START": null,
+        "VISIBILITY": false
+      },
+      {
+        "ACTUAL-PAYLOAD-WEIGHT": {
+          "Alarming": {
+            "CriticalAlarm": false,
+            "LowAlarm": false,
+            "UnacknowledgedAlarm": false,
+            "WarningAlarm": false
+          },
+          "Config": {
+            "EngMax": 0,
+            "EngMin": 0,
+            "HighDelay": 0,
+            "HighEnable": false,
+            "HighHighDelay": 0,
+            "HighHighEnable": false,
+            "HighHighValue": 0,
+            "HighValue": 0,
+            "LowDelay": 0,
+            "LowEnable": false,
+            "LowLowDelay": 0,
+            "LowLowEnable": false,
+            "LowLowValue": 0,
+            "LowValue": 0,
+            "Offset": null,
+            "RawMax": 0,
+            "RawMin": 0
+          },
+          "Eng": 0,
+          "Faulted": false,
+          "HighAlarm": false,
+          "HighHighAlarm": false,
+          "LowAlarm": false,
+          "LowLowAlarm": false,
+          "Raw": 0,
+          "Reset": false,
+          "Setpoint": 0,
+          "_EngMax": 10000,
+          "_EngMin": 0,
+          "_EngUnits": "Kg",
+          "_Meta": {
+            "_Description": "Actual Payload Weight",
+            "_Role": "Prolec_Ignition_Boiler_Operator",
+            "_ignTagPath": "Batching/Recipes/BlendsRDC/Greymouth Hospital/ACTUAL-PAYLOAD-WEIGHT/_Meta",
+            "_plcTagPath": "",
+            "regNum": null
+          }
+        },
+        "BLEND": "Blend 14",
+        "CUSTOMER": "Greymouth Hospital",
+        "MANMODE": null,
+        "PAUSE": null,
+        "PAYLOAD-ENTRY-WEIGHT": {
+          "_Description": null,
+          "_EngMax": 10000,
+          "_EngMin": 0,
+          "_EngUnits": "Kg",
+          "_Role": "Authenticated/Roles/Prolec_Ignition_Boiler_Operator",
+          "_ignTagPath": "Batching/Recipes/BlendsRDC/Greymouth Hospital/PAYLOAD-ENTRY-WEIGHT",
+          "_plcTagPath": null,
+          "value": 0
+        },
+        "PAYLOAD-TIME-REMAINING": 10,
+        "PROCESSRUNNING": false,
+        "PRODUCT-1": "Strongman Peas",
+        "PRODUCT-1-PERCENT": "50",
+        "PRODUCT-2": "Giles Peas",
+        "PRODUCT-2-PERCENT": "50",
+        "RecipeObject": {
+          "BLEND": "Blend 14",
+          "CUSTOMER": "Greymouth Hospital",
+          "PRODUCT-1": "Strongman Peas",
+          "PRODUCT-1-PERCENT": "50",
+          "PRODUCT-2": "Giles Peas",
+          "PRODUCT-2-PERCENT": "50"
+        },
+        "START": null,
+        "VISIBILITY": false
+      },
+      {
+        "ACTUAL-PAYLOAD-WEIGHT": {
+          "Alarming": {
+            "CriticalAlarm": false,
+            "LowAlarm": false,
+            "UnacknowledgedAlarm": false,
+            "WarningAlarm": false
+          },
+          "Config": {
+            "EngMax": 0,
+            "EngMin": 0,
+            "HighDelay": 0,
+            "HighEnable": false,
+            "HighHighDelay": 0,
+            "HighHighEnable": false,
+            "HighHighValue": 0,
+            "HighValue": 0,
+            "LowDelay": 0,
+            "LowEnable": false,
+            "LowLowDelay": 0,
+            "LowLowEnable": false,
+            "LowLowValue": 0,
+            "LowValue": 0,
+            "Offset": null,
+            "RawMax": 0,
+            "RawMin": 0
+          },
+          "Eng": 0,
+          "Faulted": false,
+          "HighAlarm": false,
+          "HighHighAlarm": false,
+          "LowAlarm": false,
+          "LowLowAlarm": false,
+          "Raw": 0,
+          "Reset": false,
+          "Setpoint": 0,
+          "_EngMax": 10000,
+          "_EngMin": 0,
+          "_EngUnits": "Kg",
+          "_Meta": {
+            "_Description": "Actual Payload Weight",
+            "_Role": "Prolec_Ignition_Boiler_Operator",
+            "_ignTagPath": "Batching/Recipes/BlendsRDC/IPL John Thompson/ACTUAL-PAYLOAD-WEIGHT/_Meta",
+            "_plcTagPath": "",
+            "regNum": null
+          }
+        },
+        "BLEND": "Blend 06",
+        "CUSTOMER": "I.P.L John Thompson",
+        "MANMODE": null,
+        "PAUSE": null,
+        "PAYLOAD-ENTRY-WEIGHT": {
+          "_Description": null,
+          "_EngMax": 10000,
+          "_EngMin": 0,
+          "_EngUnits": "Kg",
+          "_Role": "Authenticated/Roles/Prolec_Ignition_Boiler_Operator",
+          "_ignTagPath": "Batching/Recipes/BlendsRDC/IPL John Thompson/PAYLOAD-ENTRY-WEIGHT",
+          "_plcTagPath": null,
+          "value": 0
+        },
+        "PAYLOAD-TIME-REMAINING": 10,
+        "PROCESSRUNNING": false,
+        "PRODUCT-1": "WMG",
+        "PRODUCT-1-PERCENT": "70",
+        "PRODUCT-2": "Strongman Peas",
+        "PRODUCT-2-PERCENT": "30",
+        "RecipeObject": {
+          "BLEND": "Blend 06",
+          "CUSTOMER": "I.P.L John Thompson",
+          "PRODUCT-1": "WMG",
+          "PRODUCT-1-PERCENT": "70",
+          "PRODUCT-2": "Strongman Peas",
+          "PRODUCT-2-PERCENT": "30"
+        },
+        "START": null,
+        "VISIBILITY": false
+      },
+      {
+        "ACTUAL-PAYLOAD-WEIGHT": {
+          "Alarming": {
+            "CriticalAlarm": false,
+            "LowAlarm": false,
+            "UnacknowledgedAlarm": false,
+            "WarningAlarm": false
+          },
+          "Config": {
+            "EngMax": 0,
+            "EngMin": 0,
+            "HighDelay": 0,
+            "HighEnable": false,
+            "HighHighDelay": 0,
+            "HighHighEnable": false,
+            "HighHighValue": 0,
+            "HighValue": 0,
+            "LowDelay": 0,
+            "LowEnable": false,
+            "LowLowDelay": 0,
+            "LowLowEnable": false,
+            "LowLowValue": 0,
+            "LowValue": 0,
+            "Offset": null,
+            "RawMax": 0,
+            "RawMin": 0
+          },
+          "Eng": 0,
+          "Faulted": false,
+          "HighAlarm": false,
+          "HighHighAlarm": false,
+          "LowAlarm": false,
+          "LowLowAlarm": false,
+          "Raw": 0,
+          "Reset": false,
+          "Setpoint": 0,
+          "_EngMax": 10000,
+          "_EngMin": 0,
+          "_EngUnits": "Kg",
+          "_Meta": {
+            "_Description": "Actual Payload Weight",
+            "_Role": "Prolec_Ignition_Boiler_Operator",
+            "_ignTagPath": "Batching/Recipes/BlendsRDC/IPL Vekos/ACTUAL-PAYLOAD-WEIGHT/_Meta",
+            "_plcTagPath": "",
+            "regNum": null
+          }
+        },
+        "BLEND": "Blend 14",
+        "CUSTOMER": "I.P.L Vekos",
+        "MANMODE": null,
+        "PAUSE": null,
+        "PAYLOAD-ENTRY-WEIGHT": {
+          "_Description": null,
+          "_EngMax": 10000,
+          "_EngMin": 0,
+          "_EngUnits": "Kg",
+          "_Role": "Authenticated/Roles/Prolec_Ignition_Boiler_Operator",
+          "_ignTagPath": "Batching/Recipes/BlendsRDC/IPL Vekos/PAYLOAD-ENTRY-WEIGHT",
+          "_plcTagPath": null,
+          "value": 0
+        },
+        "PAYLOAD-TIME-REMAINING": 10,
+        "PROCESSRUNNING": false,
+        "PRODUCT-1": "Strongman Peas",
+        "PRODUCT-1-PERCENT": "50",
+        "PRODUCT-2": "Giles Peas",
+        "PRODUCT-2-PERCENT": "50",
+        "RecipeObject": {
+          "BLEND": "Blend 14",
+          "CUSTOMER": "I.P.L Vekos",
+          "PRODUCT-1": "Strongman Peas",
+          "PRODUCT-1-PERCENT": "50",
+          "PRODUCT-2": "Giles Peas",
+          "PRODUCT-2-PERCENT": "50"
+        },
+        "START": null,
+        "VISIBILITY": false
+      },
+      {
+        "ACTUAL-PAYLOAD-WEIGHT": {
+          "Alarming": {
+            "CriticalAlarm": false,
+            "LowAlarm": false,
+            "UnacknowledgedAlarm": false,
+            "WarningAlarm": false
+          },
+          "Config": {
+            "EngMax": 0,
+            "EngMin": 0,
+            "HighDelay": 0,
+            "HighEnable": false,
+            "HighHighDelay": 0,
+            "HighHighEnable": false,
+            "HighHighValue": 0,
+            "HighValue": 0,
+            "LowDelay": 0,
+            "LowEnable": false,
+            "LowLowDelay": 0,
+            "LowLowEnable": false,
+            "LowLowValue": 0,
+            "LowValue": 0,
+            "Offset": null,
+            "RawMax": 0,
+            "RawMin": 0
+          },
+          "Eng": 0,
+          "Faulted": false,
+          "HighAlarm": false,
+          "HighHighAlarm": false,
+          "LowAlarm": false,
+          "LowLowAlarm": false,
+          "Raw": 0,
+          "Reset": false,
+          "Setpoint": 0,
+          "_EngMax": 10000,
+          "_EngMin": 0,
+          "_EngUnits": "Kg",
+          "_Meta": {
+            "_Description": "Actual Payload Weight",
+            "_Role": "Prolec_Ignition_Boiler_Operator",
+            "_ignTagPath": "Batching/Recipes/BlendsRDC/Marshalls Bunker/ACTUAL-PAYLOAD-WEIGHT/_Meta",
+            "_plcTagPath": "",
+            "regNum": null
+          }
+        },
+        "BLEND": "Blend 31",
+        "CUSTOMER": "Marshalls Bunker",
+        "MANMODE": null,
+        "PAUSE": null,
+        "PAYLOAD-ENTRY-WEIGHT": {
+          "_Description": null,
+          "_EngMax": 10000,
+          "_EngMin": 0,
+          "_EngUnits": "Kg",
+          "_Role": "Authenticated/Roles/Prolec_Ignition_Boiler_Operator",
+          "_ignTagPath": "Batching/Recipes/BlendsRDC/Marshalls Bunker/PAYLOAD-ENTRY-WEIGHT",
+          "_plcTagPath": null,
+          "value": 0
+        },
+        "PAYLOAD-TIME-REMAINING": 10,
+        "PROCESSRUNNING": false,
+        "PRODUCT-1": "Strongman Chip",
+        "PRODUCT-1-PERCENT": "55",
+        "PRODUCT-2": "Giles Chip",
+        "PRODUCT-2-PERCENT": "45",
+        "RecipeObject": {
+          "BLEND": "Blend 31",
+          "CUSTOMER": "Marshalls Bunker",
+          "PRODUCT-1": "Strongman Chip",
+          "PRODUCT-1-PERCENT": "55",
+          "PRODUCT-2": "Giles Chip",
+          "PRODUCT-2-PERCENT": "45"
+        },
+        "START": null,
+        "VISIBILITY": false
+      },
+      {
+        "ACTUAL-PAYLOAD-WEIGHT": {
+          "Alarming": {
+            "CriticalAlarm": false,
+            "LowAlarm": false,
+            "UnacknowledgedAlarm": false,
+            "WarningAlarm": false
+          },
+          "Config": {
+            "EngMax": 0,
+            "EngMin": 0,
+            "HighDelay": 0,
+            "HighEnable": false,
+            "HighHighDelay": 0,
+            "HighHighEnable": false,
+            "HighHighValue": 0,
+            "HighValue": 0,
+            "LowDelay": 0,
+            "LowEnable": false,
+            "LowLowDelay": 0,
+            "LowLowEnable": false,
+            "LowLowValue": 0,
+            "LowValue": 0,
+            "Offset": null,
+            "RawMax": 0,
+            "RawMin": 0
+          },
+          "Eng": 0,
+          "Faulted": false,
+          "HighAlarm": false,
+          "HighHighAlarm": false,
+          "LowAlarm": false,
+          "LowLowAlarm": false,
+          "Raw": 0,
+          "Reset": false,
+          "Setpoint": 0,
+          "_EngMax": 10000,
+          "_EngMin": 0,
+          "_EngUnits": "Kg",
+          "_Meta": {
+            "_Description": "Actual Payload Weight",
+            "_Role": "Prolec_Ignition_Boiler_Operator",
+            "_ignTagPath": "Batching/Recipes/BlendsRDC/McAlpines/ACTUAL-PAYLOAD-WEIGHT/_Meta",
+            "_plcTagPath": "",
+            "regNum": null
+          }
+        },
+        "BLEND": "Blend 14",
+        "CUSTOMER": "McAlpines",
+        "MANMODE": null,
+        "PAUSE": null,
+        "PAYLOAD-ENTRY-WEIGHT": {
+          "_Description": null,
+          "_EngMax": 10000,
+          "_EngMin": 0,
+          "_EngUnits": "Kg",
+          "_Role": "Authenticated/Roles/Prolec_Ignition_Boiler_Operator",
+          "_ignTagPath": "Batching/Recipes/BlendsRDC/McAlpines/PAYLOAD-ENTRY-WEIGHT",
+          "_plcTagPath": null,
+          "value": 0
+        },
+        "PAYLOAD-TIME-REMAINING": 10,
+        "PROCESSRUNNING": false,
+        "PRODUCT-1": "Strongman Peas",
+        "PRODUCT-1-PERCENT": "50",
+        "PRODUCT-2": "Giles Peas",
+        "PRODUCT-2-PERCENT": "50",
+        "RecipeObject": {
+          "BLEND": "Blend 14",
+          "CUSTOMER": "McAlpines",
+          "PRODUCT-1": "Strongman Peas",
+          "PRODUCT-1-PERCENT": "50",
+          "PRODUCT-2": "Giles Peas",
+          "PRODUCT-2-PERCENT": "50"
+        },
+        "START": null,
+        "VISIBILITY": false
+      },
+      {
+        "ACTUAL-PAYLOAD-WEIGHT": {
+          "Alarming": {
+            "CriticalAlarm": false,
+            "LowAlarm": false,
+            "UnacknowledgedAlarm": false,
+            "WarningAlarm": false
+          },
+          "Config": {
+            "EngMax": 0,
+            "EngMin": 0,
+            "HighDelay": 0,
+            "HighEnable": false,
+            "HighHighDelay": 0,
+            "HighHighEnable": false,
+            "HighHighValue": 0,
+            "HighValue": 0,
+            "LowDelay": 0,
+            "LowEnable": false,
+            "LowLowDelay": 0,
+            "LowLowEnable": false,
+            "LowLowValue": 0,
+            "LowValue": 0,
+            "Offset": null,
+            "RawMax": 0,
+            "RawMin": 0
+          },
+          "Eng": 0,
+          "Faulted": false,
+          "HighAlarm": false,
+          "HighHighAlarm": false,
+          "LowAlarm": false,
+          "LowLowAlarm": false,
+          "Raw": 0,
+          "Reset": false,
+          "Setpoint": 0,
+          "_EngMax": 10000,
+          "_EngMin": 0,
+          "_EngUnits": "Kg",
+          "_Meta": {
+            "_Description": "Actual Payload Weight",
+            "_Role": "Prolec_Ignition_Boiler_Operator",
+            "_ignTagPath": "Batching/Recipes/BlendsRDC/Nelson Hospital/ACTUAL-PAYLOAD-WEIGHT/_Meta",
+            "_plcTagPath": "",
+            "regNum": null
+          }
+        },
+        "BLEND": "Blend 52",
+        "CUSTOMER": "Nelson Hospital",
+        "MANMODE": null,
+        "PAUSE": null,
+        "PAYLOAD-ENTRY-WEIGHT": {
+          "_Description": null,
+          "_EngMax": 10000,
+          "_EngMin": 0,
+          "_EngUnits": "Kg",
+          "_Role": "Authenticated/Roles/Prolec_Ignition_Boiler_Operator",
+          "_ignTagPath": "Batching/Recipes/BlendsRDC/Nelson Hospital/PAYLOAD-ENTRY-WEIGHT",
+          "_plcTagPath": null,
+          "value": 0
+        },
+        "PAYLOAD-TIME-REMAINING": 10,
+        "PROCESSRUNNING": false,
+        "PRODUCT-1": "Giles Chip",
+        "PRODUCT-1-PERCENT": "70",
+        "PRODUCT-2": "Strongman Chip",
+        "PRODUCT-2-PERCENT": "30",
+        "RecipeObject": {
+          "BLEND": "Blend 52",
+          "CUSTOMER": "Nelson Hospital",
+          "PRODUCT-1": "Giles Chip",
+          "PRODUCT-1-PERCENT": "70",
+          "PRODUCT-2": "Strongman Chip",
+          "PRODUCT-2-PERCENT": "30"
+        },
+        "START": null,
+        "VISIBILITY": false
+      },
+      {
+        "ACTUAL-PAYLOAD-WEIGHT": {
+          "Alarming": {
+            "CriticalAlarm": false,
+            "LowAlarm": false,
+            "UnacknowledgedAlarm": false,
+            "WarningAlarm": false
+          },
+          "Config": {
+            "EngMax": 0,
+            "EngMin": 0,
+            "HighDelay": 0,
+            "HighEnable": false,
+            "HighHighDelay": 0,
+            "HighHighEnable": false,
+            "HighHighValue": 0,
+            "HighValue": 0,
+            "LowDelay": 0,
+            "LowEnable": false,
+            "LowLowDelay": 0,
+            "LowLowEnable": false,
+            "LowLowValue": 0,
+            "LowValue": 0,
+            "Offset": null,
+            "RawMax": 0,
+            "RawMin": 0
+          },
+          "Eng": 0,
+          "Faulted": false,
+          "HighAlarm": false,
+          "HighHighAlarm": false,
+          "LowAlarm": false,
+          "LowLowAlarm": false,
+          "Raw": 0,
+          "Reset": false,
+          "Setpoint": 0,
+          "_EngMax": 10000,
+          "_EngMin": 0,
+          "_EngUnits": "Kg",
+          "_Meta": {
+            "_Description": "Actual Payload Weight",
+            "_Role": "Prolec_Ignition_Boiler_Operator",
+            "_ignTagPath": "Batching/Recipes/BlendsRDC/Northwood Hops/ACTUAL-PAYLOAD-WEIGHT/_Meta",
+            "_plcTagPath": "",
+            "regNum": null
+          }
+        },
+        "BLEND": "Blend 37",
+        "CUSTOMER": "Northwood Hops",
+        "MANMODE": null,
+        "PAUSE": null,
+        "PAYLOAD-ENTRY-WEIGHT": {
+          "_Description": null,
+          "_EngMax": 10000,
+          "_EngMin": 0,
+          "_EngUnits": "Kg",
+          "_Role": "Authenticated/Roles/Prolec_Ignition_Boiler_Operator",
+          "_ignTagPath": "Batching/Recipes/BlendsRDC/Northwood Hops/PAYLOAD-ENTRY-WEIGHT",
+          "_plcTagPath": null,
+          "value": 0
+        },
+        "PAYLOAD-TIME-REMAINING": 10,
+        "PROCESSRUNNING": false,
+        "PRODUCT-1": "Giles Nuts",
+        "PRODUCT-1-PERCENT": "70",
+        "PRODUCT-2": "Strongman Nuts",
+        "PRODUCT-2-PERCENT": "30",
+        "RecipeObject": {
+          "BLEND": "Blend 37",
+          "CUSTOMER": "Northwood Hops",
+          "PRODUCT-1": "Giles Nuts",
+          "PRODUCT-1-PERCENT": "70",
+          "PRODUCT-2": "Strongman Nuts",
+          "PRODUCT-2-PERCENT": "30"
+        },
+        "START": null,
+        "VISIBILITY": false
+      },
+      {
+        "ACTUAL-PAYLOAD-WEIGHT": {
+          "Alarming": {
+            "CriticalAlarm": false,
+            "LowAlarm": false,
+            "UnacknowledgedAlarm": false,
+            "WarningAlarm": false
+          },
+          "Config": {
+            "EngMax": 0,
+            "EngMin": 0,
+            "HighDelay": 0,
+            "HighEnable": false,
+            "HighHighDelay": 0,
+            "HighHighEnable": false,
+            "HighHighValue": 0,
+            "HighValue": 0,
+            "LowDelay": 0,
+            "LowEnable": false,
+            "LowLowDelay": 0,
+            "LowLowEnable": false,
+            "LowLowValue": 0,
+            "LowValue": 0,
+            "Offset": null,
+            "RawMax": 0,
+            "RawMin": 0
+          },
+          "Eng": 0,
+          "Faulted": false,
+          "HighAlarm": false,
+          "HighHighAlarm": false,
+          "LowAlarm": false,
+          "LowLowAlarm": false,
+          "Raw": 0,
+          "Reset": false,
+          "Setpoint": 0,
+          "_EngMax": 10000,
+          "_EngMin": 0,
+          "_EngUnits": "Kg",
+          "_Meta": {
+            "_Description": "Actual Payload Weight",
+            "_Role": "Prolec_Ignition_Boiler_Operator",
+            "_ignTagPath": "Batching/Recipes/BlendsRDC/Nova Trust/ACTUAL-PAYLOAD-WEIGHT/_Meta",
+            "_plcTagPath": "",
+            "regNum": null
+          }
+        },
+        "BLEND": "Blend 33",
+        "CUSTOMER": "Nova Trust",
+        "MANMODE": null,
+        "PAUSE": null,
+        "PAYLOAD-ENTRY-WEIGHT": {
+          "_Description": null,
+          "_EngMax": 10000,
+          "_EngMin": 0,
+          "_EngUnits": "Kg",
+          "_Role": "Authenticated/Roles/Prolec_Ignition_Boiler_Operator",
+          "_ignTagPath": "Batching/Recipes/BlendsRDC/Nova Trust/PAYLOAD-ENTRY-WEIGHT",
+          "_plcTagPath": null,
+          "value": 0
+        },
+        "PAYLOAD-TIME-REMAINING": 10,
+        "PROCESSRUNNING": false,
+        "PRODUCT-1": "Strongman Chip",
+        "PRODUCT-1-PERCENT": "50",
+        "PRODUCT-2": "Giles Peas",
+        "PRODUCT-2-PERCENT": "50",
+        "RecipeObject": {
+          "BLEND": "Blend 33",
+          "CUSTOMER": "Nova Trust",
+          "PRODUCT-1": "Strongman Chip",
+          "PRODUCT-1-PERCENT": "50",
+          "PRODUCT-2": "Giles Peas",
+          "PRODUCT-2-PERCENT": "50"
+        },
+        "START": null,
+        "VISIBILITY": false
+      },
+      {
+        "ACTUAL-PAYLOAD-WEIGHT": {
+          "Alarming": {
+            "CriticalAlarm": false,
+            "LowAlarm": false,
+            "UnacknowledgedAlarm": false,
+            "WarningAlarm": false
+          },
+          "Config": {
+            "EngMax": 0,
+            "EngMin": 0,
+            "HighDelay": 0,
+            "HighEnable": false,
+            "HighHighDelay": 0,
+            "HighHighEnable": false,
+            "HighHighValue": 0,
+            "HighValue": 0,
+            "LowDelay": 0,
+            "LowEnable": false,
+            "LowLowDelay": 0,
+            "LowLowEnable": false,
+            "LowLowValue": 0,
+            "LowValue": 0,
+            "Offset": null,
+            "RawMax": 0,
+            "RawMin": 0
+          },
+          "Eng": 0,
+          "Faulted": false,
+          "HighAlarm": false,
+          "HighHighAlarm": false,
+          "LowAlarm": false,
+          "LowLowAlarm": false,
+          "Raw": 0,
+          "Reset": false,
+          "Setpoint": 0,
+          "_EngMax": 10000,
+          "_EngMin": 0,
+          "_EngUnits": "Kg",
+          "_Meta": {
+            "_Description": "Actual Payload Weight",
+            "_Role": "Prolec_Ignition_Boiler_Operator",
+            "_ignTagPath": "Batching/Recipes/BlendsRDC/Reefton Hospital/ACTUAL-PAYLOAD-WEIGHT/_Meta",
+            "_plcTagPath": "",
+            "regNum": null
+          }
+        },
+        "BLEND": "Blend 32",
+        "CUSTOMER": "Reefton Hospital",
+        "MANMODE": null,
+        "PAUSE": null,
+        "PAYLOAD-ENTRY-WEIGHT": {
+          "_Description": null,
+          "_EngMax": 10000,
+          "_EngMin": 0,
+          "_EngUnits": "Kg",
+          "_Role": "Authenticated/Roles/Prolec_Ignition_Boiler_Operator",
+          "_ignTagPath": "Batching/Recipes/BlendsRDC/Reefton Hospital/PAYLOAD-ENTRY-WEIGHT",
+          "_plcTagPath": null,
+          "value": 0
+        },
+        "PAYLOAD-TIME-REMAINING": 10,
+        "PROCESSRUNNING": false,
+        "PRODUCT-1": "Strongman Chip",
+        "PRODUCT-1-PERCENT": "50",
+        "PRODUCT-2": "Giles Chip",
+        "PRODUCT-2-PERCENT": "50",
+        "RecipeObject": {
+          "BLEND": "Blend 32",
+          "CUSTOMER": "Reefton Hospital",
+          "PRODUCT-1": "Strongman Chip",
+          "PRODUCT-1-PERCENT": "50",
+          "PRODUCT-2": "Giles Chip",
+          "PRODUCT-2-PERCENT": "50"
+        },
+        "START": null,
+        "VISIBILITY": false
+      },
+      {
+        "ACTUAL-PAYLOAD-WEIGHT": {
+          "Alarming": {
+            "CriticalAlarm": false,
+            "LowAlarm": false,
+            "UnacknowledgedAlarm": false,
+            "WarningAlarm": false
+          },
+          "Config": {
+            "EngMax": 0,
+            "EngMin": 0,
+            "HighDelay": 0,
+            "HighEnable": false,
+            "HighHighDelay": 0,
+            "HighHighEnable": false,
+            "HighHighValue": 0,
+            "HighValue": 0,
+            "LowDelay": 0,
+            "LowEnable": false,
+            "LowLowDelay": 0,
+            "LowLowEnable": false,
+            "LowLowValue": 0,
+            "LowValue": 0,
+            "Offset": null,
+            "RawMax": 0,
+            "RawMin": 0
+          },
+          "Eng": 0,
+          "Faulted": false,
+          "HighAlarm": false,
+          "HighHighAlarm": false,
+          "LowAlarm": false,
+          "LowLowAlarm": false,
+          "Raw": 0,
+          "Reset": false,
+          "Setpoint": 0,
+          "_EngMax": 10000,
+          "_EngMin": 0,
+          "_EngUnits": "Kg",
+          "_Meta": {
+            "_Description": "Actual Payload Weight",
+            "_Role": "Prolec_Ignition_Boiler_Operator",
+            "_ignTagPath": "Batching/Recipes/BlendsRDC/Reefton Swimming Club/ACTUAL-PAYLOAD-WEIGHT/_Meta",
+            "_plcTagPath": "",
+            "regNum": null
+          }
+        },
+        "BLEND": "Blend 05",
+        "CUSTOMER": "Reefton Swimming Club",
+        "MANMODE": null,
+        "PAUSE": null,
+        "PAYLOAD-ENTRY-WEIGHT": {
+          "_Description": null,
+          "_EngMax": 10000,
+          "_EngMin": 0,
+          "_EngUnits": "Kg",
+          "_Role": "Authenticated/Roles/Prolec_Ignition_Boiler_Operator",
+          "_ignTagPath": "Batching/Recipes/BlendsRDC/Reefton Swimming Club/PAYLOAD-ENTRY-WEIGHT",
+          "_plcTagPath": null,
+          "value": 0
+        },
+        "PAYLOAD-TIME-REMAINING": 10,
+        "PROCESSRUNNING": false,
+        "PRODUCT-1": "Giles Chip",
+        "PRODUCT-1-PERCENT": "60",
+        "PRODUCT-2": "Strongman Chip",
+        "PRODUCT-2-PERCENT": "40",
+        "RecipeObject": {
+          "BLEND": "Blend 05",
+          "CUSTOMER": "Reefton Swimming Club",
+          "PRODUCT-1": "Giles Chip",
+          "PRODUCT-1-PERCENT": "60",
+          "PRODUCT-2": "Strongman Chip",
+          "PRODUCT-2-PERCENT": "40"
+        },
+        "START": null,
+        "VISIBILITY": false
+      },
+      {
+        "ACTUAL-PAYLOAD-WEIGHT": {
+          "Alarming": {
+            "CriticalAlarm": false,
+            "LowAlarm": false,
+            "UnacknowledgedAlarm": false,
+            "WarningAlarm": false
+          },
+          "Config": {
+            "EngMax": 0,
+            "EngMin": 0,
+            "HighDelay": 0,
+            "HighEnable": false,
+            "HighHighDelay": 0,
+            "HighHighEnable": false,
+            "HighHighValue": 0,
+            "HighValue": 0,
+            "LowDelay": 0,
+            "LowEnable": false,
+            "LowLowDelay": 0,
+            "LowLowEnable": false,
+            "LowLowValue": 0,
+            "LowValue": 0,
+            "Offset": null,
+            "RawMax": 0,
+            "RawMin": 0
+          },
+          "Eng": 0,
+          "Faulted": false,
+          "HighAlarm": false,
+          "HighHighAlarm": false,
+          "LowAlarm": false,
+          "LowLowAlarm": false,
+          "Raw": 0,
+          "Reset": false,
+          "Setpoint": 0,
+          "_EngMax": 10000,
+          "_EngMin": 0,
+          "_EngUnits": "Kg",
+          "_Meta": {
+            "_Description": "Actual Payload Weight",
+            "_Role": "Prolec_Ignition_Boiler_Operator",
+            "_ignTagPath": "Batching/Recipes/BlendsRDC/ShantyTown/ACTUAL-PAYLOAD-WEIGHT/_Meta",
+            "_plcTagPath": "",
+            "regNum": null
+          }
+        },
+        "BLEND": "Blend 39",
+        "CUSTOMER": "Shantytown",
+        "MANMODE": null,
+        "PAUSE": null,
+        "PAYLOAD-ENTRY-WEIGHT": {
+          "_Description": null,
+          "_EngMax": 10000,
+          "_EngMin": 0,
+          "_EngUnits": "Kg",
+          "_Role": "Authenticated/Roles/Prolec_Ignition_Boiler_Operator",
+          "_ignTagPath": "Batching/Recipes/BlendsRDC/ShantyTown/PAYLOAD-ENTRY-WEIGHT",
+          "_plcTagPath": null,
+          "value": 0
+        },
+        "PAYLOAD-TIME-REMAINING": 10,
+        "PROCESSRUNNING": false,
+        "PRODUCT-1": "Giles Nuts",
+        "PRODUCT-1-PERCENT": "50",
+        "PRODUCT-2": "Strongman Nuts",
+        "PRODUCT-2-PERCENT": "25",
+        "RecipeObject": {
+          "BLEND": "Blend 39",
+          "CUSTOMER": "Shantytown",
+          "PRODUCT-1": "Giles Nuts",
+          "PRODUCT-1-PERCENT": 50,
+          "PRODUCT-2": "Strongman Nuts",
+          "PRODUCT-2-PERCENT": 25
+        },
+        "START": null,
+        "VISIBILITY": false
+      },
+      {
+        "ACTUAL-PAYLOAD-WEIGHT": {
+          "Alarming": {
+            "CriticalAlarm": false,
+            "LowAlarm": false,
+            "UnacknowledgedAlarm": false,
+            "WarningAlarm": false
+          },
+          "Config": {
+            "EngMax": 0,
+            "EngMin": 0,
+            "HighDelay": 0,
+            "HighEnable": false,
+            "HighHighDelay": 0,
+            "HighHighEnable": false,
+            "HighHighValue": 0,
+            "HighValue": 0,
+            "LowDelay": 0,
+            "LowEnable": false,
+            "LowLowDelay": 0,
+            "LowLowEnable": false,
+            "LowLowValue": 0,
+            "LowValue": 0,
+            "Offset": null,
+            "RawMax": 0,
+            "RawMin": 0
+          },
+          "Eng": 0,
+          "Faulted": false,
+          "HighAlarm": false,
+          "HighHighAlarm": false,
+          "LowAlarm": false,
+          "LowLowAlarm": false,
+          "Raw": 0,
+          "Reset": false,
+          "Setpoint": 0,
+          "_EngMax": 10000,
+          "_EngMin": 0,
+          "_EngUnits": "Kg",
+          "_Meta": {
+            "_Description": "Actual Payload Weight",
+            "_Role": "Prolec_Ignition_Boiler_Operator",
+            "_ignTagPath": "Batching/Recipes/BlendsRDC/ShantyTown 1/ACTUAL-PAYLOAD-WEIGHT/_Meta",
+            "_plcTagPath": "",
+            "regNum": null
+          }
+        },
+        "BLEND": "Blend 39_1",
+        "CUSTOMER": "Shantytown_1",
+        "MANMODE": null,
+        "PAUSE": null,
+        "PAYLOAD-ENTRY-WEIGHT": {
+          "_Description": null,
+          "_EngMax": 10000,
+          "_EngMin": 0,
+          "_EngUnits": "Kg",
+          "_Role": "Authenticated/Roles/Prolec_Ignition_Boiler_Operator",
+          "_ignTagPath": "Batching/Recipes/BlendsRDC/ShantyTown 1/PAYLOAD-ENTRY-WEIGHT",
+          "_plcTagPath": null,
+          "value": 0
+        },
+        "PAYLOAD-TIME-REMAINING": 10,
+        "PROCESSRUNNING": false,
+        "PRODUCT-1": "Strongman Chip",
+        "PRODUCT-1-PERCENT": "25",
+        "PRODUCT-2": "",
+        "PRODUCT-2-PERCENT": "0",
+        "RecipeObject": {
+          "BLEND": "Blend 39_1",
+          "CUSTOMER": "Shantytown_1",
+          "PRODUCT-1": "Strongman Chip",
+          "PRODUCT-1-PERCENT": "25",
+          "PRODUCT-2": "",
+          "PRODUCT-2-PERCENT": "0"
+        },
+        "START": null,
+        "VISIBILITY": false
+      },
+      {
+        "ACTUAL-PAYLOAD-WEIGHT": {
+          "Alarming": {
+            "CriticalAlarm": false,
+            "LowAlarm": false,
+            "UnacknowledgedAlarm": false,
+            "WarningAlarm": false
+          },
+          "Config": {
+            "EngMax": 0,
+            "EngMin": 0,
+            "HighDelay": 0,
+            "HighEnable": false,
+            "HighHighDelay": 0,
+            "HighHighEnable": false,
+            "HighHighValue": 0,
+            "HighValue": 0,
+            "LowDelay": 0,
+            "LowEnable": false,
+            "LowLowDelay": 0,
+            "LowLowEnable": false,
+            "LowLowValue": 0,
+            "LowValue": 0,
+            "Offset": null,
+            "RawMax": 0,
+            "RawMin": 0
+          },
+          "Eng": 0,
+          "Faulted": false,
+          "HighAlarm": false,
+          "HighHighAlarm": false,
+          "LowAlarm": false,
+          "LowLowAlarm": false,
+          "Raw": 0,
+          "Reset": false,
+          "Setpoint": 0,
+          "_EngMax": 10000,
+          "_EngMin": 0,
+          "_EngUnits": "Kg",
+          "_Meta": {
+            "_Description": "Actual Payload Weight",
+            "_Role": "Prolec_Ignition_Boiler_Operator",
+            "_ignTagPath": "Batching/Recipes/BlendsRDC/South Canterbury By Products/ACTUAL-PAYLOAD-WEIGHT/_Meta",
+            "_plcTagPath": "",
+            "regNum": null
+          }
+        },
+        "BLEND": "Blend 14",
+        "CUSTOMER": "South Canterbury By Products",
+        "MANMODE": null,
+        "PAUSE": null,
+        "PAYLOAD-ENTRY-WEIGHT": {
+          "_Description": null,
+          "_EngMax": 10000,
+          "_EngMin": 0,
+          "_EngUnits": "Kg",
+          "_Role": "Authenticated/Roles/Prolec_Ignition_Boiler_Operator",
+          "_ignTagPath": "Batching/Recipes/BlendsRDC/South Canterbury By Products/PAYLOAD-ENTRY-WEIGHT",
+          "_plcTagPath": null,
+          "value": 0
+        },
+        "PAYLOAD-TIME-REMAINING": 10,
+        "PROCESSRUNNING": false,
+        "PRODUCT-1": "Strongman Peas",
+        "PRODUCT-1-PERCENT": "50",
+        "PRODUCT-2": "Giles Peas",
+        "PRODUCT-2-PERCENT": "50",
+        "RecipeObject": {
+          "BLEND": "Blend 14",
+          "CUSTOMER": "South Canterbury By Products",
+          "PRODUCT-1": "Strongman Peas",
+          "PRODUCT-1-PERCENT": "50",
+          "PRODUCT-2": "Giles Peas",
+          "PRODUCT-2-PERCENT": "50"
+        },
+        "START": null,
+        "VISIBILITY": false
+      },
+      {
+        "ACTUAL-PAYLOAD-WEIGHT": {
+          "Alarming": {
+            "CriticalAlarm": false,
+            "LowAlarm": false,
+            "UnacknowledgedAlarm": false,
+            "WarningAlarm": false
+          },
+          "Config": {
+            "EngMax": 0,
+            "EngMin": 0,
+            "HighDelay": 0,
+            "HighEnable": false,
+            "HighHighDelay": 0,
+            "HighHighEnable": false,
+            "HighHighValue": 0,
+            "HighValue": 0,
+            "LowDelay": 0,
+            "LowEnable": false,
+            "LowLowDelay": 0,
+            "LowLowEnable": false,
+            "LowLowValue": 0,
+            "LowValue": 0,
+            "Offset": null,
+            "RawMax": 0,
+            "RawMin": 0
+          },
+          "Eng": 0,
+          "Faulted": false,
+          "HighAlarm": false,
+          "HighHighAlarm": false,
+          "LowAlarm": false,
+          "LowLowAlarm": false,
+          "Raw": 0,
+          "Reset": false,
+          "Setpoint": 0,
+          "_EngMax": 10000,
+          "_EngMin": 0,
+          "_EngUnits": "Kg",
+          "_Meta": {
+            "_Description": "Actual Payload Weight",
+            "_Role": "Prolec_Ignition_Boiler_Operator",
+            "_ignTagPath": "Batching/Recipes/BlendsRDC/Vege Fresh Growers LTD/ACTUAL-PAYLOAD-WEIGHT/_Meta",
+            "_plcTagPath": "",
+            "regNum": null
+          }
+        },
+        "BLEND": "Blend 14",
+        "CUSTOMER": "Vege Fresh Growers LTD",
+        "MANMODE": null,
+        "PAUSE": null,
+        "PAYLOAD-ENTRY-WEIGHT": {
+          "_Description": null,
+          "_EngMax": 10000,
+          "_EngMin": 0,
+          "_EngUnits": "Kg",
+          "_Role": "Authenticated/Roles/Prolec_Ignition_Boiler_Operator",
+          "_ignTagPath": "Batching/Recipes/BlendsRDC/Vege Fresh Growers LTD/PAYLOAD-ENTRY-WEIGHT",
+          "_plcTagPath": null,
+          "value": 0
+        },
+        "PAYLOAD-TIME-REMAINING": 10,
+        "PROCESSRUNNING": false,
+        "PRODUCT-1": "Strongman Peas",
+        "PRODUCT-1-PERCENT": "50",
+        "PRODUCT-2": "Giles Peas",
+        "PRODUCT-2-PERCENT": "50",
+        "RecipeObject": {
+          "BLEND": "Blend 14",
+          "CUSTOMER": "Vege Fresh Growers LTD",
+          "PRODUCT-1": "Strongman Peas",
+          "PRODUCT-1-PERCENT": "50",
+          "PRODUCT-2": "Giles Peas",
+          "PRODUCT-2-PERCENT": "50"
+        },
+        "START": null,
+        "VISIBILITY": false
+      },
+      {
+        "ACTUAL-PAYLOAD-WEIGHT": {
+          "Alarming": {
+            "CriticalAlarm": false,
+            "LowAlarm": false,
+            "UnacknowledgedAlarm": false,
+            "WarningAlarm": false
+          },
+          "Config": {
+            "EngMax": 0,
+            "EngMin": 0,
+            "HighDelay": 0,
+            "HighEnable": false,
+            "HighHighDelay": 0,
+            "HighHighEnable": false,
+            "HighHighValue": 0,
+            "HighValue": 0,
+            "LowDelay": 0,
+            "LowEnable": false,
+            "LowLowDelay": 0,
+            "LowLowEnable": false,
+            "LowLowValue": 0,
+            "LowValue": 0,
+            "Offset": null,
+            "RawMax": 0,
+            "RawMin": 0
+          },
+          "Eng": 0,
+          "Faulted": false,
+          "HighAlarm": false,
+          "HighHighAlarm": false,
+          "LowAlarm": false,
+          "LowLowAlarm": false,
+          "Raw": 0,
+          "Reset": false,
+          "Setpoint": 0,
+          "_EngMax": 10000,
+          "_EngMin": 0,
+          "_EngUnits": "Kg",
+          "_Meta": {
+            "_Description": "Actual Payload Weight",
+            "_Role": "Prolec_Ignition_Boiler_Operator",
+            "_ignTagPath": "Batching/Recipes/BlendsRDC/Wairau Hospital (first load)/ACTUAL-PAYLOAD-WEIGHT/_Meta",
+            "_plcTagPath": "",
+            "regNum": null
+          }
+        },
+        "BLEND": "Blend 33",
+        "CUSTOMER": "Wairau Hospital 13/09/18 (first load)",
+        "MANMODE": null,
+        "PAUSE": null,
+        "PAYLOAD-ENTRY-WEIGHT": {
+          "_Description": null,
+          "_EngMax": 10000,
+          "_EngMin": 0,
+          "_EngUnits": "Kg",
+          "_Role": "Authenticated/Roles/Prolec_Ignition_Boiler_Operator",
+          "_ignTagPath": "Batching/Recipes/BlendsRDC/Wairau Hospital (first load)/PAYLOAD-ENTRY-WEIGHT",
+          "_plcTagPath": null,
+          "value": 0
+        },
+        "PAYLOAD-TIME-REMAINING": 10,
+        "PROCESSRUNNING": false,
+        "PRODUCT-1": "Strongman Chip",
+        "PRODUCT-1-PERCENT": "50",
+        "PRODUCT-2": "Giles Peas",
+        "PRODUCT-2-PERCENT": "50",
+        "RecipeObject": {
+          "BLEND": "Blend 33",
+          "CUSTOMER": "Wairau Hospital 13/09/18 (first load)",
+          "PRODUCT-1": "Strongman Chip",
+          "PRODUCT-1-PERCENT": "50",
+          "PRODUCT-2": "Giles Peas",
+          "PRODUCT-2-PERCENT": "50"
+        },
+        "START": null,
+        "VISIBILITY": false
+      },
+      {
+        "ACTUAL-PAYLOAD-WEIGHT": {
+          "Alarming": {
+            "CriticalAlarm": false,
+            "LowAlarm": false,
+            "UnacknowledgedAlarm": false,
+            "WarningAlarm": false
+          },
+          "Config": {
+            "EngMax": 0,
+            "EngMin": 0,
+            "HighDelay": 0,
+            "HighEnable": false,
+            "HighHighDelay": 0,
+            "HighHighEnable": false,
+            "HighHighValue": 0,
+            "HighValue": 0,
+            "LowDelay": 0,
+            "LowEnable": false,
+            "LowLowDelay": 0,
+            "LowLowEnable": false,
+            "LowLowValue": 0,
+            "LowValue": 0,
+            "Offset": null,
+            "RawMax": 0,
+            "RawMin": 0
+          },
+          "Eng": 0,
+          "Faulted": false,
+          "HighAlarm": false,
+          "HighHighAlarm": false,
+          "LowAlarm": false,
+          "LowLowAlarm": false,
+          "Raw": 0,
+          "Reset": false,
+          "Setpoint": 0,
+          "_EngMax": 10000,
+          "_EngMin": 0,
+          "_EngUnits": "Kg",
+          "_Meta": {
+            "_Description": "Actual Payload Weight",
+            "_Role": "Prolec_Ignition_Boiler_Operator",
+            "_ignTagPath": "Batching/Recipes/BlendsRDC/Westport Hospital/ACTUAL-PAYLOAD-WEIGHT/_Meta",
+            "_plcTagPath": "",
+            "regNum": null
+          }
+        },
+        "BLEND": "Blend 05",
+        "CUSTOMER": "Westport Hospital",
+        "MANMODE": null,
+        "PAUSE": null,
+        "PAYLOAD-ENTRY-WEIGHT": {
+          "_Description": null,
+          "_EngMax": 10000,
+          "_EngMin": 0,
+          "_EngUnits": "Kg",
+          "_Role": "Authenticated/Roles/Prolec_Ignition_Boiler_Operator",
+          "_ignTagPath": "Batching/Recipes/BlendsRDC/Westport Hospital/PAYLOAD-ENTRY-WEIGHT",
+          "_plcTagPath": null,
+          "value": 0
+        },
+        "PAYLOAD-TIME-REMAINING": 10,
+        "PROCESSRUNNING": false,
+        "PRODUCT-1": "Giles Chip",
+        "PRODUCT-1-PERCENT": "60",
+        "PRODUCT-2": "Strongman Chip",
+        "PRODUCT-2-PERCENT": "40",
+        "RecipeObject": {
+          "BLEND": "Blend 05",
+          "CUSTOMER": "Westport Hospital",
+          "PRODUCT-1": "Giles Chip",
+          "PRODUCT-1-PERCENT": "60",
+          "PRODUCT-2": "Strongman Chip",
+          "PRODUCT-2-PERCENT": "40"
+        },
+        "START": null,
+        "VISIBILITY": false
+      }
+    ],
+    "SelectedOption": {
+      "ACTUAL-PAYLOAD-WEIGHT": {
+        "Alarming": {
+          "CriticalAlarm": false,
+          "LowAlarm": false,
+          "UnacknowledgedAlarm": false,
+          "WarningAlarm": false
+        },
+        "Config": {
+          "EngMax": 0,
+          "EngMin": 0,
+          "HighDelay": 0,
+          "HighEnable": false,
+          "HighHighDelay": 0,
+          "HighHighEnable": false,
+          "HighHighValue": 0,
+          "HighValue": 0,
+          "LowDelay": 0,
+          "LowEnable": false,
+          "LowLowDelay": 0,
+          "LowLowEnable": false,
+          "LowLowValue": 0,
+          "LowValue": 0,
+          "Offset": null,
+          "RawMax": 0,
+          "RawMin": 0
+        },
+        "Eng": 0,
+        "Faulted": false,
+        "HighAlarm": false,
+        "HighHighAlarm": false,
+        "LowAlarm": false,
+        "LowLowAlarm": false,
+        "Raw": 0,
+        "Reset": false,
+        "Setpoint": 0,
+        "_EngMax": 10000,
+        "_EngMin": 0,
+        "_EngUnits": "Kg",
+        "_Meta": {
+          "_Description": "Actual Payload Weight",
+          "_Role": "Prolec_Ignition_Boiler_Operator",
+          "_ignTagPath": "Batching/Recipes/BlendsRDC/Ablaze/ACTUAL-PAYLOAD-WEIGHT/_Meta",
+          "_plcTagPath": "",
+          "regNum": null
+        }
+      },
+      "BLEND": "Blend 01",
+      "CUSTOMER": "Ablaze",
+      "MANMODE": null,
+      "PAUSE": null,
+      "PAYLOAD-ENTRY-WEIGHT": {
+        "_Description": null,
+        "_EngMax": 10000,
+        "_EngMin": 0,
+        "_EngUnits": "Kg",
+        "_Role": "Authenticated/Roles/Prolec_Ignition_Boiler_Operator",
+        "_ignTagPath": "Batching/Recipes/BlendsRDC/Ablaze/PAYLOAD-ENTRY-WEIGHT",
+        "_plcTagPath": null,
+        "value": 0
+      },
+      "PAYLOAD-TIME-REMAINING": 10,
+      "PROCESSRUNNING": false,
+      "PRODUCT-1": "Giles Peas",
+      "PRODUCT-1-PERCENT": "60",
+      "PRODUCT-2": "Strongman Peas",
+      "PRODUCT-2-PERCENT": "40",
+      "RecipeObject": {
+        "BLEND": "Blend 01",
+        "CUSTOMER": "Ablaze",
+        "PRODUCT-1": "Giles Peas",
+        "PRODUCT-1-PERCENT": "60",
+        "PRODUCT-2": "Strongman Peas",
+        "PRODUCT-2-PERCENT": "40"
+      },
+      "START": null,
+      "VISIBILITY": false
+    }
+  },
+  "params": {
+    "folderPath": "[edge]Batching/Recipes/BlendsRDC"
+  },
+  "propConfig": {
+    "custom.KeyValue": {
+      "binding": {
+        "config": {
+          "expression": "now(5000)"
+        },
+        "transforms": [
+          {
+            "code": "\tfolderPath \u003d self.params.folderPath\n\tresults \u003d system.tag.browse(folderPath, {\"recursive\": False})\n\tpaths \u003d [str(tag[\u0027fullPath\u0027]) for tag in results]\n\tvalues \u003d system.tag.readBlocking(paths)\n\toutput \u003d []\n\toutput.extend(zip(paths, values))\n\treturn values",
+            "type": "script"
+          }
+        ],
+        "type": "expr"
+      },
+      "persistent": true
+    },
+    "custom.SelectedOption": {
+      "binding": {
+        "config": {
+          "struct": {
+            "keyValue": "{view.custom.KeyValue}",
+            "selectedValue": "{/root/Dropdown.props.value}"
+          },
+          "waitOnAll": true
+        },
+        "transforms": [
+          {
+            "code": "\tval \u003d value[\u0027keyValue\u0027]\n\tsel \u003d value[\u0027selectedValue\u0027]\n\treturn val[sel]\n\t",
+            "type": "script"
+          }
+        ],
+        "type": "expr-struct"
+      },
+      "persistent": true
+    },
+    "params.folderPath": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {},
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "TextField-customer"
+        },
+        "position": {
+          "height": 32,
+          "width": 182,
+          "x": 13.2,
+          "y": 212
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "config": {
+                "path": "view.custom.SelectedOption.CUSTOMER"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "type": "ia.input.text-field"
+      },
+      {
+        "events": {
+          "dom": {
+            "onClick": {
+              "config": {
+                "script": "\tpath \u003d \u0027[edge]Batching/Recipes/TestRecipe/CUSTOMER\u0027\n\tsystem.tag.writeBlocking([path], self.getSibling(\"TextField-customer\").props.text)"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "Button"
+        },
+        "position": {
+          "height": 83,
+          "width": 191,
+          "x": 28,
+          "y": 400
+        },
+        "type": "ia.input.button"
+      },
+      {
+        "meta": {
+          "name": "Dropdown"
+        },
+        "position": {
+          "height": 36,
+          "width": 256,
+          "x": 21.19999999999999,
+          "y": 116
+        },
+        "propConfig": {
+          "props.options": {
+            "binding": {
+              "config": {
+                "path": "view.custom.KeyValue"
+              },
+              "transforms": [
+                {
+                  "code": "\tdropdown_options \u003d [{\"value\": index, \"label\": label[\u0027CUSTOMER\u0027]} for index, label in enumerate(value)]\n\treturn dropdown_options\t\n\t",
+                  "type": "script"
+                }
+              ],
+              "type": "property"
+            }
+          },
+          "props.options[0].label": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "indirect",
+                "references": {},
+                "tagPath": "[edge]Batching/Recipes/TestRecipe/RecipeObject"
+              },
+              "transforms": [
+                {
+                  "expression": "{value}[\u0027CUSTOMER\u0027]",
+                  "type": "expression"
+                }
+              ],
+              "type": "tag"
+            }
+          }
+        },
+        "props": {
+          "value": 0
+        },
+        "type": "ia.input.dropdown"
+      },
+      {
+        "meta": {
+          "name": "TextField-customer_0"
+        },
+        "position": {
+          "height": 32,
+          "width": 182,
+          "x": 210,
+          "y": 212
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "config": {
+                "path": "view.custom.SelectedOption.BLEND"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "type": "ia.input.text-field"
+      },
+      {
+        "meta": {
+          "name": "TextField-customer_1"
+        },
+        "position": {
+          "height": 32,
+          "width": 182,
+          "x": 13.400000762939452,
+          "y": 276
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "config": {
+                "path": "view.custom.SelectedOption.PRODUCT-1"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "type": "ia.input.text-field"
+      },
+      {
+        "meta": {
+          "name": "TextField-customer_2"
+        },
+        "position": {
+          "height": 32,
+          "width": 182,
+          "x": 210,
+          "y": 276
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "config": {
+                "path": "view.custom.SelectedOption.PRODUCT-2"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "type": "ia.input.text-field"
+      },
+      {
+        "meta": {
+          "name": "TextField-customer_3"
+        },
+        "position": {
+          "height": 32,
+          "width": 182,
+          "x": 13.200000762939453,
+          "y": 335
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "config": {
+                "path": "view.custom.SelectedOption.PRODUCT-1-PERCENT"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "type": "ia.input.text-field"
+      },
+      {
+        "meta": {
+          "name": "TextField-customer_4"
+        },
+        "position": {
+          "height": 32,
+          "width": 182,
+          "x": 210,
+          "y": 335
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "config": {
+                "path": "view.custom.SelectedOption.PRODUCT-2-PERCENT"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "type": "ia.input.text-field"
+      },
+      {
+        "events": {
+          "dom": {
+            "onClick": {
+              "config": {
+                "script": "\tresponse \u003d v1.utils.Requests.create_blend(\"Allan V\", \"Blend-03\", \"Tea\", \"Milk\", 85, 15)\n\tlogger \u003d system.util.getLogger(\"Requests\")\n\tlogger.info(str(response))\n\t"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "Button_0"
+        },
+        "position": {
+          "height": 83,
+          "width": 191,
+          "x": 353,
+          "y": 567
+        },
+        "props": {
+          "text": "Create Blend"
+        },
+        "type": "ia.input.button"
+      },
+      {
+        "events": {
+          "dom": {
+            "onClick": {
+              "config": {
+                "script": "\tresponse \u003d v1.utils.Requests.delete_blend(\u00276ae9826373cc7e5f5bb51fc6\u0027)\n\tlogger \u003d system.util.getLogger(\"Requests\")\n\tlogger.info(str(response))\n\t"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "Button_1"
+        },
+        "position": {
+          "height": 83,
+          "width": 191,
+          "x": 472,
+          "y": 369
+        },
+        "props": {
+          "text": "Delete Blend"
+        },
+        "type": "ia.input.button"
+      },
+      {
+        "events": {
+          "dom": {
+            "onClick": {
+              "config": {
+                "script": "\tresponse \u003d v1.utils.Requests.Update_blend(\"Allan V\", \"Blend 03\", \"Oats\", \"Fibre\", 50, 50, \"6ae9826373cc7e5f5bb51fc6\")\n\tlogger \u003d system.util.getLogger(\"Requests\")\n\tlogger.info(str(response))\n\t\n\t"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "Button_2"
+        },
+        "position": {
+          "height": 83,
+          "width": 191,
+          "x": 451,
+          "y": 205
+        },
+        "props": {
+          "text": "Update Blend"
+        },
+        "type": "ia.input.button"
+      },
+      {
+        "events": {
+          "dom": {
+            "onClick": {
+              "config": {
+                "script": "\tsystem.tag.writeBlocking([\u0027[edge]Batching/Controls/G1Delivered/value\u0027], [1])"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "Button_3"
+        },
+        "position": {
+          "height": 34,
+          "width": 80,
+          "x": 360,
+          "y": 42
+        },
+        "type": "ia.input.button"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "propConfig": {
+      "custom.BlendsDB": {
+        "binding": {
+          "config": {
+            "expression": "now(10000)"
+          },
+          "transforms": [
+            {
+              "code": "\tdata \u003d v1.utils.Requests.get_all_blends()\n\t# data \u003d v1.utils.Requests.get_root()\n\t# data \u003d v1.utils.Requests.get_single_blend(\u00276ae50f850432e01b8a9046b8\u0027)\n\treturn data",
+              "type": "script"
+            }
+          ],
+          "type": "expr"
+        }
+      }
+    },
+    "props": {
+      "style": {
+        "classes": "prolec-styles-v1/Views/background"
+      }
+    },
+    "type": "ia.container.coord"
+  }
+}

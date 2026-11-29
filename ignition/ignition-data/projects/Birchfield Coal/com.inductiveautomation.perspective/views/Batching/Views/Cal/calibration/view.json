@@ -1,0 +1,249 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {
+    "defaultSize": {
+      "height": 1015,
+      "width": 1920
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Title"
+        },
+        "position": {
+          "basis": "6%",
+          "shrink": 0
+        },
+        "props": {
+          "params": {
+            "icon": "build",
+            "text": "Calibration"
+          },
+          "path": "prolec-global-v1/Navigation/Page/Embedded/Title",
+          "style": {
+            "classes": "prolec-styles-v1/Labels/title-bar-background"
+          }
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "SpacerLeft"
+            },
+            "position": {
+              "basis": "30%"
+            },
+            "props": {
+              "direction": "column"
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "FlexContainerTop"
+                },
+                "position": {
+                  "basis": "18%"
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "events": {
+                      "dom": {
+                        "onClick": {
+                          "config": {
+                            "params": {},
+                            "view": "Batching/Views/Cal/inputs"
+                          },
+                          "scope": "C",
+                          "type": "nav"
+                        }
+                      }
+                    },
+                    "meta": {
+                      "name": "Inputs",
+                      "tooltip": {
+                        "enabled": true,
+                        "style": {
+                          "classes": "prolec-styles-v1/ToolTip/toolTip"
+                        }
+                      }
+                    },
+                    "position": {
+                      "grow": 1
+                    },
+                    "props": {
+                      "params": {
+                        "changeColour": false,
+                        "enable": true,
+                        "state": true,
+                        "text": "INPUTS",
+                        "tooltip": "Show Inputs",
+                        "tooltipStyle": "prolec-styles-v1/ToolTip/toolTip"
+                      },
+                      "path": "prolec-global-v1/Buttons/btn-base",
+                      "style": {
+                        "classes": "prolec-styles-v1/Buttons/cursor-pointer "
+                      }
+                    },
+                    "type": "ia.display.view"
+                  },
+                  {
+                    "events": {
+                      "dom": {
+                        "onClick": {
+                          "config": {
+                            "params": {},
+                            "view": "Batching/Views/Cal/outputs"
+                          },
+                          "scope": "C",
+                          "type": "nav"
+                        }
+                      }
+                    },
+                    "meta": {
+                      "name": "Outputs",
+                      "tooltip": {
+                        "enabled": true,
+                        "style": {
+                          "classes": "prolec-styles-v1/ToolTip/toolTip"
+                        }
+                      }
+                    },
+                    "position": {
+                      "grow": 1
+                    },
+                    "props": {
+                      "params": {
+                        "changeColour": false,
+                        "enable": true,
+                        "state": true,
+                        "text": "OUTPUTS",
+                        "tooltip": "Show Outputs",
+                        "tooltipStyle": "prolec-styles-v1/ToolTip/toolTip"
+                      },
+                      "path": "prolec-global-v1/Buttons/btn-base",
+                      "style": {
+                        "classes": "prolec-styles-v1/Buttons/cursor-pointer prolec-styles-v1/Margin/margin2-top"
+                      }
+                    },
+                    "type": "ia.display.view"
+                  },
+                  {
+                    "events": {
+                      "dom": {
+                        "onClick": {
+                          "config": {
+                            "params": {},
+                            "view": "Batching/Views/Cal/setpoints_1"
+                          },
+                          "scope": "C",
+                          "type": "nav"
+                        }
+                      }
+                    },
+                    "meta": {
+                      "name": "Setpoints",
+                      "tooltip": {
+                        "enabled": true,
+                        "style": {
+                          "classes": "prolec-styles-v1/ToolTip/toolTip"
+                        }
+                      }
+                    },
+                    "position": {
+                      "grow": 1
+                    },
+                    "props": {
+                      "params": {
+                        "changeColour": false,
+                        "enable": true,
+                        "state": true,
+                        "text": "SETPOINTS",
+                        "tooltip": "Show Outputs",
+                        "tooltipStyle": "prolec-styles-v1/ToolTip/toolTip"
+                      },
+                      "path": "prolec-global-v1/Buttons/btn-base",
+                      "style": {
+                        "classes": "prolec-styles-v1/Buttons/cursor-pointer prolec-styles-v1/Margin/margin2-top"
+                      }
+                    },
+                    "type": "ia.display.view"
+                  }
+                ],
+                "meta": {
+                  "name": "FlexContainerContent"
+                },
+                "position": {
+                  "basis": "20%",
+                  "grow": 1
+                },
+                "props": {
+                  "direction": "column"
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "meta": {
+                  "name": "FlexContainerBottom"
+                },
+                "position": {
+                  "basis": "48%"
+                },
+                "type": "ia.container.flex"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainerCenter"
+            },
+            "position": {
+              "basis": "40%"
+            },
+            "props": {
+              "direction": "column"
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "meta": {
+              "name": "SpacerRight"
+            },
+            "position": {
+              "basis": "30%"
+            },
+            "props": {
+              "direction": "column"
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "FlexContainer"
+        },
+        "position": {
+          "basis": "93%"
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "classes": "prolec-styles-v1/Views/background"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

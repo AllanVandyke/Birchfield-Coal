@@ -1,0 +1,143 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {
+    "defaultSize": {
+      "height": 1015,
+      "width": 1920
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Title"
+        },
+        "position": {
+          "basis": "6%"
+        },
+        "props": {
+          "params": {
+            "icon": "search",
+            "text": "Batching Overview"
+          },
+          "path": "prolec-global-v1/Navigation/Page/Embedded/Title",
+          "style": {
+            "classes": "prolec-styles-v1/Labels/title-bar-background"
+          }
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "SilosOverview"
+                },
+                "position": {
+                  "basis": "100%"
+                },
+                "props": {
+                  "params": {
+                    "commonConvSpeedTxt": "Conveyor 3 Speed",
+                    "commonConvSpeedValPath": "[edge]Batching/Devices/Conveyors/Conveyor3/Speed",
+                    "commonConveyorState": "[edge]Batching/Devices/Conveyors/Conveyor3/State",
+                    "conv1SpeedTxt": "Conveyor 1 Speed",
+                    "conv1SpeedValPath": "[edge]Batching/Devices/Conveyors/Conveyor1/Speed",
+                    "conv3SpeedTxt": "Conveyor 2 Speed",
+                    "conv3SpeedValPath": "[edge]Batching/Devices/Conveyors/Conveyor2/Speed",
+                    "silo1ContantsPath": "[edge]Batching/SiloContents/Silo1/CONTENTS",
+                    "silo1ContentsNamePath": "[edge]Batching/SiloContents/Silo1/CONTENTS",
+                    "silo1ConveyorState": "[edge]Batching/Devices/Conveyors/Conveyor1/State",
+                    "silo1Name": "Silo 1",
+                    "silo2ContentsNamePath": "[edge]Batching/SiloContents/Silo2/CONTENTS",
+                    "silo2ContentsPath": "[edge]Batching/SiloContents/Silo2/CONTENTS",
+                    "silo2ConveyorState": "[edge]Batching/Devices/Conveyors/Conveyor2/State",
+                    "silo2Name": "Silo 2",
+                    "vsdCommonConvPopupPath": "[edge]Batching/Devices/Conveyors/Conveyor3",
+                    "vsdConv1PopupPath": "[edge]Batching/Devices/Conveyors/Conveyor1\n",
+                    "vsdConv2PopupPath": "[edge]Batching/Devices/Conveyors/Conveyor2"
+                  },
+                  "path": "prolec-global-v1/Templates/SilosOverview",
+                  "style": {
+                    "marginBottom": "3%",
+                    "marginTop": "3%"
+                  }
+                },
+                "type": "ia.display.view"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer-left"
+            },
+            "position": {
+              "basis": "50%"
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "SilosOverview"
+                },
+                "position": {
+                  "basis": "100%"
+                },
+                "props": {
+                  "params": {
+                    "commonConvSpeedTxt": "Conveyor 6 Speed",
+                    "commonConvSpeedValPath": "[edge]Batching/Devices/Conveyors/Conveyor6/Speed",
+                    "commonConveyorState": "[edge]Batching/Devices/Conveyors/Conveyor6/State",
+                    "conv1SpeedTxt": "Conveyor 4 Speed",
+                    "conv1SpeedValPath": "[edge]Batching/Devices/Conveyors/Conveyor4/Speed",
+                    "conv3SpeedTxt": "Conveyor 5 Speed",
+                    "conv3SpeedValPath": "[edge]Batching/Devices/Conveyors/Conveyor5/Speed",
+                    "silo1ContantsPath": "[edge]Batching/SiloContents/Silo3/CONTENTS",
+                    "silo1ConveyorState": "[edge]Batching/Devices/Conveyors/Conveyor4/State",
+                    "silo1Name": "Silo 3",
+                    "silo2ContentsPath": "[edge]Batching/SiloContents/Silo4/CONTENTS",
+                    "silo2ConveyorState": "[edge]Batching/Devices/Conveyors/Conveyor6/State",
+                    "silo2Name": "Silo 4",
+                    "vsdCommonConvPopupPath": "[edge]Batching/Devices/Conveyors/Conveyor6",
+                    "vsdConv1PopupPath": "[edge]Batching/Devices/Conveyors/Conveyor4",
+                    "vsdConv2PopupPath": "[edge]Batching/Devices/Conveyors/Conveyor5"
+                  },
+                  "path": "prolec-global-v1/Templates/SilosOverview",
+                  "style": {
+                    "marginBottom": "3%",
+                    "marginTop": "3%"
+                  }
+                },
+                "type": "ia.display.view"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer-right"
+            },
+            "position": {
+              "basis": "50%"
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "FlexContainer-body"
+        },
+        "position": {
+          "basis": "100%"
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column"
+    },
+    "type": "ia.container.flex"
+  }
+}

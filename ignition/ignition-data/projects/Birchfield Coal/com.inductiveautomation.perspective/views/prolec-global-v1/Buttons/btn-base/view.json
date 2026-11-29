@@ -1,0 +1,328 @@
+{
+  "custom": {},
+  "params": {
+    "changeColour": true,
+    "enable": false,
+    "enableToolTip": false,
+    "state": 0,
+    "text": "Base",
+    "toolTip": "Test Tooltip",
+    "tooltipStyle": "prolec-styles-v1/ToolTip/toolTip"
+  },
+  "propConfig": {
+    "params.changeColour": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.enable": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.enableToolTip": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.state": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.text": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.toolTip": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.tooltipStyle": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 35,
+      "width": 90
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Button",
+              "tooltip": {}
+            },
+            "position": {
+              "height": 0.9714,
+              "rotate": {
+                "anchor": "50% 25%"
+              },
+              "width": 1
+            },
+            "propConfig": {
+              "meta.tooltip.enabled": {
+                "binding": {
+                  "config": {
+                    "path": "session.props.auth.user.userName"
+                  },
+                  "transforms": [
+                    {
+                      "expression": "if({value}\u003dNone, false, hasRole({view.params.role}, {value}, \"default\"))",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "property"
+                }
+              },
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.text"
+                  },
+                  "enabled": false,
+                  "type": "property"
+                }
+              },
+              "props.textStyle.classes": {
+                "binding": {
+                  "config": {
+                    "expression": "{view.params.state}"
+                  },
+                  "transforms": [
+                    {
+                      "fallback": "prolec-styles-v1/Buttons/btn-text-off",
+                      "inputType": "scalar",
+                      "mappings": [
+                        {
+                          "input": false,
+                          "output": "prolec-styles-v1/Buttons/btn-text-off"
+                        },
+                        {
+                          "input": true,
+                          "output": "prolec-styles-v1/Buttons/btn-text-on"
+                        }
+                      ],
+                      "outputType": "style-list",
+                      "type": "map"
+                    }
+                  ],
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "classes": "prolec-styles-v1/Buttons/btn-hover-off"
+              },
+              "textStyle": {}
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Overlay"
+            },
+            "position": {
+              "height": 0.8,
+              "width": 0.8889,
+              "x": 0.0556,
+              "y": 0.0857
+            },
+            "propConfig": {
+              "meta.visible": {
+                "binding": {
+                  "config": {
+                    "expression": "{view.params.changeColour}\u0026\u0026{view.params.state}\u003d1"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.style.classes": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.enable"
+                  },
+                  "transforms": [
+                    {
+                      "fallback": "prolec-styles-v1/Buttons/btn-overlay-neutral",
+                      "inputType": "scalar",
+                      "mappings": [
+                        {
+                          "input": true,
+                          "output": "prolec-styles-v1/Buttons/btn-overlay-coloured"
+                        },
+                        {
+                          "input": false,
+                          "output": "prolec-styles-v1/Buttons/btn-overlay-neutral"
+                        }
+                      ],
+                      "outputType": "style-list",
+                      "type": "map"
+                    }
+                  ],
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "style": {}
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "disableOverlay"
+            },
+            "position": {
+              "height": 0.8,
+              "width": 0.8889,
+              "x": 0.0556,
+              "y": 0.0857
+            },
+            "propConfig": {
+              "meta.visible": {
+                "binding": {
+                  "config": {
+                    "expression": "!{view.params.enable}"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "classes": "prolec-styles-v1/Buttons/btn-overlay-disable"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Label"
+            },
+            "position": {
+              "height": 1,
+              "width": 1
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.text"
+                  },
+                  "type": "property"
+                }
+              },
+              "props.textStyle.classes": {
+                "binding": {
+                  "config": {
+                    "expression": "{view.params.state}"
+                  },
+                  "transforms": [
+                    {
+                      "fallback": "prolec-styles-v1/Buttons/btn-text-off",
+                      "inputType": "scalar",
+                      "mappings": [
+                        {
+                          "input": false,
+                          "output": "prolec-styles-v1/Buttons/btn-text-off"
+                        },
+                        {
+                          "input": true,
+                          "output": "prolec-styles-v1/Buttons/btn-text-on"
+                        }
+                      ],
+                      "outputType": "style-list",
+                      "type": "map"
+                    }
+                  ],
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "textStyle": {}
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Lock"
+            },
+            "position": {
+              "height": 0.2857,
+              "width": 0.1111,
+              "x": 0.0222,
+              "y": 0.0571
+            },
+            "propConfig": {
+              "meta.visible": {
+                "binding": {
+                  "config": {
+                    "expression": "!{view.params.enable}"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "params": {
+                "iconPath": "material/lock"
+              },
+              "path": "prolec-global-v1/Icons/base"
+            },
+            "type": "ia.display.view"
+          }
+        ],
+        "meta": {
+          "name": "CoordinateContainer"
+        },
+        "position": {
+          "grow": 1
+        },
+        "props": {
+          "mode": "percent"
+        },
+        "type": "ia.container.coord"
+      }
+    ],
+    "meta": {
+      "name": "root",
+      "tooltip": {
+        "style": {}
+      }
+    },
+    "propConfig": {
+      "meta.tooltip.enabled": {
+        "binding": {
+          "config": {
+            "path": "view.params.enableToolTip"
+          },
+          "type": "property"
+        }
+      },
+      "meta.tooltip.style.classes": {
+        "binding": {
+          "config": {
+            "path": "view.params.tooltipStyle"
+          },
+          "type": "property"
+        }
+      },
+      "meta.tooltip.text": {
+        "binding": {
+          "config": {
+            "path": "view.params.toolTip"
+          },
+          "type": "property"
+        }
+      }
+    },
+    "props": {
+      "direction": "column"
+    },
+    "type": "ia.container.flex"
+  }
+}

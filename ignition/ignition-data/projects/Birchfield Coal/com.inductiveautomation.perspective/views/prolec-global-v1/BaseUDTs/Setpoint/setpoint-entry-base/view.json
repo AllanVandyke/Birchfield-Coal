@@ -1,0 +1,73 @@
+{
+  "custom": {},
+  "params": {
+    "UDT": {
+      "_Description": "Steam Pressure Setpoint",
+      "_EngMax": 16,
+      "_EngMin": 0,
+      "_EngUnits": "barg",
+      "_Role": "Authenticated/Roles/Prolec_Ignition_Boiler_Engineer",
+      "_ignTagPath": "Boiler/Setpoints/PressureCapacity/SP1",
+      "_plcTagPath": "N19:20",
+      "value": 9.5
+    },
+    "enable": true
+  },
+  "propConfig": {
+    "params.UDT": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.enable": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 35,
+      "width": 90
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Analogue"
+        },
+        "position": {
+          "grow": 1
+        },
+        "propConfig": {
+          "props.params.enable": {
+            "binding": {
+              "config": {
+                "expression": "isAuthorized(false,{view.params.UDT._Role})\r\n"
+              },
+              "type": "expr"
+            }
+          },
+          "props.params.tagPath": {
+            "binding": {
+              "config": {
+                "expression": "\u0027[edge]\u0027+{view.params.UDT._ignTagPath}+\u0027/value\u0027"
+              },
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "path": "prolec-global-v1/Analogues/analogue-entry-base"
+        },
+        "type": "ia.display.view"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column"
+    },
+    "type": "ia.container.flex"
+  }
+}

@@ -1,0 +1,595 @@
+{
+  "custom": {},
+  "params": {
+    "instances": [
+      {
+        "display": true,
+        "iconPath": "material/arrow_back"
+      },
+      {
+        "display": true,
+        "iconPath": "material/stacked_line_chart"
+      },
+      {
+        "display": true,
+        "iconPath": "material/alarm"
+      },
+      {
+        "display": true,
+        "iconPath": "material/event_note"
+      },
+      {
+        "display": true,
+        "iconPath": "material/power"
+      },
+      {
+        "display": true,
+        "iconPath": "material/settings"
+      },
+      {
+        "display": true,
+        "iconPath": "material/info"
+      },
+      {
+        "display": true,
+        "iconPath": "material/arrow_back"
+      },
+      {
+        "display": true,
+        "iconPath": "material/arrow_back"
+      },
+      {
+        "display": true,
+        "iconPath": "material/arrow_back"
+      }
+    ],
+    "state": 0
+  },
+  "propConfig": {
+    "params.instances": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.state": {
+      "paramDirection": "inout",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 500,
+      "width": 50
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "events": {
+          "dom": {
+            "onClick": {
+              "config": {
+                "script": "\tself.view.params.state \u003d 0\n\tself.props.params.state \u003d True\n\tself.getSibling(\"Tab1\").props.params.state \u003d False\n\tself.getSibling(\"Tab2\").props.params.state \u003d False\n\tself.getSibling(\"Tab3\").props.params.state \u003d False\n\tself.getSibling(\"Tab4\").props.params.state \u003d False\n\tself.getSibling(\"Tab5\").props.params.state \u003d False\n\tself.getSibling(\"Tab6\").props.params.state \u003d False\n\tself.getSibling(\"Tab7\").props.params.state \u003d False\n\tself.getSibling(\"Tab8\").props.params.state \u003d False\n\tself.getSibling(\"Tab9\").props.params.state \u003d False"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "Tab0"
+        },
+        "position": {
+          "basis": "50px"
+        },
+        "propConfig": {
+          "position.display": {
+            "binding": {
+              "config": {
+                "path": "view.params.instances[0].display"
+              },
+              "type": "property"
+            }
+          },
+          "props.params.display": {
+            "binding": {
+              "config": {
+                "path": "view.params.instances[0].display"
+              },
+              "type": "property"
+            }
+          },
+          "props.params.iconPath": {
+            "binding": {
+              "config": {
+                "path": "view.params.instances[0].iconPath"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "params": {
+            "state": true
+          },
+          "path": "prolec-global-v1/Icons/nav-base"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "events": {
+          "dom": {
+            "onClick": {
+              "config": {
+                "script": "\t\tself.view.params.state \u003d 1\n\t\tself.props.params.state \u003d True\n\t\tself.getSibling(\"Tab0\").props.params.state \u003d False\n\t\tself.getSibling(\"Tab2\").props.params.state \u003d False\n\t\tself.getSibling(\"Tab3\").props.params.state \u003d False\n\t\tself.getSibling(\"Tab4\").props.params.state \u003d False\n\t\tself.getSibling(\"Tab5\").props.params.state \u003d False\n\t\tself.getSibling(\"Tab6\").props.params.state \u003d False\n\t\tself.getSibling(\"Tab7\").props.params.state \u003d False\n\t\tself.getSibling(\"Tab8\").props.params.state \u003d False\n\t\tself.getSibling(\"Tab9\").props.params.state \u003d False\n"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "Tab1"
+        },
+        "position": {
+          "basis": "50px"
+        },
+        "propConfig": {
+          "position.display": {
+            "binding": {
+              "config": {
+                "path": "view.params.instances[1].display"
+              },
+              "type": "property"
+            }
+          },
+          "props.params.display": {
+            "binding": {
+              "config": {
+                "path": "view.params.instances[1].display"
+              },
+              "type": "property"
+            }
+          },
+          "props.params.iconPath": {
+            "binding": {
+              "config": {
+                "path": "view.params.instances[1].iconPath"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "params": {
+            "state": false
+          },
+          "path": "prolec-global-v1/Icons/nav-base"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "events": {
+          "dom": {
+            "onClick": {
+              "config": {
+                "script": "\t\tself.view.params.state \u003d 2\n\t\tself.props.params.state \u003d True\n\t\tself.getSibling(\"Tab0\").props.params.state \u003d False\n\t\tself.getSibling(\"Tab1\").props.params.state \u003d False\n\t\tself.getSibling(\"Tab3\").props.params.state \u003d False\n\t\tself.getSibling(\"Tab4\").props.params.state \u003d False\n\t\tself.getSibling(\"Tab5\").props.params.state \u003d False\n\t\tself.getSibling(\"Tab6\").props.params.state \u003d False\n\t\tself.getSibling(\"Tab7\").props.params.state \u003d False\n\t\tself.getSibling(\"Tab8\").props.params.state \u003d False\n\t\tself.getSibling(\"Tab9\").props.params.state \u003d False\n\n"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "Tab2"
+        },
+        "position": {
+          "basis": "50px"
+        },
+        "propConfig": {
+          "position.display": {
+            "binding": {
+              "config": {
+                "path": "view.params.instances[2].display"
+              },
+              "type": "property"
+            }
+          },
+          "props.params.display": {
+            "binding": {
+              "config": {
+                "path": "view.params.instances[2].display"
+              },
+              "type": "property"
+            }
+          },
+          "props.params.iconPath": {
+            "binding": {
+              "config": {
+                "path": "view.params.instances[2].iconPath"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "params": {
+            "state": false
+          },
+          "path": "prolec-global-v1/Icons/nav-base"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "events": {
+          "dom": {
+            "onClick": {
+              "config": {
+                "script": "\t\tself.view.params.state \u003d 3\n\t\tself.props.params.state \u003d True\n\t\tself.getSibling(\"Tab0\").props.params.state \u003d False\n\t\tself.getSibling(\"Tab1\").props.params.state \u003d False\n\t\tself.getSibling(\"Tab2\").props.params.state \u003d False\n\t\tself.getSibling(\"Tab4\").props.params.state \u003d False\n\t\tself.getSibling(\"Tab5\").props.params.state \u003d False\n\t\tself.getSibling(\"Tab6\").props.params.state \u003d False\n\t\tself.getSibling(\"Tab7\").props.params.state \u003d False\n\t\tself.getSibling(\"Tab8\").props.params.state \u003d False\n\t\tself.getSibling(\"Tab9\").props.params.state \u003d False"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "Tab3"
+        },
+        "position": {
+          "basis": "50px"
+        },
+        "propConfig": {
+          "position.display": {
+            "binding": {
+              "config": {
+                "path": "view.params.instances[3].display"
+              },
+              "type": "property"
+            }
+          },
+          "props.params.display": {
+            "binding": {
+              "config": {
+                "path": "view.params.instances[3].display"
+              },
+              "type": "property"
+            }
+          },
+          "props.params.iconPath": {
+            "binding": {
+              "config": {
+                "path": "view.params.instances[3].iconPath"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "params": {
+            "state": false
+          },
+          "path": "prolec-global-v1/Icons/nav-base"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "events": {
+          "dom": {
+            "onClick": {
+              "config": {
+                "script": "\t\tself.view.params.state \u003d 4\n\t\tself.props.params.state \u003d True\n\t\tself.getSibling(\"Tab0\").props.params.state \u003d False\n\t\tself.getSibling(\"Tab1\").props.params.state \u003d False\n\t\tself.getSibling(\"Tab2\").props.params.state \u003d False\n\t\tself.getSibling(\"Tab3\").props.params.state \u003d False\n\t\tself.getSibling(\"Tab5\").props.params.state \u003d False\n\t\tself.getSibling(\"Tab6\").props.params.state \u003d False\n\t\tself.getSibling(\"Tab7\").props.params.state \u003d False\n\t\tself.getSibling(\"Tab8\").props.params.state \u003d False\n\t\tself.getSibling(\"Tab9\").props.params.state \u003d False"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "Tab4"
+        },
+        "position": {
+          "basis": "50px"
+        },
+        "propConfig": {
+          "position.display": {
+            "binding": {
+              "config": {
+                "path": "view.params.instances[4].display"
+              },
+              "type": "property"
+            }
+          },
+          "props.params.display": {
+            "binding": {
+              "config": {
+                "path": "view.params.instances[4].display"
+              },
+              "type": "property"
+            }
+          },
+          "props.params.iconPath": {
+            "binding": {
+              "config": {
+                "path": "view.params.instances[4].iconPath"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "params": {
+            "state": false
+          },
+          "path": "prolec-global-v1/Icons/nav-base"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "events": {
+          "dom": {
+            "onClick": {
+              "config": {
+                "script": "\t\tself.view.params.state \u003d 5\n\t\tself.props.params.state \u003d True\n\t\tself.getSibling(\"Tab0\").props.params.state \u003d False\n\t\tself.getSibling(\"Tab1\").props.params.state \u003d False\n\t\tself.getSibling(\"Tab2\").props.params.state \u003d False\n\t\tself.getSibling(\"Tab3\").props.params.state \u003d False\n\t\tself.getSibling(\"Tab4\").props.params.state \u003d False\n\t\tself.getSibling(\"Tab6\").props.params.state \u003d False\n\t\tself.getSibling(\"Tab7\").props.params.state \u003d False\n\t\tself.getSibling(\"Tab8\").props.params.state \u003d False\n\t\tself.getSibling(\"Tab9\").props.params.state \u003d False"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "Tab5"
+        },
+        "position": {
+          "basis": "50px"
+        },
+        "propConfig": {
+          "position.display": {
+            "binding": {
+              "config": {
+                "path": "view.params.instances[5].display"
+              },
+              "type": "property"
+            }
+          },
+          "props.params.display": {
+            "binding": {
+              "config": {
+                "path": "view.params.instances[5].display"
+              },
+              "type": "property"
+            }
+          },
+          "props.params.iconPath": {
+            "binding": {
+              "config": {
+                "path": "view.params.instances[5].iconPath"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "params": {
+            "state": false
+          },
+          "path": "prolec-global-v1/Icons/nav-base"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "events": {
+          "dom": {
+            "onClick": {
+              "config": {
+                "script": "\t\tself.view.params.state \u003d 6\n\t\tself.props.params.state \u003d True\n\t\tself.getSibling(\"Tab0\").props.params.state \u003d False\n\t\tself.getSibling(\"Tab1\").props.params.state \u003d False\n\t\tself.getSibling(\"Tab2\").props.params.state \u003d False\n\t\tself.getSibling(\"Tab3\").props.params.state \u003d False\n\t\tself.getSibling(\"Tab4\").props.params.state \u003d False\n\t\tself.getSibling(\"Tab5\").props.params.state \u003d False\n\t\tself.getSibling(\"Tab7\").props.params.state \u003d False\n\t\tself.getSibling(\"Tab8\").props.params.state \u003d False\n\t\tself.getSibling(\"Tab9\").props.params.state \u003d False"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "Tab6"
+        },
+        "position": {
+          "basis": "50px"
+        },
+        "propConfig": {
+          "position.display": {
+            "binding": {
+              "config": {
+                "path": "view.params.instances[6].display"
+              },
+              "type": "property"
+            }
+          },
+          "props.params.display": {
+            "binding": {
+              "config": {
+                "path": "view.params.instances[6].display"
+              },
+              "type": "property"
+            }
+          },
+          "props.params.iconPath": {
+            "binding": {
+              "config": {
+                "path": "view.params.instances[6].iconPath"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "params": {
+            "state": false
+          },
+          "path": "prolec-global-v1/Icons/nav-base"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "events": {
+          "dom": {
+            "onClick": {
+              "config": {
+                "script": "\t\tself.view.params.state \u003d 7\n\t\tself.props.params.state \u003d True\n\t\tself.getSibling(\"Tab0\").props.params.state \u003d False\n\t\tself.getSibling(\"Tab1\").props.params.state \u003d False\n\t\tself.getSibling(\"Tab2\").props.params.state \u003d False\n\t\tself.getSibling(\"Tab3\").props.params.state \u003d False\n\t\tself.getSibling(\"Tab4\").props.params.state \u003d False\n\t\tself.getSibling(\"Tab5\").props.params.state \u003d False\n\t\tself.getSibling(\"Tab6\").props.params.state \u003d False\n\t\tself.getSibling(\"Tab8\").props.params.state \u003d False\n\t\tself.getSibling(\"Tab9\").props.params.state \u003d False"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "Tab7"
+        },
+        "position": {
+          "basis": "50px"
+        },
+        "propConfig": {
+          "position.display": {
+            "binding": {
+              "config": {
+                "path": "view.params.instances[7].display"
+              },
+              "type": "property"
+            }
+          },
+          "props.params.display": {
+            "binding": {
+              "config": {
+                "path": "view.params.instances[7].display"
+              },
+              "type": "property"
+            }
+          },
+          "props.params.iconPath": {
+            "binding": {
+              "config": {
+                "path": "view.params.instances[7].iconPath"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "params": {
+            "state": false
+          },
+          "path": "prolec-global-v1/Icons/nav-base"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "events": {
+          "dom": {
+            "onClick": {
+              "config": {
+                "script": "\t\tself.view.params.state \u003d 8\n\t\tself.props.params.state \u003d True\n\t\tself.getSibling(\"Tab0\").props.params.state \u003d False\n\t\tself.getSibling(\"Tab1\").props.params.state \u003d False\n\t\tself.getSibling(\"Tab2\").props.params.state \u003d False\n\t\tself.getSibling(\"Tab3\").props.params.state \u003d False\n\t\tself.getSibling(\"Tab4\").props.params.state \u003d False\n\t\tself.getSibling(\"Tab5\").props.params.state \u003d False\n\t\tself.getSibling(\"Tab6\").props.params.state \u003d False\n\t\tself.getSibling(\"Tab7\").props.params.state \u003d False\n\t\tself.getSibling(\"Tab9\").props.params.state \u003d False"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "Tab8"
+        },
+        "position": {
+          "basis": "50px"
+        },
+        "propConfig": {
+          "position.display": {
+            "binding": {
+              "config": {
+                "path": "view.params.instances[8].display"
+              },
+              "type": "property"
+            }
+          },
+          "props.params.display": {
+            "binding": {
+              "config": {
+                "path": "view.params.instances[8].display"
+              },
+              "type": "property"
+            }
+          },
+          "props.params.iconPath": {
+            "binding": {
+              "config": {
+                "path": "view.params.instances[8].iconPath"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "params": {
+            "state": false
+          },
+          "path": "prolec-global-v1/Icons/nav-base"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "events": {
+          "dom": {
+            "onClick": {
+              "config": {
+                "script": "\t\tself.view.params.state \u003d 9\n\t\tself.props.params.state \u003d True\n\t\tself.getSibling(\"Tab0\").props.params.state \u003d False\n\t\tself.getSibling(\"Tab1\").props.params.state \u003d False\n\t\tself.getSibling(\"Tab2\").props.params.state \u003d False\n\t\tself.getSibling(\"Tab3\").props.params.state \u003d False\n\t\tself.getSibling(\"Tab4\").props.params.state \u003d False\n\t\tself.getSibling(\"Tab5\").props.params.state \u003d False\n\t\tself.getSibling(\"Tab6\").props.params.state \u003d False\n\t\tself.getSibling(\"Tab8\").props.params.state \u003d False\n\t\tself.getSibling(\"Tab9\").props.params.state \u003d False"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "Tab9"
+        },
+        "position": {
+          "basis": "50px"
+        },
+        "propConfig": {
+          "position.display": {
+            "binding": {
+              "config": {
+                "path": "view.params.instances[9].display"
+              },
+              "type": "property"
+            }
+          },
+          "props.params.display": {
+            "binding": {
+              "config": {
+                "path": "view.params.instances[9].display"
+              },
+              "type": "property"
+            }
+          },
+          "props.params.iconPath": {
+            "binding": {
+              "config": {
+                "path": "view.params.instances[9].iconPath"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "params": {
+            "state": false
+          },
+          "path": "prolec-global-v1/Icons/nav-base"
+        },
+        "type": "ia.display.view"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column"
+    },
+    "type": "ia.container.flex"
+  }
+}

@@ -1,0 +1,92 @@
+[
+  {
+    "name": "Conveyor1Speed",
+    "parameters": {
+      "Description": {
+        "dataType": "String",
+        "value": "Conveyor 1 Speed Reference"
+      },
+      "cfgRegNum": {
+        "dataType": "String",
+        "value": "20"
+      }
+    },
+    "tagType": "UdtInstance",
+    "typeId": "Batching/DerivedUDTs/AnalogueOutput"
+  },
+  {
+    "name": "Conveyor2Speed",
+    "parameters": {
+      "Description": {
+        "dataType": "String",
+        "value": "Conveyor 2 Speed Reference"
+      },
+      "cfgRegNum": {
+        "dataType": "String",
+        "value": "30"
+      }
+    },
+    "tagType": "UdtInstance",
+    "typeId": "Batching/DerivedUDTs/AnalogueOutput"
+  },
+  {
+    "name": "Conveyor3Speed",
+    "parameters": {
+      "Description": {
+        "dataType": "String",
+        "value": "Conveyor 3 Speed Reference"
+      },
+      "cfgRegNum": {
+        "dataType": "String",
+        "value": "40"
+      }
+    },
+    "tagType": "UdtInstance",
+    "typeId": "Batching/DerivedUDTs/AnalogueOutput"
+  },
+  {
+    "name": "Conveyor4Speed",
+    "parameters": {
+      "Description": {
+        "dataType": "String",
+        "value": "Conveyor 4 Speed Reference"
+      },
+      "cfgRegNum": {
+        "dataType": "String",
+        "value": "50"
+      }
+    },
+    "tagType": "UdtInstance",
+    "typeId": "Batching/DerivedUDTs/AnalogueOutput"
+  },
+  {
+    "name": "Conveyor5Speed",
+    "parameters": {
+      "Description": {
+        "dataType": "String",
+        "value": "Conveyor 5 Speed Reference"
+      },
+      "cfgRegNum": {
+        "dataType": "String",
+        "value": "60"
+      }
+    },
+    "tagType": "UdtInstance",
+    "typeId": "Batching/DerivedUDTs/AnalogueOutput"
+  },
+  {
+    "name": "Conveyor6Speed",
+    "parameters": {
+      "Description": {
+        "dataType": "String",
+        "value": "Conveyor 6 Speed Reference"
+      },
+      "cfgRegNum": {
+        "dataType": "String",
+        "value": "70"
+      }
+    },
+    "tagType": "UdtInstance",
+    "typeId": "Batching/DerivedUDTs/AnalogueOutput"
+  }
+]

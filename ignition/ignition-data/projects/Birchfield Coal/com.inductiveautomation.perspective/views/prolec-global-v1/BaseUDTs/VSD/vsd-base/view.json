@@ -1,0 +1,119 @@
+{
+  "custom": {},
+  "params": {
+    "UDT": {
+      "ActualCurrent": 0,
+      "ActualFrequency": null,
+      "ActualPower": 0,
+      "ActualRPM": 0,
+      "Alarming": {
+        "CriticalAlarm": false,
+        "LowAlarm": false,
+        "UnacknowledgedAlarm": false,
+        "WarningAlarm": false
+      },
+      "DCVoltage": 0,
+      "Faulted": false,
+      "Interlocked": false,
+      "Manual": false,
+      "Reset": false,
+      "Reverse": false,
+      "RunAuto": false,
+      "RunHours": 0,
+      "RunManual": false,
+      "Running": false,
+      "Speed": null,
+      "SpeedAuto": 0,
+      "SpeedManual": 0,
+      "StartDelay": null,
+      "State": null,
+      "StopDelay": null,
+      "_Meta": {
+        "Description": "VSD",
+        "Type": "Motor",
+        "ignTagPath": "_Prolec/Testing/UDT/VSD/_Meta",
+        "plcTagPath": null
+      }
+    },
+    "direction": "left"
+  },
+  "propConfig": {
+    "params.UDT": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.direction": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 54,
+      "width": 60
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "VSD"
+        },
+        "position": {
+          "basis": "320px"
+        },
+        "propConfig": {
+          "props.params.direction": {
+            "binding": {
+              "config": {
+                "path": "view.params.direction"
+              },
+              "type": "property"
+            }
+          },
+          "props.params.manual": {
+            "binding": {
+              "config": {
+                "path": "view.params.UDT.Manual"
+              },
+              "type": "property"
+            }
+          },
+          "props.params.state": {
+            "binding": {
+              "config": {
+                "path": "view.params.UDT.State"
+              },
+              "type": "property"
+            }
+          },
+          "props.params.type": {
+            "binding": {
+              "config": {
+                "path": "view.params.UDT._Meta.Type"
+              },
+              "transforms": [
+                {
+                  "expression": "lower({value})",
+                  "type": "expression"
+                }
+              ],
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "path": "prolec-global-v1/Symbols/motor"
+        },
+        "type": "ia.display.view"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column"
+    },
+    "type": "ia.container.flex"
+  }
+}

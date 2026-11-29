@@ -1,0 +1,12 @@
+{
+  "base": {
+    "style": {
+      "backgroundColor": "var(--normal)",
+      "color": "var(--font-colour-label)",
+      "fontFamily": "var(--font-label)",
+      "fontSize": "var(--font-size-banner)",
+      "fontWeight": "normal",
+      "textAlign": "center"
+    }
+  }
+}

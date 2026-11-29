@@ -1,0 +1,101 @@
+{
+  "custom": {},
+  "params": {
+    "tagPath": "[edge]_Prolec/Testing/Memory/Boolean1"
+  },
+  "propConfig": {
+    "params.tagPath": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 100,
+      "width": 100
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "events": {
+          "dom": {
+            "onClick": {
+              "config": {
+                "script": "\ttagPath \u003d [self.view.params.tagPath]\n\tsystem.tag.writeBlocking(tagPath, 0)"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "checkedOK"
+        },
+        "position": {
+          "basis": "100%"
+        },
+        "propConfig": {
+          "position.display": {
+            "binding": {
+              "config": {
+                "expression": "try(if(tag({view.params.tagPath}), True, False), False)"
+              },
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "path": "material/check"
+        },
+        "type": "ia.display.icon"
+      },
+      {
+        "events": {
+          "dom": {
+            "onClick": {
+              "config": {
+                "script": "\ttagPath \u003d [self.view.params.tagPath]\n\tsystem.tag.writeBlocking(tagPath, 1)"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "blankLabel"
+        },
+        "position": {
+          "basis": "100%"
+        },
+        "propConfig": {
+          "position.display": {
+            "binding": {
+              "config": {
+                "expression": "try(if(tag({view.params.tagPath}), False, True), True)"
+              },
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "classes": "prolec-styles-v1/Status/checkBox"
+          }
+        },
+        "type": "ia.display.label"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "classes": "prolec-styles-v1/Status/checkBox logged-on",
+        "overflow": "hidden"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

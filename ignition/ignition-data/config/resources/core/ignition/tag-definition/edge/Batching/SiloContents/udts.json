@@ -1,0 +1,22 @@
+[
+  {
+    "name": "Silo1",
+    "tagType": "UdtInstance",
+    "typeId": "_v1/SiloContents"
+  },
+  {
+    "name": "Silo2",
+    "tagType": "UdtInstance",
+    "typeId": "_v1/SiloContents"
+  },
+  {
+    "name": "Silo3",
+    "tagType": "UdtInstance",
+    "typeId": "_v1/SiloContents"
+  },
+  {
+    "name": "Silo4",
+    "tagType": "UdtInstance",
+    "typeId": "_v1/SiloContents"
+  }
+]

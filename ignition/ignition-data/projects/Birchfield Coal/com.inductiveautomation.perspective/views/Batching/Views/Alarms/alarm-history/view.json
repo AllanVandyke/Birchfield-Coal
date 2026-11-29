@@ -1,0 +1,100 @@
+{
+  "custom": {},
+  "params": {},
+  "propConfig": {
+    "params.feature": {
+      "paramDirection": "input"
+    },
+    "params.key": {
+      "paramDirection": "input"
+    },
+    "params.tier1": {
+      "paramDirection": "input"
+    },
+    "params.tier2": {
+      "paramDirection": "input"
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 1080,
+      "width": 1920
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "events": {
+          "dom": {
+            "onClick": {
+              "config": {
+                "page": "/alarm-status"
+              },
+              "scope": "C",
+              "type": "nav"
+            }
+          }
+        },
+        "meta": {
+          "name": "Title"
+        },
+        "position": {
+          "basis": "6%",
+          "shrink": 0
+        },
+        "props": {
+          "params": {
+            "icon": "alarm",
+            "text": "All Alarm History"
+          },
+          "path": "prolec-global-v1/Navigation/Page/Embedded/Title",
+          "style": {
+            "classes": "prolec-styles-v1/Buttons/cursor-pointer prolec-styles-v1/Labels/title-bar-background"
+          }
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "AlarmJournalTable"
+        },
+        "position": {
+          "grow": 1
+        },
+        "props": {
+          "columns": {
+            "eventId": {
+              "order": 2
+            },
+            "eventTime": {
+              "order": 3
+            },
+            "label": {
+              "enabled": true,
+              "order": 0,
+              "width": 250
+            },
+            "priority": {
+              "order": 1
+            },
+            "source": {
+              "enabled": false
+            }
+          },
+          "name": ""
+        },
+        "type": "ia.display.alarmjournaltable"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "classes": "prolec-styles-v1/Views/background"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

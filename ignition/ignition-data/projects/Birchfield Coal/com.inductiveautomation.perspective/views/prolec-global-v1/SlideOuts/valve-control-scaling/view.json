@@ -1,0 +1,681 @@
+{
+  "custom": {
+    "state": 0
+  },
+  "params": {
+    "tagPath": "[edge]Boiler/Devices/HeatingValve"
+  },
+  "propConfig": {
+    "custom.state": {
+      "persistent": true
+    },
+    "params.tagPath": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 480,
+      "width": 250
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "events": {
+              "dom": {
+                "onClick": {
+                  "config": {
+                    "script": "\tif self.props.params.enable:\n\t\tself.view.custom.state \u003d 0"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "btnInput"
+            },
+            "position": {
+              "basis": "320px"
+            },
+            "propConfig": {
+              "props.params.enable": {
+                "binding": {
+                  "config": {
+                    "expression": "replace(tag({view.params.tagPath} + \"/Parameters.cfgRole\"), \"Authenticated/Roles/\", \"\")\r\n"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\tif value in self.session.props.auth.user.roles:\n\t\treturn True\n\treturn False",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "expr"
+                }
+              },
+              "props.params.state": {
+                "binding": {
+                  "config": {
+                    "expression": "!{view.custom.state}"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "params": {
+                "changeColour": true,
+                "enableToolTip": false,
+                "text": "Input",
+                "toolTip": "Test Tooltip",
+                "tooltipStyle": "prolec-styles-v1/ToolTip/toolTip"
+              },
+              "path": "prolec-global-v1/Buttons/btn-base",
+              "useDefaultViewWidth": true
+            },
+            "type": "ia.display.view"
+          },
+          {
+            "events": {
+              "dom": {
+                "onClick": {
+                  "config": {
+                    "script": "\tif self.props.params.enable:\n\t\tself.view.custom.state \u003d 1"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "btnOutput"
+            },
+            "position": {
+              "basis": "320px"
+            },
+            "propConfig": {
+              "props.params.enable": {
+                "binding": {
+                  "config": {
+                    "expression": "replace(tag({view.params.tagPath} + \"/Parameters.cfgRole\"), \"Authenticated/Roles/\", \"\")\r\n"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\tif value in self.session.props.auth.user.roles:\n\t\treturn True\n\treturn False",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "expr"
+                }
+              },
+              "props.params.state": {
+                "binding": {
+                  "config": {
+                    "expression": "{view.custom.state}"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "params": {
+                "changeColour": true,
+                "text": "Output",
+                "tooltip": ""
+              },
+              "path": "prolec-global-v1/Buttons/btn-base",
+              "useDefaultViewWidth": true
+            },
+            "type": "ia.display.view"
+          }
+        ],
+        "meta": {
+          "name": "Controls"
+        },
+        "position": {
+          "basis": "35px"
+        },
+        "props": {
+          "justify": "space-between"
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Title"
+            },
+            "position": {
+              "basis": "40px"
+            },
+            "props": {
+              "params": {
+                "align": "left",
+                "style": "prolec-styles-v1/Labels/normal-black-15px",
+                "text": "Input Scaling"
+              },
+              "path": "prolec-global-v1/Labels/label",
+              "style": {
+                "paddingLeft": 10
+              }
+            },
+            "type": "ia.display.view"
+          },
+          {
+            "meta": {
+              "name": "RawMin"
+            },
+            "position": {
+              "basis": "40px"
+            },
+            "propConfig": {
+              "props.params.enable": {
+                "binding": {
+                  "config": {
+                    "expression": "replace(tag({view.params.tagPath} + \"/Parameters.cfgRole\"), \"Authenticated/Roles/\", \"\")\r\n"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\tif value in self.session.props.auth.user.roles:\n\t\treturn True\n\treturn False",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "expr"
+                }
+              },
+              "props.params.tagPath": {
+                "binding": {
+                  "config": {
+                    "expression": "concat({view.params.tagPath},\"/Config/InRawMin\")"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "params": {
+                "align": "left",
+                "text": "Raw Min"
+              },
+              "path": "prolec-global-v1/Analogues/analogue-entry-label-right",
+              "style": {
+                "paddingLeft": 10
+              }
+            },
+            "type": "ia.display.view"
+          },
+          {
+            "meta": {
+              "name": "RawMax"
+            },
+            "position": {
+              "basis": "40px"
+            },
+            "propConfig": {
+              "props.params.enable": {
+                "binding": {
+                  "config": {
+                    "expression": "replace(tag({view.params.tagPath} + \"/Parameters.cfgRole\"), \"Authenticated/Roles/\", \"\")\r\n"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\tif value in self.session.props.auth.user.roles:\n\t\treturn True\n\treturn False",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "expr"
+                }
+              },
+              "props.params.tagPath": {
+                "binding": {
+                  "config": {
+                    "expression": "concat({view.params.tagPath},\"/Config/InRawMax\")"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "params": {
+                "align": "left",
+                "text": "Raw Max"
+              },
+              "path": "prolec-global-v1/Analogues/analogue-entry-label-right",
+              "style": {
+                "paddingLeft": 10
+              }
+            },
+            "type": "ia.display.view"
+          },
+          {
+            "meta": {
+              "name": "EngMin"
+            },
+            "position": {
+              "basis": "40px"
+            },
+            "propConfig": {
+              "props.params.enable": {
+                "binding": {
+                  "config": {
+                    "expression": "replace(tag({view.params.tagPath} + \"/Parameters.cfgRole\"), \"Authenticated/Roles/\", \"\")\r\n"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\tif value in self.session.props.auth.user.roles:\n\t\treturn True\n\treturn False",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "expr"
+                }
+              },
+              "props.params.tagPath": {
+                "binding": {
+                  "config": {
+                    "expression": "concat({view.params.tagPath},\"/Config/InEngMin\")"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "params": {
+                "align": "left",
+                "text": "Eng Min"
+              },
+              "path": "prolec-global-v1/Analogues/analogue-entry-label-right",
+              "style": {
+                "paddingLeft": 10
+              }
+            },
+            "type": "ia.display.view"
+          },
+          {
+            "meta": {
+              "name": "EngMax"
+            },
+            "position": {
+              "basis": "40px"
+            },
+            "propConfig": {
+              "props.params.enable": {
+                "binding": {
+                  "config": {
+                    "expression": "replace(tag({view.params.tagPath} + \"/Parameters.cfgRole\"), \"Authenticated/Roles/\", \"\")\r\n"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\tif value in self.session.props.auth.user.roles:\n\t\treturn True\n\treturn False",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "expr"
+                }
+              },
+              "props.params.tagPath": {
+                "binding": {
+                  "config": {
+                    "expression": "concat({view.params.tagPath},\"/Config/InEngMax\")"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "params": {
+                "align": "left",
+                "text": "Eng Max"
+              },
+              "path": "prolec-global-v1/Analogues/analogue-entry-label-right",
+              "style": {
+                "paddingLeft": 10
+              }
+            },
+            "type": "ia.display.view"
+          },
+          {
+            "meta": {
+              "name": "Raw"
+            },
+            "position": {
+              "basis": "40px"
+            },
+            "propConfig": {
+              "props.params.enable": {
+                "binding": {
+                  "config": {
+                    "expression": "replace(tag({view.params.tagPath} + \"/Parameters.cfgRole\"), \"Authenticated/Roles/\", \"\")\r\n"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\tif value in self.session.props.auth.user.roles:\n\t\treturn True\n\treturn False",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "expr"
+                }
+              },
+              "props.params.tagPath": {
+                "binding": {
+                  "config": {
+                    "expression": "concat({view.params.tagPath},\"/InRaw\")"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "params": {
+                "align": "left",
+                "text": "Raw"
+              },
+              "path": "prolec-global-v1/Analogues/analogue-display-label-right",
+              "style": {
+                "paddingLeft": 10
+              }
+            },
+            "type": "ia.display.view"
+          },
+          {
+            "meta": {
+              "name": "Eng"
+            },
+            "position": {
+              "basis": "40px"
+            },
+            "propConfig": {
+              "props.params.enable": {
+                "binding": {
+                  "config": {
+                    "expression": "replace(tag({view.params.tagPath} + \"/Parameters.cfgRole\"), \"Authenticated/Roles/\", \"\")\r\n"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\tif value in self.session.props.auth.user.roles:\n\t\treturn True\n\treturn False",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "expr"
+                }
+              },
+              "props.params.tagPath": {
+                "binding": {
+                  "config": {
+                    "expression": "concat({view.params.tagPath},\"/Position\")"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "params": {
+                "align": "left",
+                "text": "Eng"
+              },
+              "path": "prolec-global-v1/Analogues/analogue-display-label-right",
+              "style": {
+                "paddingLeft": 10
+              }
+            },
+            "type": "ia.display.view"
+          }
+        ],
+        "meta": {
+          "name": "Input"
+        },
+        "propConfig": {
+          "position.display": {
+            "binding": {
+              "config": {
+                "expression": "if({view.custom.state}\u003d0,true,false)"
+              },
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "direction": "column"
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Title"
+            },
+            "position": {
+              "basis": "40px"
+            },
+            "props": {
+              "params": {
+                "align": "left",
+                "style": "prolec-styles-v1/Labels/normal-black-15px",
+                "text": "Output Scaling"
+              },
+              "path": "prolec-global-v1/Labels/label",
+              "style": {
+                "paddingLeft": 10
+              }
+            },
+            "type": "ia.display.view"
+          },
+          {
+            "meta": {
+              "name": "RawMin"
+            },
+            "position": {
+              "basis": "40px"
+            },
+            "propConfig": {
+              "props.params.tagPath": {
+                "binding": {
+                  "config": {
+                    "expression": "concat({view.params.tagPath},\"/Config/OutRawMin\")"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "params": {
+                "align": "left",
+                "enable": true,
+                "text": "Raw Min"
+              },
+              "path": "prolec-global-v1/Analogues/analogue-entry-label-right",
+              "style": {
+                "paddingLeft": 10
+              }
+            },
+            "type": "ia.display.view"
+          },
+          {
+            "meta": {
+              "name": "RawMax"
+            },
+            "position": {
+              "basis": "40px"
+            },
+            "propConfig": {
+              "props.params.tagPath": {
+                "binding": {
+                  "config": {
+                    "expression": "concat({view.params.tagPath},\"/Config/OutRawMax\")"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "params": {
+                "align": "left",
+                "enable": true,
+                "text": "Raw Max"
+              },
+              "path": "prolec-global-v1/Analogues/analogue-entry-label-right",
+              "style": {
+                "paddingLeft": 10
+              }
+            },
+            "type": "ia.display.view"
+          },
+          {
+            "meta": {
+              "name": "EngMin"
+            },
+            "position": {
+              "basis": "40px"
+            },
+            "propConfig": {
+              "props.params.tagPath": {
+                "binding": {
+                  "config": {
+                    "expression": "concat({view.params.tagPath},\"/Config/OutEngMin\")"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "params": {
+                "align": "left",
+                "enable": true,
+                "text": "Eng Min"
+              },
+              "path": "prolec-global-v1/Analogues/analogue-entry-label-right",
+              "style": {
+                "paddingLeft": 10
+              }
+            },
+            "type": "ia.display.view"
+          },
+          {
+            "meta": {
+              "name": "EngMax"
+            },
+            "position": {
+              "basis": "40px"
+            },
+            "propConfig": {
+              "props.params.tagPath": {
+                "binding": {
+                  "config": {
+                    "expression": "concat({view.params.tagPath},\"/Config/OutEngMax\")"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "params": {
+                "align": "left",
+                "enable": true,
+                "text": "Eng Max"
+              },
+              "path": "prolec-global-v1/Analogues/analogue-entry-label-right",
+              "style": {
+                "paddingLeft": 10
+              }
+            },
+            "type": "ia.display.view"
+          },
+          {
+            "meta": {
+              "name": "Raw"
+            },
+            "position": {
+              "basis": "40px"
+            },
+            "propConfig": {
+              "props.params.tagPath": {
+                "binding": {
+                  "config": {
+                    "expression": "concat({view.params.tagPath},\"/OutRaw\")"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "params": {
+                "align": "left",
+                "enable": true,
+                "text": "Raw"
+              },
+              "path": "prolec-global-v1/Analogues/analogue-display-label-right",
+              "style": {
+                "paddingLeft": 10
+              }
+            },
+            "type": "ia.display.view"
+          },
+          {
+            "meta": {
+              "name": "Eng"
+            },
+            "position": {
+              "basis": "40px"
+            },
+            "propConfig": {
+              "props.params.tagPath": {
+                "binding": {
+                  "config": {
+                    "expression": "concat({view.params.tagPath},\"/Position\")"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "params": {
+                "align": "left",
+                "enable": true,
+                "text": "Eng"
+              },
+              "path": "prolec-global-v1/Analogues/analogue-display-label-right",
+              "style": {
+                "paddingLeft": 10
+              }
+            },
+            "type": "ia.display.view"
+          }
+        ],
+        "meta": {
+          "name": "Output"
+        },
+        "propConfig": {
+          "position.display": {
+            "binding": {
+              "config": {
+                "expression": "if({view.custom.state}\u003d0,false,true)"
+              },
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "direction": "column"
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "borderColor": "#D5D5D5",
+        "borderStyle": "solid",
+        "borderWidth": 1
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

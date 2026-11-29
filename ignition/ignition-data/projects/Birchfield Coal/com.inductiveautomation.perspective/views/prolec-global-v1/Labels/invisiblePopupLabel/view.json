@@ -1,0 +1,93 @@
+{
+  "custom": {},
+  "params": {
+    "popupID": "openPopup",
+    "role": "Prolec_Ignition_Boiler_Operator",
+    "udtTagPath": "udtMainPath"
+  },
+  "propConfig": {
+    "params.popupID": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.role": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.udtTagPath": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 50,
+      "width": 50
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Label",
+          "tooltip": {
+            "style": {
+              "classes": "prolec-styles-v1/ToolTip/toolTip"
+            }
+          }
+        },
+        "position": {
+          "basis": "100%"
+        },
+        "props": {
+          "style": {
+            "opacity": 0
+          }
+        },
+        "type": "ia.display.label"
+      }
+    ],
+    "events": {
+      "dom": {
+        "onClick": {
+          "config": {
+            "script": "\tv1.utils.popUps.OpenPopup(self.view.params.role, self.session.props.auth.user.roles, self.view.params.udtTagPath, self.view.params.popupID)\n\t"
+          },
+          "scope": "G",
+          "type": "script"
+        }
+      }
+    },
+    "meta": {
+      "name": "root",
+      "tooltip": {
+        "style": {
+          "classes": "prolec-styles-v1/ToolTip/toolTip"
+        }
+      }
+    },
+    "propConfig": {
+      "props.style.classes": {
+        "binding": {
+          "config": {
+            "expression": "hasRole({view.params.role}, {session.props.auth.user.userName}, \"default\")"
+          },
+          "transforms": [
+            {
+              "expression": "if({value}, \"logged-on\", \"logged-out\")",
+              "type": "expression"
+            }
+          ],
+          "type": "expr"
+        }
+      }
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "opacity": 0
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

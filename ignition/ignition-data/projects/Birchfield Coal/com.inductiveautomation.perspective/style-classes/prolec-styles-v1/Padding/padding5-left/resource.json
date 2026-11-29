@@ -1,0 +1,16 @@
+{
+  "scope": "G",
+  "version": 1,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "style.json"
+  ],
+  "attributes": {
+    "lastModification": {
+      "actor": "Prolec",
+      "timestamp": "2026-04-22T20:26:37Z"
+    },
+    "lastModificationSignature": "ccf2389b55535b70fa4bbc7e161120c1d950f52a91f89687a284fc5e390e2278"
+  }
+}

@@ -1,0 +1,536 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {
+    "defaultSize": {
+      "height": 1080,
+      "width": 1920
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Title"
+        },
+        "position": {
+          "basis": "6%",
+          "shrink": 0
+        },
+        "props": {
+          "params": {
+            "icon": "exit_to_app",
+            "text": "PLC Digital IO"
+          },
+          "path": "prolec-global-v1/Navigation/Page/Embedded/Title",
+          "style": {
+            "classes": "prolec-styles-v1/Labels/title-bar-background"
+          }
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "FlexContainer-spacer-top"
+                    },
+                    "position": {
+                      "basis": "2%"
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "FlexContainer"
+                        },
+                        "position": {
+                          "basis": "41%"
+                        },
+                        "type": "ia.container.flex"
+                      },
+                      {
+                        "meta": {
+                          "name": "Label"
+                        },
+                        "position": {
+                          "basis": "100%"
+                        },
+                        "props": {
+                          "style": {
+                            "classes": "prolec-styles-v1/Labels/bold-black-18px prolec-styles-v1/Labels/bold-black-20px"
+                          },
+                          "text": "Inputs"
+                        },
+                        "type": "ia.display.label"
+                      }
+                    ],
+                    "meta": {
+                      "name": "FlexContainer-dig-in-title"
+                    },
+                    "position": {
+                      "basis": "5%"
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "FlexContainer"
+                        },
+                        "position": {
+                          "basis": "3%"
+                        },
+                        "type": "ia.container.flex"
+                      },
+                      {
+                        "children": [
+                          {
+                            "meta": {
+                              "name": "FlexContainer-left"
+                            },
+                            "position": {
+                              "basis": "40%"
+                            },
+                            "type": "ia.container.flex"
+                          },
+                          {
+                            "meta": {
+                              "name": "FlexRepeater"
+                            },
+                            "position": {
+                              "basis": "100%",
+                              "grow": 1
+                            },
+                            "props": {
+                              "direction": "column",
+                              "elementPosition": {
+                                "basis": "100%"
+                              },
+                              "instances": [
+                                {
+                                  "digitalPointTagPath": "[edge]Batching/PLC/DigitalInputs/DigIn00",
+                                  "instancePosition": {},
+                                  "instanceStyle": {
+                                    "classes": ""
+                                  }
+                                },
+                                {
+                                  "digitalPointTagPath": "[edge]Batching/PLC/DigitalInputs/DigIn01",
+                                  "instancePosition": {},
+                                  "instanceStyle": {
+                                    "classes": ""
+                                  }
+                                },
+                                {
+                                  "digitalPointTagPath": "[edge]Batching/PLC/DigitalInputs/DigIn02",
+                                  "instancePosition": {},
+                                  "instanceStyle": {
+                                    "classes": ""
+                                  }
+                                },
+                                {
+                                  "digitalPointTagPath": "[edge]Batching/PLC/DigitalInputs/DigIn03",
+                                  "instancePosition": {},
+                                  "instanceStyle": {
+                                    "classes": ""
+                                  }
+                                },
+                                {
+                                  "digitalPointTagPath": "[edge]Batching/PLC/DigitalInputs/DigIn04",
+                                  "instancePosition": {},
+                                  "instanceStyle": {
+                                    "classes": ""
+                                  }
+                                },
+                                {
+                                  "digitalPointTagPath": "[edge]Batching/PLC/DigitalInputs/DigIn05",
+                                  "instancePosition": {},
+                                  "instanceStyle": {
+                                    "classes": ""
+                                  }
+                                },
+                                {
+                                  "digitalPointTagPath": "[edge]Batching/PLC/DigitalInputs/DigIn06",
+                                  "instancePosition": {},
+                                  "instanceStyle": {
+                                    "classes": ""
+                                  }
+                                },
+                                {
+                                  "digitalPointTagPath": "[edge]Batching/PLC/DigitalInputs/DigIn07",
+                                  "instancePosition": {},
+                                  "instanceStyle": {
+                                    "classes": ""
+                                  }
+                                },
+                                {
+                                  "digitalPointTagPath": "[edge]Batching/PLC/DigitalInputs/DigIn08",
+                                  "instancePosition": {},
+                                  "instanceStyle": {
+                                    "classes": ""
+                                  }
+                                },
+                                {
+                                  "digitalPointTagPath": "[edge]Batching/PLC/DigitalInputs/DigIn09",
+                                  "instancePosition": {},
+                                  "instanceStyle": {
+                                    "classes": ""
+                                  }
+                                },
+                                {
+                                  "digitalPointTagPath": "[edge]Batching/PLC/DigitalInputs/DigIn10",
+                                  "instancePosition": {},
+                                  "instanceStyle": {
+                                    "classes": ""
+                                  }
+                                },
+                                {
+                                  "digitalPointTagPath": "[edge]Batching/PLC/DigitalInputs/DigIn11",
+                                  "instancePosition": {},
+                                  "instanceStyle": {
+                                    "classes": ""
+                                  }
+                                },
+                                {
+                                  "digitalPointTagPath": "[edge]Batching/PLC/DigitalInputs/DigIn12",
+                                  "instancePosition": {},
+                                  "instanceStyle": {
+                                    "classes": ""
+                                  }
+                                },
+                                {
+                                  "digitalPointTagPath": "[edge]Batching/PLC/DigitalInputs/DigIn13",
+                                  "instancePosition": {},
+                                  "instanceStyle": {
+                                    "classes": ""
+                                  }
+                                },
+                                {
+                                  "digitalPointTagPath": "[edge]Batching/PLC/DigitalInputs/DigIn14",
+                                  "instancePosition": {},
+                                  "instanceStyle": {
+                                    "classes": ""
+                                  }
+                                },
+                                {
+                                  "digitalPointTagPath": "[edge]Batching/PLC/DigitalInputs/DigIn15",
+                                  "instancePosition": {},
+                                  "instanceStyle": {
+                                    "classes": ""
+                                  }
+                                },
+                                {
+                                  "digitalPointTagPath": "[edge]Batching/PLC/DigitalInputs/DigIn16",
+                                  "instancePosition": {},
+                                  "instanceStyle": {
+                                    "classes": ""
+                                  }
+                                },
+                                {
+                                  "digitalPointTagPath": "[edge]Batching/PLC/DigitalInputs/DigIn17",
+                                  "instancePosition": {},
+                                  "instanceStyle": {
+                                    "classes": ""
+                                  }
+                                },
+                                {
+                                  "digitalPointTagPath": "[edge]Batching/PLC/DigitalInputs/DigIn18",
+                                  "instancePosition": {},
+                                  "instanceStyle": {
+                                    "classes": ""
+                                  }
+                                },
+                                {
+                                  "digitalPointTagPath": "[edge]Batching/PLC/DigitalInputs/DigIn19",
+                                  "instancePosition": {},
+                                  "instanceStyle": {
+                                    "classes": ""
+                                  }
+                                }
+                              ],
+                              "path": "prolec-global-v1/Labels/PLC_Digital_IN",
+                              "style": {
+                                "classes": "prolec-styles-v1/BorderBox/box"
+                              },
+                              "useDefaultViewHeight": false,
+                              "useDefaultViewWidth": false
+                            },
+                            "type": "ia.display.flex-repeater"
+                          }
+                        ],
+                        "meta": {
+                          "name": "FlexContainer-content"
+                        },
+                        "position": {
+                          "basis": "90%"
+                        },
+                        "type": "ia.container.flex"
+                      }
+                    ],
+                    "meta": {
+                      "name": "FlexContainer-dig-in"
+                    },
+                    "position": {
+                      "basis": "90%"
+                    },
+                    "type": "ia.container.flex"
+                  }
+                ],
+                "meta": {
+                  "name": "FlexContainer"
+                },
+                "position": {
+                  "basis": "90%"
+                },
+                "props": {
+                  "direction": "column"
+                },
+                "type": "ia.container.flex"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer-dig-in"
+            },
+            "position": {
+              "basis": "50%"
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "FlexContainer-spacer-top"
+                    },
+                    "position": {
+                      "basis": "2%"
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "FlexContainer"
+                        },
+                        "position": {
+                          "basis": "6%"
+                        },
+                        "type": "ia.container.flex"
+                      },
+                      {
+                        "meta": {
+                          "name": "Label"
+                        },
+                        "position": {
+                          "basis": "100%"
+                        },
+                        "props": {
+                          "style": {
+                            "classes": "prolec-styles-v1/Labels/bold-black-18px prolec-styles-v1/Labels/bold-black-20px"
+                          },
+                          "text": "Outputs"
+                        },
+                        "type": "ia.display.label"
+                      }
+                    ],
+                    "meta": {
+                      "name": "FlexContainer-dig-out-title"
+                    },
+                    "position": {
+                      "basis": "5%"
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "FlexContainer"
+                        },
+                        "position": {
+                          "basis": "5%"
+                        },
+                        "type": "ia.container.flex"
+                      },
+                      {
+                        "children": [
+                          {
+                            "meta": {
+                              "name": "FlexRepeater"
+                            },
+                            "position": {
+                              "basis": "100%",
+                              "grow": 1
+                            },
+                            "props": {
+                              "direction": "column",
+                              "elementPosition": {
+                                "basis": "100%"
+                              },
+                              "instances": [
+                                {
+                                  "digitalPointTagPath": "[edge]Batching/PLC/DigitalOutputs/DigOut00",
+                                  "instancePosition": {},
+                                  "instanceStyle": {
+                                    "classes": ""
+                                  }
+                                },
+                                {
+                                  "digitalPointTagPath": "[edge]Batching/PLC/DigitalOutputs/DigOut01",
+                                  "instancePosition": {},
+                                  "instanceStyle": {
+                                    "classes": ""
+                                  }
+                                },
+                                {
+                                  "digitalPointTagPath": "[edge]Batching/PLC/DigitalOutputs/DigOut02",
+                                  "instancePosition": {},
+                                  "instanceStyle": {
+                                    "classes": ""
+                                  }
+                                },
+                                {
+                                  "digitalPointTagPath": "[edge]Batching/PLC/DigitalOutputs/DigOut03",
+                                  "instancePosition": {},
+                                  "instanceStyle": {
+                                    "classes": ""
+                                  }
+                                },
+                                {
+                                  "digitalPointTagPath": "[edge]Batching/PLC/DigitalOutputs/DigOut04",
+                                  "instancePosition": {},
+                                  "instanceStyle": {
+                                    "classes": ""
+                                  }
+                                },
+                                {
+                                  "digitalPointTagPath": "[edge]Batching/PLC/DigitalOutputs/DigOut05",
+                                  "instancePosition": {},
+                                  "instanceStyle": {
+                                    "classes": ""
+                                  }
+                                },
+                                {
+                                  "digitalPointTagPath": "[edge]Batching/PLC/DigitalOutputs/DigOut06",
+                                  "instancePosition": {},
+                                  "instanceStyle": {
+                                    "classes": ""
+                                  }
+                                },
+                                {
+                                  "digitalPointTagPath": "[edge]Batching/PLC/DigitalOutputs/DigOut07",
+                                  "instancePosition": {},
+                                  "instanceStyle": {
+                                    "classes": ""
+                                  }
+                                },
+                                {
+                                  "digitalPointTagPath": "[edge]Batching/PLC/DigitalOutputs/DigOut08",
+                                  "instancePosition": {},
+                                  "instanceStyle": {
+                                    "classes": ""
+                                  }
+                                },
+                                {
+                                  "digitalPointTagPath": "[edge]Batching/PLC/DigitalOutputs/DigOut09",
+                                  "instancePosition": {},
+                                  "instanceStyle": {
+                                    "classes": ""
+                                  }
+                                },
+                                {
+                                  "digitalPointTagPath": "[edge]Batching/PLC/DigitalOutputs/DigOut10",
+                                  "instancePosition": {},
+                                  "instanceStyle": {
+                                    "classes": ""
+                                  }
+                                },
+                                {
+                                  "digitalPointTagPath": "[edge]Batching/PLC/DigitalOutputs/DigOut11",
+                                  "instancePosition": {},
+                                  "instanceStyle": {
+                                    "classes": ""
+                                  }
+                                }
+                              ],
+                              "path": "prolec-global-v1/Labels/PLC_Digital_IN",
+                              "style": {
+                                "classes": "prolec-styles-v1/BorderBox/box"
+                              },
+                              "useDefaultViewHeight": false,
+                              "useDefaultViewWidth": false
+                            },
+                            "type": "ia.display.flex-repeater"
+                          }
+                        ],
+                        "meta": {
+                          "name": "FlexContainer-content"
+                        },
+                        "position": {
+                          "basis": "60%"
+                        },
+                        "type": "ia.container.flex"
+                      }
+                    ],
+                    "meta": {
+                      "name": "FlexContainer-dig-out"
+                    },
+                    "position": {
+                      "basis": "52%"
+                    },
+                    "type": "ia.container.flex"
+                  }
+                ],
+                "meta": {
+                  "name": "FlexContainer"
+                },
+                "position": {
+                  "basis": "90%"
+                },
+                "props": {
+                  "direction": "column"
+                },
+                "type": "ia.container.flex"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer-dig-out"
+            },
+            "position": {
+              "basis": "50%"
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "FlexContainer"
+        },
+        "position": {
+          "basis": "100%"
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "classes": "prolec-styles-v1/Views/background"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

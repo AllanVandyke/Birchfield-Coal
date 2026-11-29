@@ -1,0 +1,26 @@
+[
+  {
+    "name": "1SecFlash",
+    "parameters": {
+      "cfgPLC": {
+        "dataType": "String",
+        "value": "PROLEC_PLC_SIM"
+      },
+      "cfgTagPath": {
+        "dataType": "String",
+        "value": "1SecFlash"
+      }
+    },
+    "tagType": "UdtInstance",
+    "typeId": "Batching/DerivedUDTs/AnaloguePoint",
+    "tags": [
+      {
+        "dataType": "Int2",
+        "name": "value",
+        "opcItemPath": "ns\u003d1;s\u003d[PROLEC_PLC_SIM]Allan/test",
+        "opcServer": "Ignition OPC UA Server",
+        "tagType": "AtomicTag"
+      }
+    ]
+  }
+]

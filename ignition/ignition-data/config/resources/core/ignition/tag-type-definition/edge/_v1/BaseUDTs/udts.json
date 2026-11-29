@@ -1,0 +1,3942 @@
+[
+  {
+    "name": "Alarming",
+    "tagType": "UdtType",
+    "tags": [
+      {
+        "dataType": "Boolean",
+        "executionMode": "TagGroupRate",
+        "expression": "if(IsGood(isAlarmActiveFiltered(concat(left({PathToParentFolder},len({PathToParentFolder})-9),\"*\"), \"*\", \"*\", 4, 4, 0, 1, 0)),\r\n\tisAlarmActiveFiltered(concat(left({PathToParentFolder},len({PathToParentFolder})-9),\"*\"), \"*\", \"*\", 4, 4, 0, 1, 0),\r\n\t0)",
+        "name": "CriticalAlarm",
+        "tagType": "AtomicTag",
+        "valueSource": "expr"
+      },
+      {
+        "dataType": "Boolean",
+        "executionMode": "TagGroupRate",
+        "expression": "if(IsGood(isAlarmActiveFiltered(concat(left({PathToParentFolder},len({PathToParentFolder})-9),\"*\"), \"*\", \"*\", 0, 2, 0, 1, 0)),\r\n\tisAlarmActiveFiltered(concat(left({PathToParentFolder},len({PathToParentFolder})-9),\"*\"), \"*\", \"*\", 0, 2, 0, 1, 0),\r\n\t0)",
+        "name": "LowAlarm",
+        "tagType": "AtomicTag",
+        "valueSource": "expr"
+      },
+      {
+        "dataType": "Boolean",
+        "executionMode": "TagGroupRate",
+        "expression": "if(IsGood(isAlarmActiveFiltered(concat(left({PathToParentFolder},len({PathToParentFolder})-9),\"*\"), \"*\", \"*\", 0, 4, 1, 0, 0)),\r\n\tisAlarmActiveFiltered(concat(left({PathToParentFolder},len({PathToParentFolder})-9),\"*\"), \"*\", \"*\", 0, 4, 1, 0, 0),\r\n\t0)",
+        "name": "UnacknowledgedAlarm",
+        "tagType": "AtomicTag",
+        "valueSource": "expr"
+      },
+      {
+        "dataType": "Boolean",
+        "executionMode": "TagGroupRate",
+        "expression": "if(IsGood(isAlarmActiveFiltered(concat(left({PathToParentFolder},len({PathToParentFolder})-9),\"*\"), \"*\", \"*\", 3, 3, 0, 1, 0)),\r\n\tisAlarmActiveFiltered(concat(left({PathToParentFolder},len({PathToParentFolder})-9),\"*\"), \"*\", \"*\", 3, 3, 0, 1, 0),\r\n\t0)",
+        "name": "WarningAlarm",
+        "tagType": "AtomicTag",
+        "valueSource": "expr"
+      }
+    ]
+  },
+  {
+    "name": "AnalogueInput",
+    "parameters": {
+      "Description": {
+        "dataType": "String",
+        "value": null
+      },
+      "EngMax": {
+        "dataType": "Float",
+        "value": 100.0
+      },
+      "EngMin": {
+        "dataType": "Float",
+        "value": 0.0
+      },
+      "EngUnits": {
+        "dataType": "String",
+        "value": ""
+      },
+      "MaxAlarmPriority": {
+        "dataType": "Integer",
+        "value": 3
+      },
+      "cfgRegNum": {
+        "dataType": "String",
+        "value": null
+      },
+      "popupTemplate": {
+        "dataType": "String",
+        "value": "popup-analogue-input"
+      }
+    },
+    "tagType": "UdtType",
+    "typeColor": -16721664,
+    "typeId": "_v1/BaseUDTs/PLC",
+    "tags": [
+      {
+        "dataType": "Float4",
+        "name": "_EngMax",
+        "tagType": "AtomicTag",
+        "value": {
+          "bindType": "parameter",
+          "binding": "{EngMax}"
+        },
+        "valueSource": "memory"
+      },
+      {
+        "dataType": "Float4",
+        "name": "_EngMin",
+        "tagType": "AtomicTag",
+        "value": {
+          "bindType": "parameter",
+          "binding": "{EngMin}"
+        },
+        "valueSource": "memory"
+      },
+      {
+        "dataType": "String",
+        "name": "_EngUnits",
+        "tagType": "AtomicTag",
+        "value": {
+          "bindType": "parameter",
+          "binding": "{EngUnits}"
+        },
+        "valueSource": "memory"
+      },
+      {
+        "name": "_Meta",
+        "tagType": "Folder",
+        "tags": [
+          {
+            "dataType": "String",
+            "name": "_Description",
+            "tagType": "AtomicTag",
+            "value": {
+              "bindType": "parameter",
+              "binding": "{Description}"
+            },
+            "valueSource": "memory"
+          },
+          {
+            "dataType": "String",
+            "name": "_ignTagPath",
+            "tagType": "AtomicTag",
+            "value": {
+              "bindType": "parameter",
+              "binding": "{PathToParentFolder}"
+            },
+            "valueSource": "memory"
+          },
+          {
+            "dataType": "String",
+            "name": "_plcTagPath",
+            "tagType": "AtomicTag",
+            "value": {
+              "bindType": "parameter",
+              "binding": "{cfgTagPath}"
+            },
+            "valueSource": "memory"
+          },
+          {
+            "dataType": "String",
+            "name": "_Role",
+            "tagType": "AtomicTag",
+            "value": {
+              "bindType": "parameter",
+              "binding": "{cfgRole}"
+            },
+            "valueSource": "memory"
+          },
+          {
+            "dataType": "String",
+            "name": "regNum",
+            "tagType": "AtomicTag",
+            "value": {
+              "bindType": "parameter",
+              "binding": "{cfgRegNum}"
+            },
+            "valueSource": "memory"
+          }
+        ]
+      },
+      {
+        "name": "Alarming",
+        "tagType": "UdtInstance",
+        "typeId": "_v1/BaseUDTs/Alarming"
+      },
+      {
+        "name": "Config",
+        "tagType": "Folder",
+        "tags": [
+          {
+            "dataType": "Float4",
+            "engHigh": {
+              "bindType": "parameter",
+              "binding": "{EngMax}"
+            },
+            "engLow": {
+              "bindType": "parameter",
+              "binding": "{EngMin}"
+            },
+            "engUnit": {
+              "bindType": "parameter",
+              "binding": "{EngUnits}"
+            },
+            "name": "EngMax",
+            "tagType": "AtomicTag",
+            "value": 0.0,
+            "valueSource": "memory"
+          },
+          {
+            "dataType": "Float4",
+            "engHigh": {
+              "bindType": "parameter",
+              "binding": "{EngMax}"
+            },
+            "engLow": {
+              "bindType": "parameter",
+              "binding": "{EngMin}"
+            },
+            "engUnit": {
+              "bindType": "parameter",
+              "binding": "{EngUnits}"
+            },
+            "name": "EngMin",
+            "tagType": "AtomicTag",
+            "value": 0.0,
+            "valueSource": "memory"
+          },
+          {
+            "dataType": "Float4",
+            "engUnit": "ms",
+            "name": "HighDelay",
+            "tagType": "AtomicTag",
+            "value": 0.0,
+            "valueSource": "memory"
+          },
+          {
+            "dataType": "Boolean",
+            "name": "HighEnable",
+            "tagType": "AtomicTag",
+            "value": false,
+            "valueSource": "memory"
+          },
+          {
+            "dataType": "Float4",
+            "engUnit": "ms",
+            "name": "HighHighDelay",
+            "tagType": "AtomicTag",
+            "value": 0.0,
+            "valueSource": "memory"
+          },
+          {
+            "dataType": "Boolean",
+            "name": "HighHighEnable",
+            "tagType": "AtomicTag",
+            "value": false,
+            "valueSource": "memory"
+          },
+          {
+            "dataType": "Float4",
+            "engHigh": {
+              "bindType": "parameter",
+              "binding": "{EngMax}"
+            },
+            "engLow": {
+              "bindType": "parameter",
+              "binding": "{EngMin}"
+            },
+            "engUnit": {
+              "bindType": "parameter",
+              "binding": "{EngUnits}"
+            },
+            "name": "HighHighValue",
+            "tagType": "AtomicTag",
+            "value": 0.0,
+            "valueSource": "memory"
+          },
+          {
+            "dataType": "Float4",
+            "engHigh": {
+              "bindType": "parameter",
+              "binding": "{EngMax}"
+            },
+            "engLow": {
+              "bindType": "parameter",
+              "binding": "{EngMin}"
+            },
+            "engUnit": {
+              "bindType": "parameter",
+              "binding": "{EngUnits}"
+            },
+            "name": "HighValue",
+            "tagType": "AtomicTag",
+            "value": 0.0,
+            "valueSource": "memory"
+          },
+          {
+            "dataType": "Float4",
+            "engUnit": "ms",
+            "name": "LowDelay",
+            "tagType": "AtomicTag",
+            "value": 0.0,
+            "valueSource": "memory"
+          },
+          {
+            "dataType": "Boolean",
+            "name": "LowEnable",
+            "tagType": "AtomicTag",
+            "value": false,
+            "valueSource": "memory"
+          },
+          {
+            "dataType": "Float4",
+            "engUnit": "ms",
+            "name": "LowLowDelay",
+            "tagType": "AtomicTag",
+            "value": 0.0,
+            "valueSource": "memory"
+          },
+          {
+            "dataType": "Boolean",
+            "name": "LowLowEnable",
+            "tagType": "AtomicTag",
+            "value": false,
+            "valueSource": "memory"
+          },
+          {
+            "dataType": "Float4",
+            "engHigh": {
+              "bindType": "parameter",
+              "binding": "{EngMax}"
+            },
+            "engLow": {
+              "bindType": "parameter",
+              "binding": "{EngMin}"
+            },
+            "engUnit": {
+              "bindType": "parameter",
+              "binding": "{EngUnits}"
+            },
+            "name": "LowLowValue",
+            "tagType": "AtomicTag",
+            "value": 0.0,
+            "valueSource": "memory"
+          },
+          {
+            "dataType": "Float4",
+            "engHigh": {
+              "bindType": "parameter",
+              "binding": "{EngMax}"
+            },
+            "engLow": {
+              "bindType": "parameter",
+              "binding": "{EngMin}"
+            },
+            "engUnit": {
+              "bindType": "parameter",
+              "binding": "{EngUnits}"
+            },
+            "name": "LowValue",
+            "tagType": "AtomicTag",
+            "value": 0.0,
+            "valueSource": "memory"
+          },
+          {
+            "dataType": "Float4",
+            "enabled": false,
+            "engHigh": {
+              "bindType": "parameter",
+              "binding": "{EngMax}"
+            },
+            "engLow": {
+              "bindType": "parameter",
+              "binding": "{EngMin}"
+            },
+            "engUnit": {
+              "bindType": "parameter",
+              "binding": "{EngUnits}"
+            },
+            "name": "Offset",
+            "tagType": "AtomicTag",
+            "value": 0.0,
+            "valueSource": "memory"
+          },
+          {
+            "dataType": "Float4",
+            "engHigh": 32767.0,
+            "engLow": -32767.0,
+            "engUnit": "",
+            "name": "RawMax",
+            "tagType": "AtomicTag",
+            "value": 0.0,
+            "valueSource": "memory"
+          },
+          {
+            "dataType": "Float4",
+            "engHigh": 32767.0,
+            "engLow": -32767.0,
+            "engUnit": "",
+            "name": "RawMin",
+            "tagType": "AtomicTag",
+            "value": 0.0,
+            "valueSource": "memory"
+          }
+        ]
+      },
+      {
+        "dataType": "Float4",
+        "engHigh": {
+          "bindType": "parameter",
+          "binding": "{EngMax}"
+        },
+        "engLow": {
+          "bindType": "parameter",
+          "binding": "{EngMin}"
+        },
+        "engUnit": {
+          "bindType": "parameter",
+          "binding": "{EngUnits}"
+        },
+        "historicalDeadband": 0.2,
+        "historicalDeadbandStyle": "Auto",
+        "historyEnabled": true,
+        "historyMaxAge": 1,
+        "historyMaxAgeUnits": "HOUR",
+        "historyProvider": "Edge Historian",
+        "name": "Eng",
+        "sampleMode": "TagGroup",
+        "tagGroup": "Default",
+        "tagType": "AtomicTag",
+        "value": 0.0,
+        "valueSource": "memory"
+      },
+      {
+        "alarms": [
+          {
+            "activePipeline": {
+              "bindType": "UDTParameter",
+              "value": "{AlertingRosterPath}"
+            },
+            "displayPath": {
+              "bindType": "Expression",
+              "value": "{PathToParentFolder}"
+            },
+            "label": {
+              "bindType": "Expression",
+              "value": "concat({Description},\": Faulted\")"
+            },
+            "name": "Faulted",
+            "priority": {
+              "bindType": "Expression",
+              "value": "{MaxAlarmPriority}"
+            },
+            "setpointA": 1.0
+          }
+        ],
+        "dataType": "Boolean",
+        "name": "Faulted",
+        "tagType": "AtomicTag",
+        "value": false,
+        "valueSource": "memory"
+      },
+      {
+        "alarms": [
+          {
+            "activePipeline": {
+              "bindType": "UDTParameter",
+              "value": "{AlertingRosterPath}"
+            },
+            "displayPath": {
+              "bindType": "Expression",
+              "value": "{PathToParentFolder}"
+            },
+            "label": {
+              "bindType": "Expression",
+              "value": "concat({Description},\": High Alarm\")"
+            },
+            "name": "High Alarm",
+            "priority": {
+              "bindType": "Expression",
+              "value": "{MaxAlarmPriority}-1"
+            },
+            "setpointA": 1.0
+          }
+        ],
+        "dataType": "Boolean",
+        "name": "HighAlarm",
+        "tagType": "AtomicTag",
+        "value": false,
+        "valueSource": "memory"
+      },
+      {
+        "alarms": [
+          {
+            "activePipeline": {
+              "bindType": "UDTParameter",
+              "value": "{AlertingRosterPath}"
+            },
+            "displayPath": {
+              "bindType": "Expression",
+              "value": "{PathToParentFolder}"
+            },
+            "label": {
+              "bindType": "Expression",
+              "value": "concat({Description},\": High High Alarm\")"
+            },
+            "name": "High High Alarm",
+            "priority": {
+              "bindType": "Expression",
+              "value": "{MaxAlarmPriority}"
+            },
+            "setpointA": 1.0
+          }
+        ],
+        "dataType": "Boolean",
+        "name": "HighHighAlarm",
+        "tagType": "AtomicTag",
+        "value": false,
+        "valueSource": "memory"
+      },
+      {
+        "alarms": [
+          {
+            "activePipeline": {
+              "bindType": "UDTParameter",
+              "value": "{AlertingRosterPath}"
+            },
+            "displayPath": {
+              "bindType": "Expression",
+              "value": "{PathToParentFolder}"
+            },
+            "label": {
+              "bindType": "Expression",
+              "value": "concat({Description},\": Low Alarm\")"
+            },
+            "name": "Low Alarm",
+            "priority": {
+              "bindType": "Expression",
+              "value": "{MaxAlarmPriority}-1"
+            },
+            "setpointA": 1.0
+          }
+        ],
+        "dataType": "Boolean",
+        "name": "LowAlarm",
+        "tagType": "AtomicTag",
+        "value": false,
+        "valueSource": "memory"
+      },
+      {
+        "alarms": [
+          {
+            "activePipeline": {
+              "bindType": "UDTParameter",
+              "value": "{AlertingRosterPath}"
+            },
+            "displayPath": {
+              "bindType": "Expression",
+              "value": "{PathToParentFolder}"
+            },
+            "label": {
+              "bindType": "Expression",
+              "value": "concat({Description},\": Low Low Alarm\")"
+            },
+            "name": "Low Low Alarm",
+            "priority": {
+              "bindType": "Expression",
+              "value": "{MaxAlarmPriority}"
+            },
+            "setpointA": 1.0
+          }
+        ],
+        "dataType": "Boolean",
+        "name": "LowLowAlarm",
+        "tagType": "AtomicTag",
+        "value": false,
+        "valueSource": "memory"
+      },
+      {
+        "dataType": "Float4",
+        "engHigh": 32767.0,
+        "engLow": -32767.0,
+        "engUnit": "",
+        "historicalDeadband": 0.2,
+        "historicalDeadbandStyle": "Auto",
+        "historyEnabled": true,
+        "historyMaxAge": 1,
+        "historyMaxAgeUnits": "HOUR",
+        "historyProvider": "History",
+        "name": "Raw",
+        "sampleMode": "TagGroup",
+        "tagGroup": "Default Historical",
+        "tagType": "AtomicTag",
+        "value": 0.0,
+        "valueSource": "memory"
+      },
+      {
+        "dataType": "Boolean",
+        "name": "Reset",
+        "tagType": "AtomicTag",
+        "value": false,
+        "valueSource": "memory"
+      },
+      {
+        "dataType": "Float4",
+        "engHigh": {
+          "bindType": "parameter",
+          "binding": "{EngMax}"
+        },
+        "engLow": {
+          "bindType": "parameter",
+          "binding": "{EngMin}"
+        },
+        "engUnit": {
+          "bindType": "parameter",
+          "binding": "{EngUnits}"
+        },
+        "historicalDeadband": 0.1,
+        "historyEnabled": true,
+        "historyProvider": "Edge Historian",
+        "name": "Setpoint",
+        "sampleMode": "TagGroup",
+        "tagGroup": "Default Historical",
+        "tagType": "AtomicTag",
+        "value": 0.0,
+        "valueSource": "memory"
+      }
+    ]
+  },
+  {
+    "name": "AnalogueOutput",
+    "parameters": {
+      "Description": {
+        "dataType": "String",
+        "value": null
+      },
+      "EngMax": {
+        "dataType": "Float",
+        "value": 100.0
+      },
+      "EngMin": {
+        "dataType": "Float",
+        "value": 0.0
+      },
+      "EngUnits": {
+        "dataType": "String",
+        "value": ""
+      },
+      "MaxAlarmPriority": {
+        "dataType": "Integer",
+        "value": 3
+      },
+      "popupTemplate": {
+        "dataType": "String",
+        "value": "popup-analogue-input"
+      }
+    },
+    "tagType": "UdtType",
+    "typeColor": -16721664,
+    "typeId": "_v1/BaseUDTs/PLC",
+    "tags": [
+      {
+        "name": "_Meta",
+        "tagType": "Folder",
+        "tags": [
+          {
+            "dataType": "String",
+            "name": "Description",
+            "tagType": "AtomicTag",
+            "value": {
+              "bindType": "parameter",
+              "binding": "{Description}"
+            },
+            "valueSource": "memory"
+          },
+          {
+            "dataType": "Float4",
+            "name": "EngMax",
+            "tagType": "AtomicTag",
+            "value": {
+              "bindType": "parameter",
+              "binding": "{EngMax}"
+            },
+            "valueSource": "memory"
+          },
+          {
+            "dataType": "Float4",
+            "name": "EngMin",
+            "tagType": "AtomicTag",
+            "value": {
+              "bindType": "parameter",
+              "binding": "{EngMin}"
+            },
+            "valueSource": "memory"
+          },
+          {
+            "dataType": "String",
+            "name": "EngUnits",
+            "tagType": "AtomicTag",
+            "value": {
+              "bindType": "parameter",
+              "binding": "{EngUnits}"
+            },
+            "valueSource": "memory"
+          },
+          {
+            "dataType": "String",
+            "name": "ignTagPath",
+            "tagType": "AtomicTag",
+            "value": {
+              "bindType": "parameter",
+              "binding": "{PathToParentFolder}"
+            },
+            "valueSource": "memory"
+          },
+          {
+            "dataType": "String",
+            "name": "plcTagPath",
+            "tagType": "AtomicTag",
+            "value": {
+              "bindType": "parameter",
+              "binding": "{cfgTagPath}"
+            },
+            "valueSource": "memory"
+          },
+          {
+            "dataType": "String",
+            "name": "Role",
+            "tagType": "AtomicTag",
+            "value": {
+              "bindType": "parameter",
+              "binding": "{cfgRole}"
+            },
+            "valueSource": "memory"
+          }
+        ]
+      },
+      {
+        "name": "Alarming",
+        "tagType": "UdtInstance",
+        "typeId": "_v1/BaseUDTs/Alarming"
+      },
+      {
+        "name": "Config",
+        "tagType": "Folder",
+        "tags": [
+          {
+            "dataType": "Float4",
+            "engHigh": {
+              "bindType": "parameter",
+              "binding": "{EngMax}"
+            },
+            "engLow": {
+              "bindType": "parameter",
+              "binding": "{EngMin}"
+            },
+            "engUnit": {
+              "bindType": "parameter",
+              "binding": "{EngUnits}"
+            },
+            "name": "EngMax",
+            "tagType": "AtomicTag",
+            "value": 0.0,
+            "valueSource": "memory"
+          },
+          {
+            "dataType": "Float4",
+            "engHigh": {
+              "bindType": "parameter",
+              "binding": "{EngMax}"
+            },
+            "engLow": {
+              "bindType": "parameter",
+              "binding": "{EngMin}"
+            },
+            "engUnit": {
+              "bindType": "parameter",
+              "binding": "{EngUnits}"
+            },
+            "name": "EngMin",
+            "tagType": "AtomicTag",
+            "value": 0.0,
+            "valueSource": "memory"
+          },
+          {
+            "dataType": "Float4",
+            "enabled": false,
+            "engHigh": {
+              "bindType": "parameter",
+              "binding": "{EngMax}"
+            },
+            "engLow": {
+              "bindType": "parameter",
+              "binding": "{EngMin}"
+            },
+            "engUnit": {
+              "bindType": "parameter",
+              "binding": "{EngUnits}"
+            },
+            "name": "Offset",
+            "tagType": "AtomicTag",
+            "value": 0.0,
+            "valueSource": "memory"
+          },
+          {
+            "dataType": "Float4",
+            "engHigh": 32767.0,
+            "engLow": -32767.0,
+            "engUnit": "",
+            "name": "RawMax",
+            "tagType": "AtomicTag",
+            "value": 0.0,
+            "valueSource": "memory"
+          },
+          {
+            "dataType": "Float4",
+            "engHigh": 32767.0,
+            "engLow": -32767.0,
+            "engUnit": "",
+            "name": "RawMin",
+            "tagType": "AtomicTag",
+            "value": 0.0,
+            "valueSource": "memory"
+          }
+        ]
+      },
+      {
+        "dataType": "Float4",
+        "engHigh": {
+          "bindType": "parameter",
+          "binding": "{EngMax}"
+        },
+        "engLow": {
+          "bindType": "parameter",
+          "binding": "{EngMin}"
+        },
+        "engUnit": {
+          "bindType": "parameter",
+          "binding": "{EngUnits}"
+        },
+        "historicalDeadband": 0.2,
+        "historicalDeadbandStyle": "Auto",
+        "historyEnabled": true,
+        "historyMaxAge": 1,
+        "historyMaxAgeUnits": "HOUR",
+        "historyProvider": "Edge Historian",
+        "name": "Eng",
+        "sampleMode": "TagGroup",
+        "tagGroup": "Default Historical",
+        "tagType": "AtomicTag",
+        "value": 0.0,
+        "valueSource": "memory"
+      },
+      {
+        "alarms": [
+          {
+            "activePipeline": {
+              "bindType": "UDTParameter",
+              "value": "{AlertingRosterPath}"
+            },
+            "displayPath": {
+              "bindType": "Expression",
+              "value": "{PathToParentFolder}"
+            },
+            "label": {
+              "bindType": "Expression",
+              "value": "concat({Description},\": Faulted\")"
+            },
+            "name": "Faulted",
+            "priority": {
+              "bindType": "Expression",
+              "value": "{MaxAlarmPriority}"
+            },
+            "setpointA": 1.0
+          }
+        ],
+        "dataType": "Boolean",
+        "name": "Faulted",
+        "tagType": "AtomicTag",
+        "value": false,
+        "valueSource": "memory"
+      },
+      {
+        "dataType": "Float4",
+        "engHigh": 32767.0,
+        "engLow": -32767.0,
+        "engUnit": "",
+        "historicalDeadband": 0.2,
+        "historicalDeadbandStyle": "Auto",
+        "historyEnabled": true,
+        "historyMaxAge": 1,
+        "historyMaxAgeUnits": "HOUR",
+        "historyProvider": "History",
+        "name": "Raw",
+        "sampleMode": "TagGroup",
+        "tagGroup": "Default Historical",
+        "tagType": "AtomicTag",
+        "value": 0.0,
+        "valueSource": "memory"
+      },
+      {
+        "dataType": "Boolean",
+        "name": "Reset",
+        "tagType": "AtomicTag",
+        "value": false,
+        "valueSource": "memory"
+      }
+    ]
+  },
+  {
+    "name": "AnaloguePoint",
+    "parameters": {
+      "Description": {
+        "dataType": "String",
+        "value": null
+      },
+      "EngMax": {
+        "dataType": "Float",
+        "value": null
+      },
+      "EngMin": {
+        "dataType": "Float",
+        "value": null
+      },
+      "EngUnits": {
+        "dataType": "String",
+        "value": null
+      },
+      "popupTemplate": {
+        "dataType": "String",
+        "value": "AnalogPoint"
+      }
+    },
+    "tagType": "UdtType",
+    "typeId": "_v1/BaseUDTs/PLC",
+    "tags": [
+      {
+        "dataType": "Float4",
+        "name": "_EngMax",
+        "tagType": "AtomicTag",
+        "value": {
+          "bindType": "parameter",
+          "binding": "{EngMax}"
+        },
+        "valueSource": "memory"
+      },
+      {
+        "dataType": "Float4",
+        "name": "_EngMin",
+        "tagType": "AtomicTag",
+        "value": {
+          "bindType": "parameter",
+          "binding": "{EngMin}"
+        },
+        "valueSource": "memory"
+      },
+      {
+        "dataType": "String",
+        "name": "_EngUnits",
+        "tagType": "AtomicTag",
+        "value": {
+          "bindType": "parameter",
+          "binding": "{EngUnits}"
+        },
+        "valueSource": "memory"
+      },
+      {
+        "name": "_Meta",
+        "tagType": "Folder",
+        "tags": [
+          {
+            "dataType": "String",
+            "name": "Description",
+            "tagType": "AtomicTag",
+            "value": {
+              "bindType": "parameter",
+              "binding": "{Description}"
+            },
+            "valueSource": "memory"
+          },
+          {
+            "dataType": "String",
+            "name": "ignTagPath",
+            "tagType": "AtomicTag",
+            "value": {
+              "bindType": "parameter",
+              "binding": "{PathToParentFolder}"
+            },
+            "valueSource": "memory"
+          },
+          {
+            "dataType": "String",
+            "name": "plcTagPath",
+            "tagType": "AtomicTag",
+            "value": {
+              "bindType": "parameter",
+              "binding": "{cfgTagPath}"
+            },
+            "valueSource": "memory"
+          },
+          {
+            "dataType": "String",
+            "name": "Role",
+            "tagType": "AtomicTag",
+            "value": {
+              "bindType": "parameter",
+              "binding": "{cfgRole}"
+            },
+            "valueSource": "memory"
+          }
+        ]
+      },
+      {
+        "dataType": "Float4",
+        "engHigh": {
+          "bindType": "parameter",
+          "binding": "{EngMax}"
+        },
+        "engLow": {
+          "bindType": "parameter",
+          "binding": "{EngMin}"
+        },
+        "engUnit": {
+          "bindType": "parameter",
+          "binding": "{EngUnits}"
+        },
+        "historicalDeadband": 0.2,
+        "historyEnabled": true,
+        "historyMaxAge": 1,
+        "historyProvider": "History",
+        "name": "value",
+        "sampleMode": "TagGroup",
+        "tagGroup": "Default",
+        "tagType": "AtomicTag",
+        "value": 0.0,
+        "valueSource": "memory"
+      }
+    ]
+  },
+  {
+    "name": "DayTotal",
+    "parameters": {
+      "EngMax": {
+        "dataType": "Integer",
+        "value": 10000
+      },
+      "EngMin": {
+        "dataType": "Integer",
+        "value": 0
+      },
+      "EngUnit": {
+        "dataType": "String",
+        "value": "kg/h"
+      },
+      "cfgFlowTagPath": {
+        "dataType": "String",
+        "value": null
+      },
+      "cfgPLC": {
+        "dataType": "String",
+        "value": "PROLEC_PLC_BOILER"
+      },
+      "cfgRegNum": {
+        "dataType": "Integer",
+        "value": null
+      }
+    },
+    "tagType": "UdtType",
+    "typeId": "_v1/BaseUDTs/PLC",
+    "tags": [
+      {
+        "dataType": "Float4",
+        "engHigh": {
+          "bindType": "parameter",
+          "binding": "{EngMax}"
+        },
+        "engLow": {
+          "bindType": "parameter",
+          "binding": "{EngMin}"
+        },
+        "engUnit": {
+          "bindType": "parameter",
+          "binding": "{EngUnit}"
+        },
+        "name": "CurrentHour",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCPath}[{cfgPLC}]{cfgTagPath}:{cfgRegNum}"
+        },
+        "opcServer": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCServer}"
+        },
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      },
+      {
+        "dataType": "Float4",
+        "engHigh": {
+          "bindType": "parameter",
+          "binding": "{EngMax}"
+        },
+        "engLow": {
+          "bindType": "parameter",
+          "binding": "{EngMin}"
+        },
+        "engUnit": {
+          "bindType": "parameter",
+          "binding": "{EngUnit}"
+        },
+        "name": "InstantFlow",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCPath}[{cfgPLC}]{cfgFlowTagPath}"
+        },
+        "opcServer": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCServer}"
+        },
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      },
+      {
+        "dataType": "Float4",
+        "engHigh": {
+          "bindType": "parameter",
+          "binding": "{EngMax}"
+        },
+        "engLow": {
+          "bindType": "parameter",
+          "binding": "{EngMin}"
+        },
+        "engUnit": {
+          "bindType": "parameter",
+          "binding": "{EngUnit}"
+        },
+        "name": "PreviousHour",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCPath}[{cfgPLC}]{cfgTagPath}:{cfgRegNum+1}"
+        },
+        "opcServer": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCServer}"
+        },
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      },
+      {
+        "dataType": "Float4",
+        "engHigh": {
+          "bindType": "parameter",
+          "binding": "{EngMax}"
+        },
+        "engLow": {
+          "bindType": "parameter",
+          "binding": "{EngMin}"
+        },
+        "engUnit": {
+          "bindType": "parameter",
+          "binding": "{EngUnit}"
+        },
+        "name": "Today",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCPath}[{cfgPLC}]{cfgTagPath}:{cfgRegNum+2}"
+        },
+        "opcServer": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCServer}"
+        },
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      },
+      {
+        "dataType": "Float4",
+        "engHigh": {
+          "bindType": "parameter",
+          "binding": "{EngMax}"
+        },
+        "engLow": {
+          "bindType": "parameter",
+          "binding": "{EngMin}"
+        },
+        "engUnit": {
+          "bindType": "parameter",
+          "binding": "{EngUnit}"
+        },
+        "name": "Yesterday",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCPath}[{cfgPLC}]{cfgTagPath}:{cfgRegNum+3}"
+        },
+        "opcServer": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCServer}"
+        },
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      }
+    ]
+  },
+  {
+    "name": "DigitalInput",
+    "parameters": {
+      "AlarmState": {
+        "dataType": "Integer",
+        "value": null
+      },
+      "Description": {
+        "dataType": "String",
+        "value": null
+      },
+      "IsAlarm": {
+        "dataType": "Integer",
+        "value": null
+      },
+      "MaxAlarmPriority": {
+        "dataType": "Integer",
+        "value": 2
+      },
+      "cfgSlotNum": {
+        "dataType": "String",
+        "value": null
+      },
+      "popupTemplate": {
+        "dataType": "String",
+        "value": ""
+      }
+    },
+    "tagType": "UdtType",
+    "typeId": "_v1/BaseUDTs/PLC",
+    "tags": [
+      {
+        "name": "Alarming",
+        "tagType": "UdtInstance",
+        "typeId": "_v1/BaseUDTs/Alarming"
+      },
+      {
+        "alarms": [
+          {
+            "activePipeline": {
+              "bindType": "UDTParameter",
+              "value": "{AlertingRosterPath}"
+            },
+            "displayPath": {
+              "bindType": "Expression",
+              "value": "{PathToParentFolder}"
+            },
+            "enabled": {
+              "bindType": "Expression",
+              "value": "{IsAlarm} \u003d 1"
+            },
+            "label": {
+              "bindType": "Expression",
+              "value": "concat({Description},\": Alarm\")"
+            },
+            "name": "Faulted",
+            "priority": {
+              "bindType": "Expression",
+              "value": "{MaxAlarmPriority}"
+            },
+            "setpointA": {
+              "bindType": "UDTParameter",
+              "value": "{AlarmState}"
+            }
+          }
+        ],
+        "dataType": "Boolean",
+        "historicalDeadband": 0.1,
+        "historyEnabled": true,
+        "historyMaxAge": 1,
+        "historyProvider": "History",
+        "name": "value",
+        "sampleMode": "TagGroup",
+        "tagGroup": "Default Historical",
+        "tagType": "AtomicTag",
+        "tooltip": {
+          "bindType": "parameter",
+          "binding": "{Description}"
+        },
+        "value": false,
+        "valueSource": "memory"
+      }
+    ]
+  },
+  {
+    "name": "DigitalOutput",
+    "parameters": {
+      "Description": {
+        "dataType": "String",
+        "value": null
+      },
+      "MaxAlarmPriority": {
+        "dataType": "Integer",
+        "value": null
+      },
+      "cfgSlotNum": {
+        "dataType": "String",
+        "value": null
+      },
+      "popupTemplate": {
+        "dataType": "String",
+        "value": ""
+      }
+    },
+    "tagType": "UdtType",
+    "typeId": "_v1/BaseUDTs/PLC",
+    "tags": [
+      {
+        "name": "Alarming",
+        "tagType": "UdtInstance",
+        "typeId": "_v1/BaseUDTs/Alarming"
+      },
+      {
+        "alarms": [
+          {
+            "activePipeline": {
+              "bindType": "UDTParameter",
+              "value": "{AlertingRosterPath}"
+            },
+            "displayPath": {
+              "bindType": "Expression",
+              "value": "{PathToParentFolder}"
+            },
+            "label": {
+              "bindType": "Expression",
+              "value": "concat({Description},\": Faulted\")"
+            },
+            "name": "Faulted",
+            "priority": {
+              "bindType": "Expression",
+              "value": "{MaxAlarmPriority}"
+            },
+            "setpointA": 1.0
+          }
+        ],
+        "dataType": "Boolean",
+        "name": "Faulted",
+        "tagType": "AtomicTag",
+        "value": false,
+        "valueSource": "memory"
+      },
+      {
+        "dataType": "Boolean",
+        "name": "Manual",
+        "tagType": "AtomicTag",
+        "value": false,
+        "valueSource": "memory"
+      },
+      {
+        "dataType": "Boolean",
+        "name": "OpenAuto",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "{PLCName}.{TagPath}.{TagName}"
+        },
+        "opcServer": "Ignition OPC UA Server",
+        "tagType": "AtomicTag",
+        "value": false,
+        "valueSource": "memory"
+      },
+      {
+        "dataType": "Boolean",
+        "historicalDeadband": 0.1,
+        "historyEnabled": true,
+        "historyMaxAge": 1,
+        "historyProvider": "History",
+        "name": "Opened",
+        "sampleMode": "TagGroup",
+        "tagGroup": "Default Historical",
+        "tagType": "AtomicTag",
+        "value": false,
+        "valueSource": "memory"
+      },
+      {
+        "dataType": "Boolean",
+        "name": "OpenManual",
+        "tagType": "AtomicTag",
+        "value": false,
+        "valueSource": "memory"
+      },
+      {
+        "dataType": "Boolean",
+        "name": "Reset",
+        "tagType": "AtomicTag",
+        "value": false,
+        "valueSource": "memory"
+      }
+    ]
+  },
+  {
+    "name": "DigitalPoint",
+    "parameters": {
+      "AlarmState": {
+        "dataType": "Integer",
+        "value": null
+      },
+      "Description": {
+        "dataType": "String",
+        "value": null
+      },
+      "IsAlarm": {
+        "dataType": "Integer",
+        "value": null
+      },
+      "MaxAlarmPriority": {
+        "dataType": "Integer",
+        "value": 2
+      },
+      "popupTemplate": {
+        "dataType": "String",
+        "value": "DigitalPoint"
+      }
+    },
+    "tagType": "UdtType",
+    "typeId": "_v1/BaseUDTs/PLC",
+    "tags": [
+      {
+        "name": "_Meta",
+        "tagType": "Folder",
+        "tags": [
+          {
+            "dataType": "String",
+            "name": "ignTagPath",
+            "tagType": "AtomicTag",
+            "value": {
+              "bindType": "parameter",
+              "binding": "{PathToParentFolder}"
+            },
+            "valueSource": "memory"
+          },
+          {
+            "dataType": "String",
+            "name": "plcTagPath",
+            "tagType": "AtomicTag",
+            "value": {
+              "bindType": "parameter",
+              "binding": "{cfgTagPath}"
+            },
+            "valueSource": "memory"
+          },
+          {
+            "dataType": "String",
+            "name": "Role",
+            "tagType": "AtomicTag",
+            "value": {
+              "bindType": "parameter",
+              "binding": "{cfgRole}"
+            },
+            "valueSource": "memory"
+          }
+        ]
+      },
+      {
+        "name": "Alarming",
+        "tagType": "UdtInstance",
+        "typeId": "_v1/BaseUDTs/Alarming"
+      },
+      {
+        "alarms": [
+          {
+            "activePipeline": {
+              "bindType": "UDTParameter",
+              "value": "{AlertingRosterPath}"
+            },
+            "displayPath": {
+              "bindType": "Expression",
+              "value": "{PathToParentFolder}"
+            },
+            "enabled": {
+              "bindType": "Expression",
+              "value": "{IsAlarm} \u003d 1"
+            },
+            "label": {
+              "bindType": "Expression",
+              "value": "concat({Description},\": Alarm\")"
+            },
+            "name": "Faulted",
+            "priority": {
+              "bindType": "Expression",
+              "value": "{MaxAlarmPriority}"
+            },
+            "setpointA": {
+              "bindType": "UDTParameter",
+              "value": "{AlarmState}"
+            }
+          }
+        ],
+        "dataType": "Boolean",
+        "historicalDeadband": 0.1,
+        "historyEnabled": true,
+        "historyMaxAge": 1,
+        "historyProvider": "History",
+        "name": "value",
+        "sampleMode": "TagGroup",
+        "tagGroup": "Default",
+        "tagType": "AtomicTag",
+        "tooltip": {
+          "bindType": "parameter",
+          "binding": "{Description}"
+        },
+        "value": false,
+        "valueSource": "memory"
+      }
+    ]
+  },
+  {
+    "name": "DOL",
+    "parameters": {
+      "Description": {
+        "dataType": "String",
+        "value": "Motor 01"
+      },
+      "MaxAlarmPriority": {
+        "dataType": "Integer",
+        "value": 4
+      },
+      "cfgMotorType": {
+        "dataType": "String",
+        "value": "Motor"
+      },
+      "popupTemplate": {
+        "dataType": "String",
+        "value": "popup-dol"
+      }
+    },
+    "tagType": "UdtType",
+    "typeColor": -16776961,
+    "typeId": "_v1/BaseUDTs/PLC",
+    "tags": [
+      {
+        "name": "_Meta",
+        "tagType": "Folder",
+        "tags": [
+          {
+            "dataType": "String",
+            "name": "Description",
+            "tagType": "AtomicTag",
+            "value": {
+              "bindType": "parameter",
+              "binding": "{Description}"
+            },
+            "valueSource": "memory"
+          },
+          {
+            "dataType": "String",
+            "name": "ignTagPath",
+            "tagType": "AtomicTag",
+            "value": {
+              "bindType": "parameter",
+              "binding": "{PathToParentFolder}"
+            },
+            "valueSource": "memory"
+          },
+          {
+            "dataType": "String",
+            "name": "plcTagPath",
+            "tagType": "AtomicTag",
+            "value": {
+              "bindType": "parameter",
+              "binding": "{cfgTagPath}"
+            },
+            "valueSource": "memory"
+          },
+          {
+            "dataType": "String",
+            "name": "Role",
+            "tagType": "AtomicTag",
+            "value": {
+              "bindType": "parameter",
+              "binding": "{cfgRole}"
+            },
+            "valueSource": "memory"
+          },
+          {
+            "dataType": "String",
+            "name": "Type",
+            "tagType": "AtomicTag",
+            "value": {
+              "bindType": "parameter",
+              "binding": "{cfgMotorType}"
+            },
+            "valueSource": "memory"
+          }
+        ]
+      },
+      {
+        "name": "Alarming",
+        "tagType": "UdtInstance",
+        "typeId": "_v1/BaseUDTs/Alarming"
+      },
+      {
+        "dataType": "Int4",
+        "engUnit": "%",
+        "name": "AOM",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCPath}[{cfgPLC}]"
+        },
+        "opcServer": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCServer}"
+        },
+        "tagType": "AtomicTag",
+        "value": 0,
+        "valueSource": "opc"
+      },
+      {
+        "alarms": [
+          {
+            "activePipeline": {
+              "bindType": "UDTParameter",
+              "value": "{AlertingRosterPath}"
+            },
+            "displayPath": {
+              "bindType": "Expression",
+              "value": "{PathToParentFolder}"
+            },
+            "label": {
+              "bindType": "Expression",
+              "value": "concat({Description},\": Faulted\")"
+            },
+            "name": "Faulted",
+            "priority": {
+              "bindType": "Expression",
+              "value": "{MaxAlarmPriority}"
+            },
+            "setpointA": 1.0
+          }
+        ],
+        "dataType": "Boolean",
+        "expression": "{[.]State}\u003d2",
+        "name": "Faulted",
+        "tagType": "AtomicTag",
+        "value": false,
+        "valueSource": "expr"
+      },
+      {
+        "alarms": [
+          {
+            "activePipeline": {
+              "bindType": "UDTParameter",
+              "value": "{AlertingRosterPath}"
+            },
+            "displayPath": {
+              "bindType": "UDTParameter",
+              "value": "{PathToParentFolder}"
+            },
+            "label": {
+              "bindType": "Expression",
+              "value": "concat({Description},\": Interlocked\")"
+            },
+            "name": "Interlocked",
+            "setpointA": 1.0
+          }
+        ],
+        "dataType": "Boolean",
+        "name": "Interlocked",
+        "tagType": "AtomicTag",
+        "value": false,
+        "valueSource": "memory"
+      },
+      {
+        "dataType": "Boolean",
+        "historicalDeadbandStyle": "Discrete",
+        "historyEnabled": false,
+        "historyProvider": "DB",
+        "name": "Manual",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCPath}[{cfgPLC}]"
+        },
+        "opcServer": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCServer}"
+        },
+        "tagType": "AtomicTag",
+        "value": false,
+        "valueSource": "memory"
+      },
+      {
+        "dataType": "Boolean",
+        "name": "Reset",
+        "tagType": "AtomicTag",
+        "value": false,
+        "valueSource": "memory"
+      },
+      {
+        "dataType": "Boolean",
+        "name": "Reverse",
+        "tagType": "AtomicTag",
+        "value": false,
+        "valueSource": "memory"
+      },
+      {
+        "dataType": "Boolean",
+        "name": "RunAuto",
+        "tagType": "AtomicTag",
+        "value": false,
+        "valueSource": "memory"
+      },
+      {
+        "dataType": "Float4",
+        "enabled": true,
+        "engUnit": "hr",
+        "name": "RunHours",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCPath}{cfgPLC}!{cfgTagPath}_DFB.RunHours"
+        },
+        "opcServer": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCServer}"
+        },
+        "tagType": "AtomicTag",
+        "value": 0.0,
+        "valueSource": "memory"
+      },
+      {
+        "dataType": "Boolean",
+        "name": "RunManual",
+        "tagType": "AtomicTag",
+        "value": false,
+        "valueSource": "memory"
+      },
+      {
+        "dataType": "Boolean",
+        "expression": "{[.]State}\u003d1",
+        "historyEnabled": true,
+        "historyMaxAge": 1,
+        "historyProvider": "Edge Historian",
+        "name": "Running",
+        "sampleMode": "TagGroup",
+        "tagGroup": "Default Historical",
+        "tagType": "AtomicTag",
+        "value": false,
+        "valueSource": "expr"
+      },
+      {
+        "dataType": "Float4",
+        "name": "StartDelay",
+        "tagType": "AtomicTag",
+        "valueSource": "memory"
+      },
+      {
+        "dataType": "Int4",
+        "name": "State",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCPath}[{cfgPLC}]{cfgTagPath}"
+        },
+        "opcServer": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCServer}"
+        },
+        "tagType": "AtomicTag",
+        "value": 0,
+        "valueSource": "opc"
+      },
+      {
+        "dataType": "Float4",
+        "name": "StopDelay",
+        "tagType": "AtomicTag",
+        "valueSource": "memory"
+      }
+    ]
+  },
+  {
+    "name": "LabelText",
+    "parameters": {
+      "cfgOPCPath": {
+        "dataType": "String",
+        "value": "ns\u003d1;s\u003d"
+      },
+      "cfgOPCServer": {
+        "dataType": "String",
+        "value": "Ignition OPC UA Server"
+      },
+      "cfgPLC": {
+        "dataType": "String",
+        "value": ""
+      },
+      "cfgTagPath": {
+        "dataType": "String",
+        "value": null
+      }
+    },
+    "tagType": "UdtType",
+    "typeColor": -1369834,
+    "typeId": "",
+    "tags": [
+      {
+        "dataType": "DataSet",
+        "name": "LabelText",
+        "tagType": "AtomicTag",
+        "value": "{\"columns\":[{\"name\":\"Value\",\"type\":\"java.lang.Integer\"},{\"name\":\"Text\",\"type\":\"java.lang.String\"}],\"rows\":[[0,\"Label\"]]}",
+        "valueSource": "memory"
+      },
+      {
+        "name": "StatusNumber",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCPath}[{cfgPLC}]{cfgTagPath}"
+        },
+        "opcServer": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCServer}"
+        },
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      }
+    ]
+  },
+  {
+    "name": "PID",
+    "parameters": {
+      "Description": {
+        "dataType": "String",
+        "value": null
+      },
+      "EngUnits": {
+        "dataType": "String",
+        "value": null
+      },
+      "InputTagPath": {
+        "dataType": "String",
+        "value": null
+      },
+      "OutputTagPath": {
+        "dataType": "String",
+        "value": null
+      },
+      "popupTemplate": {
+        "dataType": "String",
+        "value": "PID"
+      }
+    },
+    "tagType": "UdtType",
+    "typeId": "_v1/BaseUDTs/PLC",
+    "tags": [
+      {
+        "dataType": "String",
+        "name": "_EngUnits",
+        "tagType": "AtomicTag",
+        "value": {
+          "bindType": "parameter",
+          "binding": "{EngUnits}"
+        },
+        "valueSource": "memory"
+      },
+      {
+        "name": "Alarming",
+        "tagType": "UdtInstance",
+        "typeId": "_v1/BaseUDTs/Alarming"
+      },
+      {
+        "dataType": "Float4",
+        "historicalDeadband": 0.1,
+        "historyEnabled": true,
+        "historyMaxAge": 1,
+        "historyProvider": "History",
+        "name": "AutoSP",
+        "tagType": "AtomicTag",
+        "value": 0.0,
+        "valueSource": "memory"
+      },
+      {
+        "dataType": "Boolean",
+        "name": "Enable",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "ns\u003d1;s\u003d{CommsPath},X{Offset}.0"
+        },
+        "opcServer": "Ignition OPC UA Server",
+        "tagType": "AtomicTag",
+        "value": false,
+        "valueSource": "memory"
+      },
+      {
+        "dataType": "Float4",
+        "name": "Eng",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "ns\u003d1;s\u003d{CommsPath},REAL{Offset+4}"
+        },
+        "opcServer": "Ignition OPC UA Server",
+        "tagType": "AtomicTag",
+        "value": 0.0,
+        "valueSource": "memory"
+      },
+      {
+        "dataType": "Boolean",
+        "name": "Faulted",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "ns\u003d1;s\u003d{CommsPath},X{Offset}.1"
+        },
+        "opcServer": "Ignition OPC UA Server",
+        "tagType": "AtomicTag",
+        "value": false,
+        "valueSource": "memory"
+      },
+      {
+        "dataType": "Float4",
+        "engHigh": 100000.0,
+        "name": "Kd",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "ns\u003d1;s\u003d{CommsPath},REAL{Offset+24}"
+        },
+        "opcServer": "Ignition OPC UA Server",
+        "tagType": "AtomicTag",
+        "value": 0.0,
+        "valueSource": "memory"
+      },
+      {
+        "dataType": "Float4",
+        "engHigh": 100000.0,
+        "name": "Ki",
+        "tagType": "AtomicTag",
+        "value": 0.0,
+        "valueSource": "memory"
+      },
+      {
+        "dataType": "Float4",
+        "engHigh": 100000.0,
+        "name": "Kp",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "ns\u003d1;s\u003d{CommsPath},REAL{Offset+12}"
+        },
+        "opcServer": "Ignition OPC UA Server",
+        "tagType": "AtomicTag",
+        "value": 0.0,
+        "valueSource": "memory"
+      },
+      {
+        "dataType": "Boolean",
+        "name": "Manual",
+        "tagType": "AtomicTag",
+        "value": false,
+        "valueSource": "memory"
+      },
+      {
+        "dataType": "Float4",
+        "name": "ManualOUT",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "ns\u003d1;s\u003d{CommsPath},REAL{Offset+32}"
+        },
+        "opcServer": "Ignition OPC UA Server",
+        "tagType": "AtomicTag",
+        "value": 0.0,
+        "valueSource": "memory"
+      },
+      {
+        "dataType": "Float4",
+        "name": "ManualSP",
+        "tagType": "AtomicTag",
+        "value": 0.0,
+        "valueSource": "memory"
+      },
+      {
+        "dataType": "Int4",
+        "name": "Mode",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "ns\u003d1;s\u003d{CommsPath},I{Offset+2}"
+        },
+        "opcServer": "Ignition OPC UA Server",
+        "tagType": "AtomicTag",
+        "value": 0,
+        "valueSource": "memory"
+      },
+      {
+        "dataType": "Float4",
+        "historicalDeadband": 0.2,
+        "historyEnabled": true,
+        "historyMaxAge": 1,
+        "historyProvider": "History",
+        "name": "Output",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "ns\u003d1;s\u003d{CommsPath},REAL{Offset+28}"
+        },
+        "opcServer": "Ignition OPC UA Server",
+        "sampleMode": "TagGroup",
+        "tagGroup": "Default Historical",
+        "tagType": "AtomicTag",
+        "value": 0.0,
+        "valueSource": "memory"
+      },
+      {
+        "dataType": "Float4",
+        "name": "RampRate",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "ns\u003d1;s\u003d{CommsPath},REAL{Offset+52}"
+        },
+        "opcServer": "Ignition OPC UA Server",
+        "tagType": "AtomicTag",
+        "value": 0.0,
+        "valueSource": "memory"
+      },
+      {
+        "dataType": "Boolean",
+        "name": "Reset",
+        "tagType": "AtomicTag",
+        "value": false,
+        "valueSource": "memory"
+      },
+      {
+        "name": "Setup",
+        "tagType": "Folder",
+        "tags": [
+          {
+            "dataType": "Float4",
+            "name": "InputMax",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d{CommsPath},REAL{Offset+40}"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "value": 0.0,
+            "valueSource": "memory"
+          },
+          {
+            "dataType": "Float4",
+            "name": "InputMin",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d{CommsPath},REAL{Offset+36}"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "value": 0.0,
+            "valueSource": "memory"
+          },
+          {
+            "dataType": "Boolean",
+            "name": "Invert",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d{CommsPath},X{Offset+56}"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "value": false,
+            "valueSource": "memory"
+          },
+          {
+            "dataType": "Float4",
+            "name": "OutputMax",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d{CommsPath},REAL{Offset+48}"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "value": 0.0,
+            "valueSource": "memory"
+          },
+          {
+            "dataType": "Float4",
+            "name": "OutputMin",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d{CommsPath},REAL{Offset+44}"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "value": 0.0,
+            "valueSource": "memory"
+          }
+        ]
+      },
+      {
+        "dataType": "Float4",
+        "engHigh": 100000.0,
+        "name": "Td",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "ns\u003d1;s\u003d{CommsPath},REAL{Offset+20}"
+        },
+        "opcServer": "Ignition OPC UA Server",
+        "tagType": "AtomicTag",
+        "value": 0.0,
+        "valueSource": "memory"
+      },
+      {
+        "dataType": "Float4",
+        "engHigh": 100000.0,
+        "name": "Ti",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "ns\u003d1;s\u003d{CommsPath},REAL{Offset+16}"
+        },
+        "opcServer": "Ignition OPC UA Server",
+        "tagType": "AtomicTag",
+        "value": 0.0,
+        "valueSource": "memory"
+      }
+    ]
+  },
+  {
+    "name": "PLC",
+    "parameters": {
+      "AlertingRosterPath": {
+        "dataType": "String",
+        "value": ""
+      },
+      "Description": {
+        "dataType": "String",
+        "value": null
+      },
+      "MaxAlarmPriority": {
+        "dataType": "Integer",
+        "value": 2
+      },
+      "cfgOPCPath": {
+        "dataType": "String",
+        "value": "ns\u003d1;s\u003d"
+      },
+      "cfgOPCServer": {
+        "dataType": "String",
+        "value": "Ignition OPC UA Server"
+      },
+      "cfgPLC": {
+        "dataType": "String",
+        "value": ""
+      },
+      "cfgRole": {
+        "dataType": "String",
+        "value": null
+      },
+      "cfgTagPath": {
+        "dataType": "String",
+        "value": null
+      },
+      "popupTemplate": {
+        "dataType": "String",
+        "value": null
+      }
+    },
+    "tagType": "UdtType",
+    "typeId": ""
+  },
+  {
+    "name": "PowerMeter",
+    "parameters": {
+      "Description": {
+        "dataType": "String",
+        "value": null
+      },
+      "Device": {
+        "dataType": "String",
+        "value": ""
+      },
+      "MaximumCurrent": {
+        "dataType": "Integer",
+        "value": null
+      },
+      "PMType": {
+        "dataType": "Integer",
+        "value": null
+      },
+      "UnitID": {
+        "dataType": "Integer",
+        "value": 1
+      }
+    },
+    "tagType": "UdtType",
+    "tags": [
+      {
+        "name": "Alarming",
+        "tagType": "UdtInstance",
+        "typeId": "_v1/BaseUDTs/Alarming"
+      },
+      {
+        "dataType": "Float4",
+        "engUnit": "A",
+        "name": "Current A",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "[{Device}]{UnitID}.HRF3000"
+        },
+        "opcServer": "Ignition OPC UA Server",
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      },
+      {
+        "dataType": "Float4",
+        "engUnit": "A",
+        "name": "Current B",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "[{Device}]{UnitID}.HRF3002"
+        },
+        "opcServer": "Ignition OPC UA Server",
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      },
+      {
+        "dataType": "Float4",
+        "engUnit": "A",
+        "name": "Current C",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "[{Device}]{UnitID}.HRF3004"
+        },
+        "opcServer": "Ignition OPC UA Server",
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      },
+      {
+        "dataType": "Float4",
+        "engUnit": "A",
+        "historicalDeadband": 0.2,
+        "historyEnabled": true,
+        "historyMaxAge": 1,
+        "historyProvider": "History",
+        "name": "Current Total",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "[{Device}]{UnitID}.HRF3010"
+        },
+        "opcServer": "Ignition OPC UA Server",
+        "sampleMode": "TagGroup",
+        "tagGroup": "Default Historical",
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      },
+      {
+        "dataType": "String",
+        "name": "Description",
+        "tagType": "AtomicTag",
+        "value": {
+          "bindType": "parameter",
+          "binding": "{Description}"
+        },
+        "valueSource": "memory"
+      },
+      {
+        "dataType": "Float4",
+        "engUnit": "MWh",
+        "expression": "{[.]Energy Delivered Total}/1000000.0",
+        "name": "Energy Delivered Scaled",
+        "tagType": "AtomicTag",
+        "valueSource": "expr"
+      },
+      {
+        "dataType": "Int8",
+        "engUnit": "Wh",
+        "name": "Energy Delivered Total",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "[{Device}]{UnitID}.HRI_643216"
+        },
+        "opcServer": "Ignition OPC UA Server",
+        "scaleMode": "Off",
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      },
+      {
+        "name": "MaximumCurrent",
+        "tagType": "AtomicTag",
+        "value": {
+          "bindType": "parameter",
+          "binding": "{MaximumCurrent}"
+        },
+        "valueSource": "memory"
+      },
+      {
+        "dataType": "Float4",
+        "name": "Power Factor",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "[{Device}]{UnitID}.HRF3084"
+        },
+        "opcServer": "Ignition OPC UA Server",
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      },
+      {
+        "dataType": "Float4",
+        "executionMode": "EventDriven",
+        "expression": "if({[.]Power Factor}\u003e1\u0026\u0026{[.]Power Factor}\u003c2,\r\n\t2-{[.]Power Factor},\r\n\t\tif({[.]Power Factor}\u003c-1\u0026\u0026{[.]Power Factor}\u003e-2,\r\n\t\t\t-2-{[.]Power Factor},\r\n\t\t\t\t{[.]Power Factor}))\r\n",
+        "name": "Power Factor Scaled",
+        "sourceTagPath": {
+          "bindType": "parameter",
+          "binding": "if {[.]Power Factor} \u003e 1 and {[.]Power Factor} \u003c 2 then\r\n\t2 - {[.]Power Factor}\r\nelseif Me.PowerFactor \u003c -1 and Me.PowerFactor \u003e -2 then\r\n\t-2 - {[.]Power Factor};\r\nelse\r\n\t{[.]Power Factor};\r\nendif;\r\n"
+        },
+        "tagType": "AtomicTag",
+        "valueSource": "expr"
+      },
+      {
+        "dataType": "Float4",
+        "expression": "({[.]THDi A} + {[.]THDi B} + {[.]THDi C}) / 3.0",
+        "name": "THDi",
+        "tagType": "AtomicTag",
+        "valueSource": "expr"
+      },
+      {
+        "dataType": "Float4",
+        "name": "THDi A",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "[{Device}]{UnitID}.HRF21300"
+        },
+        "opcServer": "Ignition OPC UA Server",
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      },
+      {
+        "dataType": "Float4",
+        "name": "THDi B",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "[{Device}]{UnitID}.HRF21302"
+        },
+        "opcServer": "Ignition OPC UA Server",
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      },
+      {
+        "dataType": "Float4",
+        "name": "THDi C",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "[{Device}]{UnitID}.HRF21304"
+        },
+        "opcServer": "Ignition OPC UA Server",
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      },
+      {
+        "dataType": "Float4",
+        "engUnit": "V",
+        "historicalDeadband": 0.5,
+        "historyEnabled": true,
+        "historyMaxAge": 1,
+        "historyProvider": "History",
+        "name": "Voltage LL",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "[{Device}]{UnitID}.HRF3026"
+        },
+        "opcServer": "Ignition OPC UA Server",
+        "sampleMode": "TagGroup",
+        "tagGroup": "Default Historical",
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      },
+      {
+        "dataType": "Float4",
+        "engUnit": "V",
+        "historicalDeadband": 0.5,
+        "historyEnabled": true,
+        "historyMaxAge": 1,
+        "historyProvider": "History",
+        "name": "Voltage LN",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "[{Device}]{UnitID}.HRF3036"
+        },
+        "opcServer": "Ignition OPC UA Server",
+        "sampleMode": "TagGroup",
+        "tagGroup": "Default Historical",
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      }
+    ]
+  },
+  {
+    "name": "Sequence",
+    "parameters": {
+      "Description": {
+        "dataType": "String",
+        "value": null
+      },
+      "MaxAlarmPriority": {
+        "dataType": "Integer",
+        "value": 2
+      },
+      "cfgOPCPath": {
+        "dataType": "String",
+        "value": "ns\u003d1;s\u003d"
+      },
+      "cfgOPCServer": {
+        "dataType": "String",
+        "value": "Ignition OPC UA Server"
+      },
+      "cfgPLC": {
+        "dataType": "String",
+        "value": ""
+      },
+      "cfgTagPath": {
+        "dataType": "String",
+        "value": null
+      },
+      "popupTemplate": {
+        "dataType": "String",
+        "value": null
+      }
+    },
+    "tagType": "UdtType",
+    "typeId": "_v1/BaseUDTs/PLC",
+    "tags": [
+      {
+        "name": "_Meta",
+        "tagType": "Folder",
+        "tags": [
+          {
+            "dataType": "String",
+            "name": "Description",
+            "tagType": "AtomicTag",
+            "value": {
+              "bindType": "parameter",
+              "binding": "{Description}"
+            },
+            "valueSource": "memory"
+          },
+          {
+            "dataType": "String",
+            "name": "ignTagPath",
+            "tagType": "AtomicTag",
+            "value": {
+              "bindType": "parameter",
+              "binding": "{PathToParentFolder}"
+            },
+            "valueSource": "memory"
+          },
+          {
+            "dataType": "String",
+            "name": "plcTagPath",
+            "tagType": "AtomicTag",
+            "value": {
+              "bindType": "parameter",
+              "binding": "{cfgTagPath}"
+            },
+            "valueSource": "memory"
+          }
+        ]
+      },
+      {
+        "historyEnabled": true,
+        "historyProvider": "Historian",
+        "name": "AOM",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCPath}[{cfgPLC}]{cfgTagPath}.AOM"
+        },
+        "opcServer": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCServer}"
+        },
+        "tagGroup": "Default Historical",
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      },
+      {
+        "dataType": "DataSet",
+        "name": "SequenceInformation",
+        "tagType": "AtomicTag",
+        "value": "{\"columns\":[{\"name\":\"SequenceNumber\",\"type\":\"java.lang.Integer\"},{\"name\":\"SequenceText\",\"type\":\"java.lang.String\"}],\"rows\":[[0,\"OFF\"],[1,\"NOT USED\"],[2,\"NOT USED\"],[3,\"NOT USED\"],[4,\"NOT USED\"],[5,\"NOT USED\"],[6,\"NOT USED\"],[7,\"NOT USED\"],[8,\"NOT USED\"],[9,\"NOT USED\"],[10,\"NOT USED\"]]}",
+        "valueSource": "memory"
+      },
+      {
+        "historyEnabled": true,
+        "historyProvider": "Historian",
+        "name": "StepNumber",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCPath}[{cfgPLC}]{cfgTagPath}.Step"
+        },
+        "opcServer": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCServer}"
+        },
+        "tagGroup": "Default Historical",
+        "tagType": "AtomicTag",
+        "value": 0,
+        "valueSource": "memory"
+      },
+      {
+        "name": "StepTimerAcc",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCPath}[{cfgPLC}]{cfgTagPath}.StepTimer.ACC"
+        },
+        "opcServer": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCServer}"
+        },
+        "tagType": "AtomicTag",
+        "valueSource": "memory"
+      },
+      {
+        "expression": "{[.]StepTimerPre}-{[.]StepTimerAcc}",
+        "name": "StepTimerLeft",
+        "tagType": "AtomicTag",
+        "valueSource": "memory"
+      },
+      {
+        "name": "StepTimerPre",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCPath}[{cfgPLC}]{cfgTagPath}.StepTimer.PRE"
+        },
+        "opcServer": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCServer}"
+        },
+        "tagType": "AtomicTag",
+        "valueSource": "memory"
+      }
+    ]
+  },
+  {
+    "name": "Setpoint",
+    "parameters": {
+      "Description": {
+        "dataType": "String",
+        "value": null
+      },
+      "EngMax": {
+        "dataType": "Float",
+        "value": null
+      },
+      "EngMin": {
+        "dataType": "Float",
+        "value": null
+      },
+      "EngUnits": {
+        "dataType": "String",
+        "value": null
+      },
+      "popupTemplate": {
+        "dataType": "String",
+        "value": "AnalogPoint"
+      }
+    },
+    "tagType": "UdtType",
+    "typeId": "_v1/BaseUDTs/PLC",
+    "tags": [
+      {
+        "dataType": "String",
+        "name": "_Description",
+        "tagType": "AtomicTag",
+        "value": {
+          "bindType": "parameter",
+          "binding": "{Description}"
+        },
+        "valueSource": "memory"
+      },
+      {
+        "dataType": "Float4",
+        "name": "_EngMax",
+        "tagType": "AtomicTag",
+        "value": {
+          "bindType": "parameter",
+          "binding": "{EngMax}"
+        },
+        "valueSource": "memory"
+      },
+      {
+        "dataType": "Float4",
+        "name": "_EngMin",
+        "tagType": "AtomicTag",
+        "value": {
+          "bindType": "parameter",
+          "binding": "{EngMin}"
+        },
+        "valueSource": "memory"
+      },
+      {
+        "dataType": "String",
+        "name": "_EngUnits",
+        "tagType": "AtomicTag",
+        "value": {
+          "bindType": "parameter",
+          "binding": "{EngUnits}"
+        },
+        "valueSource": "memory"
+      },
+      {
+        "dataType": "String",
+        "name": "_ignTagPath",
+        "tagType": "AtomicTag",
+        "value": {
+          "bindType": "parameter",
+          "binding": "{PathToParentFolder}"
+        },
+        "valueSource": "memory"
+      },
+      {
+        "dataType": "String",
+        "name": "_plcTagPath",
+        "tagType": "AtomicTag",
+        "value": {
+          "bindType": "parameter",
+          "binding": "{cfgTagPath}"
+        },
+        "valueSource": "memory"
+      },
+      {
+        "dataType": "String",
+        "name": "_Role",
+        "tagType": "AtomicTag",
+        "value": {
+          "bindType": "parameter",
+          "binding": "{cfgRole}"
+        },
+        "valueSource": "memory"
+      },
+      {
+        "dataType": "Float4",
+        "engHigh": {
+          "bindType": "parameter",
+          "binding": "{EngMax}"
+        },
+        "engLow": {
+          "bindType": "parameter",
+          "binding": "{EngMin}"
+        },
+        "engUnit": {
+          "bindType": "parameter",
+          "binding": "{EngUnits}"
+        },
+        "formatString": "#,##0.0#",
+        "historicalDeadband": 0.2,
+        "historyEnabled": true,
+        "historyMaxAge": 1,
+        "historyProvider": "Edge Historian",
+        "name": "value",
+        "sampleMode": "OnChange",
+        "tagGroup": "Default",
+        "tagType": "AtomicTag",
+        "value": 0.0,
+        "valueSource": "memory"
+      }
+    ]
+  },
+  {
+    "name": "ValveControl",
+    "parameters": {
+      "Description": {
+        "dataType": "String",
+        "value": "Motor 01"
+      },
+      "MaxAlarmPriority": {
+        "dataType": "Integer",
+        "value": 2
+      },
+      "popupTemplate": {
+        "dataType": "String",
+        "value": "ControlValve"
+      }
+    },
+    "tagType": "UdtType",
+    "typeColor": -30070,
+    "typeId": "_v1/BaseUDTs/PLC",
+    "tags": [
+      {
+        "name": "_Meta",
+        "tagType": "Folder",
+        "tags": [
+          {
+            "dataType": "String",
+            "name": "Description",
+            "tagType": "AtomicTag",
+            "value": {
+              "bindType": "parameter",
+              "binding": "{Description}"
+            },
+            "valueSource": "memory"
+          },
+          {
+            "dataType": "String",
+            "name": "ignTagPath",
+            "tagType": "AtomicTag",
+            "value": {
+              "bindType": "parameter",
+              "binding": "{PathToParentFolder}"
+            },
+            "valueSource": "memory"
+          },
+          {
+            "dataType": "String",
+            "name": "plcTagPath",
+            "tagType": "AtomicTag",
+            "value": {
+              "bindType": "parameter",
+              "binding": "{cfgTagPath}"
+            },
+            "valueSource": "memory"
+          },
+          {
+            "dataType": "String",
+            "name": "Role",
+            "tagType": "AtomicTag",
+            "value": {
+              "bindType": "parameter",
+              "binding": "{cfgRole}"
+            },
+            "valueSource": "memory"
+          }
+        ]
+      },
+      {
+        "name": "Alarming",
+        "tagType": "UdtInstance",
+        "typeId": "_v1/BaseUDTs/Alarming"
+      },
+      {
+        "name": "Config",
+        "tagType": "Folder",
+        "tags": [
+          {
+            "dataType": "Float4",
+            "engHigh": 100.0,
+            "engLow": 0.0,
+            "engUnit": "%",
+            "name": "InEngMax",
+            "tagType": "AtomicTag",
+            "value": 0.0,
+            "valueSource": "memory"
+          },
+          {
+            "dataType": "Float4",
+            "engUnit": "%",
+            "name": "InEngMin",
+            "tagType": "AtomicTag",
+            "value": 0.0,
+            "valueSource": "memory"
+          },
+          {
+            "dataType": "Float4",
+            "engUnit": "%",
+            "name": "InRawMax",
+            "tagType": "AtomicTag",
+            "value": 0.0,
+            "valueSource": "memory"
+          },
+          {
+            "dataType": "Float4",
+            "engHigh": 32767.0,
+            "engLow": -32767.0,
+            "engUnit": "",
+            "name": "InRawMin",
+            "tagType": "AtomicTag",
+            "value": 0.0,
+            "valueSource": "memory"
+          },
+          {
+            "dataType": "Float4",
+            "engUnit": "%",
+            "name": "OutEngMax",
+            "tagType": "AtomicTag",
+            "value": 0.0,
+            "valueSource": "memory"
+          },
+          {
+            "dataType": "Float4",
+            "engUnit": "%",
+            "name": "OutEngMin",
+            "tagType": "AtomicTag",
+            "value": 0.0,
+            "valueSource": "memory"
+          },
+          {
+            "dataType": "Float4",
+            "engHigh": 32767.0,
+            "engLow": -32767.0,
+            "engUnit": "",
+            "name": "OutRawMax",
+            "tagType": "AtomicTag",
+            "value": 0.0,
+            "valueSource": "memory"
+          },
+          {
+            "dataType": "Float4",
+            "engHigh": 32767.0,
+            "engLow": -32767.0,
+            "engUnit": "",
+            "name": "OutRawMin",
+            "tagType": "AtomicTag",
+            "value": 0.0,
+            "valueSource": "memory"
+          }
+        ]
+      },
+      {
+        "alarms": [
+          {
+            "activePipeline": {
+              "bindType": "UDTParameter",
+              "value": "{AlertingRosterPath}"
+            },
+            "displayPath": {
+              "bindType": "Expression",
+              "value": "{PathToParentFolder}"
+            },
+            "label": {
+              "bindType": "Expression",
+              "value": "concat({Description},\": Faulted\")"
+            },
+            "name": "Faulted",
+            "priority": {
+              "bindType": "Expression",
+              "value": "{MaxAlarmPriority}"
+            },
+            "setpointA": 1.0
+          }
+        ],
+        "dataType": "Boolean",
+        "name": "Faulted",
+        "tagType": "AtomicTag",
+        "value": false,
+        "valueSource": "memory"
+      },
+      {
+        "dataType": "Float4",
+        "engHigh": 32767.0,
+        "engLow": -32767.0,
+        "engUnit": "",
+        "name": "InRaw",
+        "tagType": "AtomicTag",
+        "value": 0.0,
+        "valueSource": "memory"
+      },
+      {
+        "alarms": [
+          {
+            "activePipeline": {
+              "bindType": "UDTParameter",
+              "value": "{AlertingRosterPath}"
+            },
+            "displayPath": {
+              "bindType": "UDTParameter",
+              "value": "{PathToParentFolder}"
+            },
+            "label": {
+              "bindType": "Expression",
+              "value": "concat({Description},\": Interlocked\")"
+            },
+            "name": "Interlocked",
+            "setpointA": 1.0
+          }
+        ],
+        "dataType": "Boolean",
+        "name": "Interlocked",
+        "tagType": "AtomicTag",
+        "value": false,
+        "valueSource": "memory"
+      },
+      {
+        "dataType": "Boolean",
+        "historicalDeadbandStyle": "Discrete",
+        "historyEnabled": false,
+        "historyProvider": "DB",
+        "name": "Manual",
+        "tagType": "AtomicTag",
+        "value": false,
+        "valueSource": "memory"
+      },
+      {
+        "dataType": "Float4",
+        "engHigh": 32767.0,
+        "engLow": -32767.0,
+        "engUnit": "",
+        "name": "OutRaw",
+        "tagType": "AtomicTag",
+        "value": 0.0,
+        "valueSource": "memory"
+      },
+      {
+        "dataType": "Float4",
+        "engUnit": "%",
+        "historicalDeadband": 0.2,
+        "historyEnabled": true,
+        "historyMaxAge": 1,
+        "historyProvider": "Edge Historian",
+        "name": "Position",
+        "sampleMode": "TagGroup",
+        "tagGroup": "Default",
+        "tagType": "AtomicTag",
+        "value": 0.0,
+        "valueSource": "memory"
+      },
+      {
+        "dataType": "Float4",
+        "engUnit": "%",
+        "name": "PositionAuto",
+        "tagType": "AtomicTag",
+        "value": 0.0,
+        "valueSource": "memory"
+      },
+      {
+        "dataType": "Float4",
+        "engUnit": "%",
+        "name": "PositionManual",
+        "tagType": "AtomicTag",
+        "value": 0.0,
+        "valueSource": "memory"
+      },
+      {
+        "dataType": "Float4",
+        "engUnit": "%/s",
+        "name": "RampRate",
+        "tagType": "AtomicTag",
+        "value": 0.0,
+        "valueSource": "memory"
+      },
+      {
+        "dataType": "Boolean",
+        "name": "Reset",
+        "tagType": "AtomicTag",
+        "value": false,
+        "valueSource": "memory"
+      },
+      {
+        "dataType": "Int4",
+        "name": "State",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCPath}[{cfgPLC}]"
+        },
+        "opcServer": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCServer}"
+        },
+        "tagType": "AtomicTag",
+        "value": 0,
+        "valueSource": "opc"
+      }
+    ]
+  },
+  {
+    "name": "ValveDigital",
+    "parameters": {
+      "Description": {
+        "dataType": "String",
+        "value": null
+      },
+      "MaxAlarmPriority": {
+        "dataType": "Integer",
+        "value": null
+      },
+      "cfgPLC": {
+        "dataType": "String",
+        "value": "PROLEC_PLC_BOILER"
+      },
+      "cfgRole": {
+        "dataType": "String",
+        "value": ""
+      },
+      "popupTemplate": {
+        "dataType": "String",
+        "value": "Solenoid"
+      }
+    },
+    "tagType": "UdtType",
+    "typeColor": -13686,
+    "typeId": "_v1/BaseUDTs/PLC",
+    "tags": [
+      {
+        "name": "_Meta",
+        "tagType": "Folder",
+        "tags": [
+          {
+            "dataType": "String",
+            "name": "Description",
+            "tagType": "AtomicTag",
+            "value": {
+              "bindType": "parameter",
+              "binding": "{Description}"
+            },
+            "valueSource": "memory"
+          },
+          {
+            "dataType": "String",
+            "name": "ignTagPath",
+            "tagType": "AtomicTag",
+            "value": {
+              "bindType": "parameter",
+              "binding": "{PathToParentFolder}"
+            },
+            "valueSource": "memory"
+          },
+          {
+            "dataType": "String",
+            "name": "plcTagPath",
+            "tagType": "AtomicTag",
+            "value": {
+              "bindType": "parameter",
+              "binding": "{cfgTagPath}"
+            },
+            "valueSource": "memory"
+          },
+          {
+            "dataType": "String",
+            "name": "Role",
+            "tagType": "AtomicTag",
+            "value": {
+              "bindType": "parameter",
+              "binding": "{cfgRole}"
+            },
+            "valueSource": "memory"
+          }
+        ]
+      },
+      {
+        "name": "Alarming",
+        "tagType": "UdtInstance",
+        "typeId": "_v1/BaseUDTs/Alarming"
+      },
+      {
+        "alarms": [
+          {
+            "activePipeline": {
+              "bindType": "UDTParameter",
+              "value": "{AlertingRosterPath}"
+            },
+            "displayPath": {
+              "bindType": "Expression",
+              "value": "{PathToParentFolder}"
+            },
+            "label": {
+              "bindType": "Expression",
+              "value": "concat({Description},\": Faulted\")"
+            },
+            "name": "Faulted",
+            "priority": {
+              "bindType": "Expression",
+              "value": "{MaxAlarmPriority}"
+            },
+            "setpointA": 1.0
+          }
+        ],
+        "dataType": "Boolean",
+        "name": "Faulted",
+        "tagType": "AtomicTag",
+        "value": false,
+        "valueSource": "memory"
+      },
+      {
+        "alarms": [
+          {
+            "activePipeline": {
+              "bindType": "UDTParameter",
+              "value": "{AlertingRosterPath}"
+            },
+            "displayPath": {
+              "bindType": "UDTParameter",
+              "value": "{PathToParentFolder}"
+            },
+            "label": {
+              "bindType": "Expression",
+              "value": "concat({Description},\": Interlocked\")"
+            },
+            "name": "Interlocked",
+            "setpointA": 1.0
+          }
+        ],
+        "dataType": "Boolean",
+        "name": "Interlocked",
+        "tagType": "AtomicTag",
+        "value": false,
+        "valueSource": "memory"
+      },
+      {
+        "dataType": "Boolean",
+        "name": "Manual",
+        "tagType": "AtomicTag",
+        "value": false,
+        "valueSource": "memory"
+      },
+      {
+        "dataType": "Boolean",
+        "name": "OpenAuto",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "{PLCName}.{TagPath}.{TagName}"
+        },
+        "opcServer": "Ignition OPC UA Server",
+        "tagType": "AtomicTag",
+        "value": false,
+        "valueSource": "memory"
+      },
+      {
+        "dataType": "Boolean",
+        "historicalDeadband": 0.1,
+        "historyEnabled": true,
+        "historyMaxAge": 1,
+        "historyProvider": "History",
+        "name": "Opened",
+        "sampleMode": "TagGroup",
+        "tagGroup": "Default",
+        "tagType": "AtomicTag",
+        "value": false,
+        "valueSource": "memory"
+      },
+      {
+        "dataType": "Boolean",
+        "name": "OpenManual",
+        "tagType": "AtomicTag",
+        "value": false,
+        "valueSource": "memory"
+      },
+      {
+        "dataType": "Boolean",
+        "name": "Reset",
+        "tagType": "AtomicTag",
+        "value": false,
+        "valueSource": "memory"
+      },
+      {
+        "dataType": "Int4",
+        "name": "State",
+        "tagType": "AtomicTag",
+        "value": 0,
+        "valueSource": "memory"
+      }
+    ]
+  },
+  {
+    "name": "VSD",
+    "parameters": {
+      "Description": {
+        "dataType": "String",
+        "value": "Motor 01"
+      },
+      "MaxAlarmPriority": {
+        "dataType": "Integer",
+        "value": 2
+      },
+      "MaxFrequency": {
+        "dataType": "Float",
+        "value": 50.0
+      },
+      "MotorRPM": {
+        "dataType": "Float",
+        "value": 1470.0
+      },
+      "Type": {
+        "dataType": "String",
+        "value": "Motor"
+      },
+      "cfgRole": {
+        "dataType": "String",
+        "value": "Prolec_Ignition_Boiler_Operator"
+      },
+      "popupTemplate": {
+        "dataType": "String",
+        "value": "popup-vsd"
+      }
+    },
+    "tagType": "UdtType",
+    "typeColor": -12058625,
+    "typeId": "_v1/BaseUDTs/PLC",
+    "tags": [
+      {
+        "name": "_Meta",
+        "tagType": "Folder",
+        "tags": [
+          {
+            "dataType": "String",
+            "name": "Description",
+            "tagType": "AtomicTag",
+            "value": {
+              "bindType": "parameter",
+              "binding": "{Description}"
+            },
+            "valueSource": "memory"
+          },
+          {
+            "dataType": "String",
+            "name": "ignTagPath",
+            "tagType": "AtomicTag",
+            "value": {
+              "bindType": "parameter",
+              "binding": "{PathToParentFolder}"
+            },
+            "valueSource": "memory"
+          },
+          {
+            "dataType": "String",
+            "name": "plcTagPath",
+            "tagType": "AtomicTag",
+            "value": {
+              "bindType": "parameter",
+              "binding": "{cfgTagPath}"
+            },
+            "valueSource": "memory"
+          },
+          {
+            "dataType": "String",
+            "name": "Type",
+            "tagType": "AtomicTag",
+            "value": {
+              "bindType": "parameter",
+              "binding": "{Type}"
+            },
+            "valueSource": "memory"
+          }
+        ]
+      },
+      {
+        "dataType": "Float4",
+        "engUnit": "A",
+        "historicalDeadband": 0.2,
+        "historyEnabled": true,
+        "historyMaxAge": 1,
+        "historyProvider": "Edge Historian",
+        "name": "ActualCurrent",
+        "sampleMode": "TagGroup",
+        "tagGroup": "Default Historical",
+        "tagType": "AtomicTag",
+        "value": 0.0,
+        "valueSource": "memory"
+      },
+      {
+        "dataType": "Float4",
+        "engHigh": 50.0,
+        "engUnit": "Hz",
+        "historicalDeadband": 0.2,
+        "historyEnabled": true,
+        "historyMaxAge": 1,
+        "historyProvider": "Edge Historian",
+        "name": "ActualFrequency",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCPath}[{cfgPLC}]{cfgTagPath}"
+        },
+        "opcServer": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCServer}"
+        },
+        "sampleMode": "TagGroup",
+        "scaleMode": "Linear",
+        "scaledHigh": 1.0,
+        "tagGroup": "Default",
+        "tagType": "AtomicTag",
+        "value": 0.0,
+        "valueSource": "opc"
+      },
+      {
+        "dataType": "Float4",
+        "engUnit": "kW",
+        "historicalDeadband": 0.2,
+        "historyEnabled": true,
+        "historyMaxAge": 1,
+        "historyProvider": "Edge Historian",
+        "name": "ActualPower",
+        "sampleMode": "TagGroup",
+        "tagGroup": "Default Historical",
+        "tagType": "AtomicTag",
+        "value": 0.0,
+        "valueSource": "memory"
+      },
+      {
+        "dataType": "Float4",
+        "engUnit": "rpm",
+        "historicalDeadband": 0.2,
+        "historyEnabled": true,
+        "historyMaxAge": 1,
+        "historyProvider": "Edge Historian",
+        "name": "ActualRPM",
+        "sampleMode": "TagGroup",
+        "tagGroup": "Default Historical",
+        "tagType": "AtomicTag",
+        "value": 0.0,
+        "valueSource": "memory"
+      },
+      {
+        "dataType": "Float4",
+        "engUnit": "T%",
+        "historicalDeadband": 0.2,
+        "historyEnabled": true,
+        "historyMaxAge": 1,
+        "historyProvider": "Edge Historian",
+        "name": "ActualTorque",
+        "sampleMode": "TagGroup",
+        "tagGroup": "Default Historical",
+        "tagType": "AtomicTag",
+        "value": 0.0,
+        "valueSource": "memory"
+      },
+      {
+        "name": "Alarming",
+        "tagType": "UdtInstance",
+        "typeId": "_v1/BaseUDTs/Alarming"
+      },
+      {
+        "dataType": "Int4",
+        "engUnit": "%",
+        "name": "AOM",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCPath}[{cfgPLC}]{cfgTagPath}"
+        },
+        "opcServer": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCServer}"
+        },
+        "tagType": "AtomicTag",
+        "value": 0,
+        "valueSource": "memory"
+      },
+      {
+        "dataType": "Float4",
+        "engUnit": "V",
+        "historicalDeadband": 0.2,
+        "historyEnabled": true,
+        "historyMaxAge": 1,
+        "historyProvider": "",
+        "name": "DCVoltage",
+        "sampleMode": "TagGroup",
+        "tagGroup": "Default Historical",
+        "tagType": "AtomicTag",
+        "value": 0.0,
+        "valueSource": "memory"
+      },
+      {
+        "alarms": [
+          {
+            "activePipeline": {
+              "bindType": "UDTParameter",
+              "value": "{AlertingRosterPath}"
+            },
+            "displayPath": {
+              "bindType": "Expression",
+              "value": "{PathToParentFolder}"
+            },
+            "label": {
+              "bindType": "Expression",
+              "value": "concat({Description},\": Faulted\")"
+            },
+            "name": "Faulted",
+            "priority": {
+              "bindType": "Expression",
+              "value": "{MaxAlarmPriority}"
+            },
+            "setpointA": 1.0
+          }
+        ],
+        "dataType": "Boolean",
+        "expression": "{[.]State}\u003e\u003d2",
+        "name": "Faulted",
+        "tagType": "AtomicTag",
+        "value": false,
+        "valueSource": "expr"
+      },
+      {
+        "alarms": [
+          {
+            "activePipeline": {
+              "bindType": "UDTParameter",
+              "value": "{AlertingRosterPath}"
+            },
+            "displayPath": {
+              "bindType": "UDTParameter",
+              "value": "{PathToParentFolder}"
+            },
+            "label": {
+              "bindType": "Expression",
+              "value": "concat({Description},\": Interlocked\")"
+            },
+            "name": "Interlocked",
+            "setpointA": 1.0
+          }
+        ],
+        "dataType": "Boolean",
+        "name": "Interlocked",
+        "tagType": "AtomicTag",
+        "value": false,
+        "valueSource": "memory"
+      },
+      {
+        "dataType": "Boolean",
+        "historicalDeadbandStyle": "Discrete",
+        "historyEnabled": false,
+        "historyProvider": "DB",
+        "name": "Manual",
+        "tagType": "AtomicTag",
+        "value": false,
+        "valueSource": "memory"
+      },
+      {
+        "dataType": "Boolean",
+        "name": "Reset",
+        "tagType": "AtomicTag",
+        "value": false,
+        "valueSource": "memory"
+      },
+      {
+        "dataType": "Boolean",
+        "name": "Reverse",
+        "tagType": "AtomicTag",
+        "value": false,
+        "valueSource": "memory"
+      },
+      {
+        "dataType": "Boolean",
+        "name": "RunAuto",
+        "tagType": "AtomicTag",
+        "value": false,
+        "valueSource": "memory"
+      },
+      {
+        "dataType": "Float4",
+        "enabled": true,
+        "engUnit": "hr",
+        "name": "RunHours",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCPath}{cfgPLC}!{cfgTagPath}_DFB.RunHours"
+        },
+        "opcServer": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCServer}"
+        },
+        "tagType": "AtomicTag",
+        "value": 0.0,
+        "valueSource": "memory"
+      },
+      {
+        "dataType": "Boolean",
+        "name": "RunManual",
+        "tagType": "AtomicTag",
+        "value": false,
+        "valueSource": "memory"
+      },
+      {
+        "dataType": "Boolean",
+        "expression": "{[.]State}\u003d1",
+        "historicalDeadband": 0.1,
+        "historyEnabled": true,
+        "historyMaxAge": 1,
+        "historyProvider": "Edge Historian",
+        "name": "Running",
+        "sampleMode": "TagGroup",
+        "tagGroup": "Default Historical",
+        "tagType": "AtomicTag",
+        "value": false,
+        "valueSource": "expr"
+      },
+      {
+        "dataType": "Float4",
+        "engHigh": 50.0,
+        "engUnit": "Hz",
+        "historicalDeadband": 0.2,
+        "historyEnabled": true,
+        "historyMaxAge": 1,
+        "historyProvider": "Edge Historian",
+        "name": "Speed",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCPath}[{cfgPLC}]{cfgTagPath}"
+        },
+        "opcServer": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCServer}"
+        },
+        "sampleMode": "TagGroup",
+        "scaleMode": "Linear",
+        "scaledHigh": 1.0,
+        "tagGroup": "Default",
+        "tagType": "AtomicTag",
+        "value": 0.0,
+        "valueSource": "opc"
+      },
+      {
+        "dataType": "Float4",
+        "engHigh": 50.0,
+        "engUnit": "Hz",
+        "name": "SpeedAuto",
+        "scaleMode": "Linear",
+        "scaledHigh": 1.0,
+        "tagType": "AtomicTag",
+        "value": 0.0,
+        "valueSource": "memory"
+      },
+      {
+        "dataType": "Float4",
+        "engUnit": "Hz",
+        "name": "SpeedManual",
+        "scaleMode": "Linear",
+        "scaledHigh": 1.0,
+        "tagType": "AtomicTag",
+        "value": 0.0,
+        "valueSource": "memory"
+      },
+      {
+        "dataType": "Float4",
+        "name": "StartDelay",
+        "tagType": "AtomicTag",
+        "valueSource": "memory"
+      },
+      {
+        "dataType": "Int4",
+        "engUnit": "%",
+        "name": "State",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCPath}[{cfgPLC}]{cfgTagPath}"
+        },
+        "opcServer": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCServer}"
+        },
+        "tagType": "AtomicTag",
+        "value": 0,
+        "valueSource": "opc"
+      },
+      {
+        "dataType": "Float4",
+        "name": "StopDelay",
+        "tagType": "AtomicTag",
+        "valueSource": "memory"
+      }
+    ]
+  },
+  {
+    "name": "WeekTotal",
+    "parameters": {
+      "EngMax": {
+        "dataType": "Integer",
+        "value": 10000
+      },
+      "EngMin": {
+        "dataType": "Integer",
+        "value": 0
+      },
+      "EngUnit": {
+        "dataType": "String",
+        "value": "kg/h"
+      },
+      "cfgFlowTagPath": {
+        "dataType": "String",
+        "value": null
+      },
+      "cfgPLC": {
+        "dataType": "String",
+        "value": "PROLEC_PLC_BOILER"
+      },
+      "cfgRegNum": {
+        "dataType": "Integer",
+        "value": null
+      },
+      "cfgResetTagPath": {
+        "dataType": "String",
+        "value": null
+      }
+    },
+    "tagType": "UdtType",
+    "typeId": "_v1/BaseUDTs/PLC",
+    "tags": [
+      {
+        "dataType": "Float4",
+        "engHigh": {
+          "bindType": "parameter",
+          "binding": "{EngMax}"
+        },
+        "engLow": {
+          "bindType": "parameter",
+          "binding": "{EngMin}"
+        },
+        "engUnit": {
+          "bindType": "parameter",
+          "binding": "{EngUnit}"
+        },
+        "historyEnabled": false,
+        "historyProvider": "Edge Historian",
+        "name": "_InstantFlow",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCPath}[{cfgPLC}]{cfgFlowTagPath}"
+        },
+        "opcServer": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCServer}"
+        },
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      },
+      {
+        "dataType": "Float4",
+        "engHigh": {
+          "bindType": "parameter",
+          "binding": "{EngMax}"
+        },
+        "engLow": {
+          "bindType": "parameter",
+          "binding": "{EngMin}"
+        },
+        "engUnit": {
+          "bindType": "parameter",
+          "binding": "{EngUnit}"
+        },
+        "historyEnabled": false,
+        "historyProvider": "Edge Historian",
+        "name": "_LastWeek",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCPath}[{cfgPLC}]{cfgTagPath}:{cfgRegNum+3}"
+        },
+        "opcServer": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCServer}"
+        },
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      },
+      {
+        "dataType": "Boolean",
+        "engHigh": {
+          "bindType": "parameter",
+          "binding": "{EngMax}"
+        },
+        "engLow": {
+          "bindType": "parameter",
+          "binding": "{EngMin}"
+        },
+        "engUnit": {
+          "bindType": "parameter",
+          "binding": "{EngUnit}"
+        },
+        "historyEnabled": false,
+        "historyProvider": "Edge Historian",
+        "name": "_Reset",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCPath}[{cfgPLC}]{cfgResetTagPath}"
+        },
+        "opcServer": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCServer}"
+        },
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      },
+      {
+        "dataType": "Float4",
+        "engHigh": {
+          "bindType": "parameter",
+          "binding": "{EngMax}"
+        },
+        "engLow": {
+          "bindType": "parameter",
+          "binding": "{EngMin}"
+        },
+        "engUnit": {
+          "bindType": "parameter",
+          "binding": "{EngUnit}"
+        },
+        "historyEnabled": false,
+        "historyProvider": "Edge Historian",
+        "name": "_ThisWeek",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCPath}[{cfgPLC}]{cfgTagPath}:{cfgRegNum+2}"
+        },
+        "opcServer": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCServer}"
+        },
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      },
+      {
+        "dataType": "Float4",
+        "engHigh": {
+          "bindType": "parameter",
+          "binding": "{EngMax}"
+        },
+        "engLow": {
+          "bindType": "parameter",
+          "binding": "{EngMin}"
+        },
+        "engUnit": {
+          "bindType": "parameter",
+          "binding": "{EngUnit}"
+        },
+        "historyEnabled": false,
+        "historyProvider": "Edge Historian",
+        "name": "_Today",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCPath}[{cfgPLC}]{cfgTagPath}:{cfgRegNum}"
+        },
+        "opcServer": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCServer}"
+        },
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      },
+      {
+        "dataType": "Float4",
+        "engHigh": {
+          "bindType": "parameter",
+          "binding": "{EngMax}"
+        },
+        "engLow": {
+          "bindType": "parameter",
+          "binding": "{EngMin}"
+        },
+        "engUnit": {
+          "bindType": "parameter",
+          "binding": "{EngUnit}"
+        },
+        "historyEnabled": false,
+        "historyProvider": "Edge Historian",
+        "name": "_Yesterday",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCPath}[{cfgPLC}]{cfgTagPath}:{cfgRegNum+1}"
+        },
+        "opcServer": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCServer}"
+        },
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      },
+      {
+        "name": "LastWeek",
+        "parameters": {
+          "Description": {
+            "dataType": "String",
+            "value": {
+              "bindType": "parameter",
+              "binding": "{Description}: Last Week"
+            }
+          },
+          "EngMax": {
+            "dataType": "Float",
+            "value": {
+              "bindType": "parameter",
+              "binding": "{EngMax}"
+            }
+          },
+          "EngMin": {
+            "dataType": "Float",
+            "value": {
+              "bindType": "parameter",
+              "binding": "{EngMin}"
+            }
+          },
+          "EngUnits": {
+            "dataType": "String",
+            "value": {
+              "bindType": "parameter",
+              "binding": "{EngUnit}"
+            }
+          },
+          "cfgPLC": {
+            "dataType": "String",
+            "value": {
+              "bindType": "parameter",
+              "binding": "{cfgPLC}"
+            }
+          },
+          "cfgTagPath": {
+            "dataType": "String",
+            "value": {
+              "bindType": "parameter",
+              "binding": "{cfgTagPath}"
+            }
+          }
+        },
+        "tagType": "UdtInstance",
+        "typeId": "_v1/BaseUDTs/AnaloguePoint",
+        "tags": [
+          {
+            "formatString": "#,##0.00",
+            "name": "value",
+            "sourceTagPath": "[.]../_LastWeek",
+            "tagType": "AtomicTag",
+            "valueSource": "reference"
+          }
+        ]
+      },
+      {
+        "name": "ThisWeek",
+        "parameters": {
+          "Description": {
+            "dataType": "String",
+            "value": {
+              "bindType": "parameter",
+              "binding": "{Description}: This Week"
+            }
+          },
+          "EngMax": {
+            "dataType": "Float",
+            "value": {
+              "bindType": "parameter",
+              "binding": "{EngMax}"
+            }
+          },
+          "EngMin": {
+            "dataType": "Float",
+            "value": {
+              "bindType": "parameter",
+              "binding": "{EngMin}"
+            }
+          },
+          "EngUnits": {
+            "dataType": "String",
+            "value": {
+              "bindType": "parameter",
+              "binding": "{EngUnit}"
+            }
+          },
+          "cfgPLC": {
+            "dataType": "String",
+            "value": {
+              "bindType": "parameter",
+              "binding": "{cfgPLC}"
+            }
+          },
+          "cfgTagPath": {
+            "dataType": "String",
+            "value": {
+              "bindType": "parameter",
+              "binding": "{cfgTagPath}"
+            }
+          }
+        },
+        "tagType": "UdtInstance",
+        "typeId": "_v1/BaseUDTs/AnaloguePoint",
+        "tags": [
+          {
+            "name": "value",
+            "sourceTagPath": "[.]../_ThisWeek",
+            "tagType": "AtomicTag",
+            "valueSource": "reference"
+          }
+        ]
+      },
+      {
+        "name": "Today",
+        "parameters": {
+          "Description": {
+            "dataType": "String",
+            "value": {
+              "bindType": "parameter",
+              "binding": "{Description}: Today"
+            }
+          },
+          "EngMax": {
+            "dataType": "Float",
+            "value": {
+              "bindType": "parameter",
+              "binding": "{EngMax}"
+            }
+          },
+          "EngMin": {
+            "dataType": "Float",
+            "value": {
+              "bindType": "parameter",
+              "binding": "{EngMin}"
+            }
+          },
+          "EngUnits": {
+            "dataType": "String",
+            "value": {
+              "bindType": "parameter",
+              "binding": "{EngUnit}"
+            }
+          },
+          "cfgPLC": {
+            "dataType": "String",
+            "value": {
+              "bindType": "parameter",
+              "binding": "{cfgPLC}"
+            }
+          },
+          "cfgTagPath": {
+            "dataType": "String",
+            "value": {
+              "bindType": "parameter",
+              "binding": "{cfgTagPath}"
+            }
+          }
+        },
+        "tagType": "UdtInstance",
+        "typeId": "_v1/BaseUDTs/AnaloguePoint",
+        "tags": [
+          {
+            "name": "value",
+            "sourceTagPath": "[.]../_Today",
+            "tagType": "AtomicTag",
+            "valueSource": "reference"
+          }
+        ]
+      },
+      {
+        "name": "Yesterday",
+        "parameters": {
+          "Description": {
+            "dataType": "String",
+            "value": {
+              "bindType": "parameter",
+              "binding": "{Description}: Yesterday"
+            }
+          },
+          "EngMax": {
+            "dataType": "Float",
+            "value": {
+              "bindType": "parameter",
+              "binding": "{EngMax}"
+            }
+          },
+          "EngMin": {
+            "dataType": "Float",
+            "value": {
+              "bindType": "parameter",
+              "binding": "{EngMin}"
+            }
+          },
+          "EngUnits": {
+            "dataType": "String",
+            "value": {
+              "bindType": "parameter",
+              "binding": "{EngUnit}"
+            }
+          },
+          "cfgPLC": {
+            "dataType": "String",
+            "value": {
+              "bindType": "parameter",
+              "binding": "{cfgPLC}"
+            }
+          },
+          "cfgTagPath": {
+            "dataType": "String",
+            "value": {
+              "bindType": "parameter",
+              "binding": "{cfgTagPath}"
+            }
+          }
+        },
+        "tagType": "UdtInstance",
+        "typeId": "_v1/BaseUDTs/AnaloguePoint",
+        "tags": [
+          {
+            "formatString": "#,##0.##",
+            "name": "value",
+            "sourceTagPath": "[.]../_Yesterday",
+            "tagType": "AtomicTag",
+            "valueSource": "reference"
+          }
+        ]
+      }
+    ]
+  }
+]

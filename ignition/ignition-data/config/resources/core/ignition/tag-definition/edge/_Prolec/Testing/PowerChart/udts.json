@@ -1,0 +1,61 @@
+[
+  {
+    "name": "AnalogueInput",
+    "parameters": {
+      "Description": {
+        "dataType": "String",
+        "value": "Backend Temperature"
+      },
+      "EngMax": {
+        "dataType": "Float",
+        "value": 1500.0
+      },
+      "EngUnits": {
+        "dataType": "String",
+        "value": "°C"
+      },
+      "cfgRegNum": {
+        "dataType": "Integer",
+        "value": 50
+      },
+      "cfgTagPath": {
+        "dataType": "String",
+        "value": "N105"
+      },
+      "popupTemplate": {
+        "dataType": "String",
+        "value": "popup-analogue-point"
+      }
+    },
+    "tagType": "UdtInstance",
+    "typeId": "Batching/DerivedUDTs/AnalogueInput",
+    "tags": [
+      {
+        "name": "Config",
+        "tagType": "Folder",
+        "tags": [
+          {
+            "name": "EngMax",
+            "tagType": "AtomicTag",
+            "value": 100.0
+          },
+          {
+            "name": "EngMin",
+            "tagType": "AtomicTag",
+            "value": 0.0
+          },
+          {
+            "name": "RawMax",
+            "tagType": "AtomicTag",
+            "value": 27648.0
+          }
+        ]
+      },
+      {
+        "name": "Eng",
+        "tagType": "AtomicTag",
+        "valueSource": "memory"
+      }
+    ]
+  }
+]

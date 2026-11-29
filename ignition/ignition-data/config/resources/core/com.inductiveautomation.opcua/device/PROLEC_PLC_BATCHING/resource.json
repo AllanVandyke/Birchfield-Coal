@@ -1,0 +1,19 @@
+{
+  "scope": "A",
+  "description": "Batching PLC",
+  "version": 1,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "config.json"
+  ],
+  "attributes": {
+    "lastModification": {
+      "actor": "Prolec",
+      "timestamp": "2026-09-21T02:24:58Z"
+    },
+    "uuid": "9dd92f71-1f80-41be-94c1-a8d249821e8c",
+    "lastModificationSignature": "429b1b183613623467bf9fd9100ad7931e0691b12fecdbefa288758ebac99fad",
+    "enabled": true
+  }
+}

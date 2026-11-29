@@ -1,0 +1,72 @@
+[
+  {
+    "name": "DOC",
+    "tagType": "UdtInstance",
+    "typeId": "_v1/Recipe"
+  },
+  {
+    "name": "DOMESTIC",
+    "tagType": "UdtInstance",
+    "typeId": "_v1/Recipe"
+  },
+  {
+    "name": "GDC Rec Centre",
+    "tagType": "UdtInstance",
+    "typeId": "_v1/Recipe"
+  },
+  {
+    "name": "Generic Customer",
+    "tagType": "UdtInstance",
+    "typeId": "_v1/Recipe"
+  },
+  {
+    "name": "GH Foster",
+    "tagType": "UdtInstance",
+    "typeId": "_v1/Recipe"
+  },
+  {
+    "name": "Grey Main School",
+    "tagType": "UdtInstance",
+    "typeId": "_v1/Recipe"
+  },
+  {
+    "name": "Greymouth High School",
+    "tagType": "UdtInstance",
+    "typeId": "_v1/Recipe"
+  },
+  {
+    "name": "Greymouth Seaside Holiday Park",
+    "tagType": "UdtInstance",
+    "typeId": "_v1/Recipe"
+  },
+  {
+    "name": "Hari Hari Hotel",
+    "tagType": "UdtInstance",
+    "typeId": "_v1/Recipe"
+  },
+  {
+    "name": "Mines Rescue",
+    "tagType": "UdtInstance",
+    "typeId": "_v1/Recipe"
+  },
+  {
+    "name": "Rangiora Landscapes",
+    "tagType": "UdtInstance",
+    "typeId": "_v1/Recipe"
+  },
+  {
+    "name": "ROA Employees",
+    "tagType": "UdtInstance",
+    "typeId": "_v1/Recipe"
+  },
+  {
+    "name": "Runanaga School",
+    "tagType": "UdtInstance",
+    "typeId": "_v1/Recipe"
+  },
+  {
+    "name": "South Westland Area School",
+    "tagType": "UdtInstance",
+    "typeId": "_v1/Recipe"
+  }
+]

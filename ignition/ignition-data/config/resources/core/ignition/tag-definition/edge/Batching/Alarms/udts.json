@@ -1,0 +1,610 @@
+[
+  {
+    "name": "AlarmWord00",
+    "parameters": {
+      "AlarmMessage00": {
+        "dataType": "String",
+        "value": "Boiler 1 Remote Stop Active"
+      },
+      "AlarmMessage01": {
+        "dataType": "String",
+        "value": "Boiler 1 Phase Fail"
+      },
+      "AlarmMessage02": {
+        "dataType": "String",
+        "value": "Boiler 1 MTHW Pump 1 VSD Fault"
+      },
+      "AlarmMessage03": {
+        "dataType": "String",
+        "value": "Boiler 1 MTHW Pump 2 VSD Fault"
+      },
+      "AlarmMessage04": {
+        "dataType": "String",
+        "value": "Boiler 1 Extra Low Water Level Lockout"
+      },
+      "AlarmMessage05": {
+        "dataType": "String",
+        "value": "Boiler 1 FD Fan Speed Feedback Error"
+      },
+      "AlarmMessage06": {
+        "dataType": "String",
+        "value": "Boiler 1 High Feed Water Pressure Fault"
+      },
+      "AlarmMessage07": {
+        "dataType": "String",
+        "value": "Boiler 1 Fuel Screw Speed Feedback Fault"
+      },
+      "AlarmMessage08": {
+        "dataType": "String",
+        "value": "Boiler 1 Feed Water Pump 1 Start Fault"
+      },
+      "AlarmMessage09": {
+        "dataType": "String",
+        "value": "Boiler 1 Feed Water Pump 1 Low Pressure Fault"
+      },
+      "AlarmMessage10": {
+        "dataType": "String",
+        "value": "Boiler 1 Feed Pump 1 Comms Fault"
+      },
+      "AlarmMessage11": {
+        "dataType": "String",
+        "value": "Boiler 1 Feed Water Pump 2 Start Fault"
+      },
+      "AlarmMessage12": {
+        "dataType": "String",
+        "value": "Boiler 1 Feed Water Pump 2 Low Pressure Fault"
+      },
+      "AlarmMessage13": {
+        "dataType": "String",
+        "value": "Boiler 1 High Water Level Alarm"
+      },
+      "AlarmMessage14": {
+        "dataType": "String",
+        "value": "Boiler 1 High Baghouse Inlet Temperature Fault"
+      },
+      "Description": {
+        "dataType": "String",
+        "value": "Alarm Word 00"
+      },
+      "MaxAlarmPriority": {
+        "dataType": "Integer",
+        "value": 4
+      },
+      "cfgTagPath": {
+        "dataType": "String",
+        "value": "N20:10"
+      }
+    },
+    "tagType": "UdtInstance",
+    "typeId": "Batching/DerivedUDTs/AlarmWord16",
+    "tags": [
+      {
+        "name": "Tag",
+        "tagType": "AtomicTag",
+        "value": 0
+      }
+    ]
+  },
+  {
+    "name": "AlarmWord01",
+    "parameters": {
+      "AlarmMessage00": {
+        "dataType": "String",
+        "value": "Boiler 2 Backend Temperature Tx Fault"
+      },
+      "AlarmMessage01": {
+        "dataType": "String",
+        "value": "Boiler 1 High Steam Pressure Fault"
+      },
+      "AlarmMessage02": {
+        "dataType": "String",
+        "value": "Boiler 2 Over Temperature Tx Fault"
+      },
+      "AlarmMessage03": {
+        "dataType": "String",
+        "value": "Boiler 1 High Backend Temperature Fault"
+      },
+      "AlarmMessage04": {
+        "dataType": "String",
+        "value": "Boiler 1 Low Backend Temperature Fault"
+      },
+      "AlarmMessage05": {
+        "dataType": "String",
+        "value": "Boiler 1 FD Fan Start Fault"
+      },
+      "AlarmMessage06": {
+        "dataType": "String",
+        "value": "Boiler 1 FD Fan Rotation Fault"
+      },
+      "AlarmMessage07": {
+        "dataType": "String",
+        "value": "Boiler 1 Primary Fan Low Combustion Air Pressure Fault"
+      },
+      "AlarmMessage08": {
+        "dataType": "String",
+        "value": "Boiler 1 Primary Fan High Combustion Air Pressure Fault"
+      },
+      "AlarmMessage09": {
+        "dataType": "String",
+        "value": "Boiler 2 Return Temperature Tx Fault"
+      },
+      "AlarmMessage10": {
+        "dataType": "String",
+        "value": "Boiler 2 Flow Temperature Tx Fault"
+      },
+      "AlarmMessage11": {
+        "dataType": "String",
+        "value": "Boiler 1 Secondary Air Fan Start Fault"
+      },
+      "AlarmMessage12": {
+        "dataType": "String",
+        "value": "Boiler 1 ID Fan Rotation Fault"
+      },
+      "AlarmMessage13": {
+        "dataType": "String",
+        "value": "Boiler 1 ID Fan Start Fault"
+      },
+      "AlarmMessage14": {
+        "dataType": "String",
+        "value": "Boiler 1 High Water Level Fault"
+      },
+      "Description": {
+        "dataType": "String",
+        "value": "Alarm Word 00"
+      },
+      "MaxAlarmPriority": {
+        "dataType": "Integer",
+        "value": 4
+      },
+      "cfgTagPath": {
+        "dataType": "String",
+        "value": "N20:11"
+      }
+    },
+    "tagType": "UdtInstance",
+    "typeId": "Batching/DerivedUDTs/AlarmWord16"
+  },
+  {
+    "name": "AlarmWord02",
+    "parameters": {
+      "AlarmMessage00": {
+        "dataType": "String",
+        "value": "Boiler 1 Coal Screw Start Fault"
+      },
+      "AlarmMessage01": {
+        "dataType": "String",
+        "value": "Boiler 1 Over Temperature Tx Fault"
+      },
+      "AlarmMessage02": {
+        "dataType": "String",
+        "value": "Boiler 1 Fuel System Not Enabled"
+      },
+      "AlarmMessage03": {
+        "dataType": "String",
+        "value": "Boiler 1 Ash Screw Start Fault"
+      },
+      "AlarmMessage04": {
+        "dataType": "String",
+        "value": "Boiler 1 Low Level Setpoint Fault"
+      },
+      "AlarmMessage05": {
+        "dataType": "String",
+        "value": "Boiler 1 General Controls MCB Tripped"
+      },
+      "AlarmMessage06": {
+        "dataType": "String",
+        "value": "Boiler 1 Flow Temperature Tx Fault"
+      },
+      "AlarmMessage07": {
+        "dataType": "String",
+        "value": "Boiler 1 O2 Meter Tx Fault"
+      },
+      "AlarmMessage08": {
+        "dataType": "String",
+        "value": "Boiler 1 Backend Temperature Tx Fault"
+      },
+      "AlarmMessage09": {
+        "dataType": "String",
+        "value": "Boiler 1 Steam Flow Tx Fault"
+      },
+      "AlarmMessage10": {
+        "dataType": "String",
+        "value": "Boiler 1 Backend Temperature Tx Fault"
+      },
+      "AlarmMessage11": {
+        "dataType": "String",
+        "value": "Boiler 1 ID Fan Comms Fault"
+      },
+      "AlarmMessage12": {
+        "dataType": "String",
+        "value": "Boiler 1 FD Fan Comms Fault"
+      },
+      "AlarmMessage13": {
+        "dataType": "String",
+        "value": "Boiler 1 Fuel Screw Comms Fault"
+      },
+      "AlarmMessage14": {
+        "dataType": "String",
+        "value": "Boiler 1 Door Switch Activated [With FD Fan]"
+      },
+      "AlarmMessage15": {
+        "dataType": "String",
+        "value": ""
+      },
+      "Description": {
+        "dataType": "String",
+        "value": "Alarm Word 02"
+      },
+      "MaxAlarmPriority": {
+        "dataType": "Integer",
+        "value": 4
+      },
+      "cfgTagPath": {
+        "dataType": "String",
+        "value": "N20:12"
+      }
+    },
+    "tagType": "UdtInstance",
+    "typeId": "Batching/DerivedUDTs/AlarmWord16",
+    "tags": [
+      {
+        "name": "Tag",
+        "tagType": "AtomicTag",
+        "value": 0
+      }
+    ]
+  },
+  {
+    "name": "AlarmWord03",
+    "parameters": {
+      "AlarmMessage00": {
+        "dataType": "String",
+        "value": "Boiler 1 Fuel System Fault"
+      },
+      "AlarmMessage01": {
+        "dataType": "String",
+        "value": "Boiler 1 Minimum Feed Water Pressure Fault"
+      },
+      "AlarmMessage02": {
+        "dataType": "String",
+        "value": "Boiler 1 Bag House/Fuel System Start Fault"
+      },
+      "AlarmMessage03": {
+        "dataType": "String",
+        "value": "Boiler 1 Comms Fault"
+      },
+      "AlarmMessage04": {
+        "dataType": "String",
+        "value": "Boiler 1 High Furnace Temperature Fault"
+      },
+      "AlarmMessage05": {
+        "dataType": "String",
+        "value": "Boiler 1 Coal Bin Low Level Alarm"
+      },
+      "AlarmMessage06": {
+        "dataType": "String",
+        "value": "Boiler 1 Firing Rate PID Invalid Setting Fault"
+      },
+      "AlarmMessage07": {
+        "dataType": "String",
+        "value": "Boiler 1 Backend Limit PID Invalid Setting Fault"
+      },
+      "AlarmMessage08": {
+        "dataType": "String",
+        "value": "Boiler 1 ID Fan PID Invalid Setting Fault"
+      },
+      "AlarmMessage09": {
+        "dataType": "String",
+        "value": "Boiler 1 FD Damper Position Tx Fault"
+      },
+      "AlarmMessage10": {
+        "dataType": "String",
+        "value": "Boiler 1 Primary Air Damper Position Fault"
+      },
+      "AlarmMessage11": {
+        "dataType": "String",
+        "value": "Boiler 1 FD Fan Feedback Tx Alarm Fault"
+      },
+      "AlarmMessage12": {
+        "dataType": "String",
+        "value": "Boiler 1 Fuel Screw Feedback Tx Fault"
+      },
+      "AlarmMessage13": {
+        "dataType": "String",
+        "value": "Boiler 1 High Steam Pressure (Switch) Fault "
+      },
+      "AlarmMessage14": {
+        "dataType": "String",
+        "value": "Boiler 1 Pager Activated"
+      },
+      "AlarmMessage15": {
+        "dataType": "String",
+        "value": ""
+      },
+      "Description": {
+        "dataType": "String",
+        "value": "Alarm Word 03"
+      },
+      "MaxAlarmPriority": {
+        "dataType": "Integer",
+        "value": 4
+      },
+      "cfgTagPath": {
+        "dataType": "String",
+        "value": "N20:13"
+      }
+    },
+    "tagType": "UdtInstance",
+    "typeId": "Batching/DerivedUDTs/AlarmWord16",
+    "tags": [
+      {
+        "name": "Tag",
+        "tagType": "AtomicTag",
+        "value": 0
+      }
+    ]
+  },
+  {
+    "name": "AlarmWord04",
+    "parameters": {
+      "AlarmMessage00": {
+        "dataType": "String",
+        "value": "Fuel to Boiler 1 Comms Cyclone Rotary Valve on Boiler Rotation Fault"
+      },
+      "AlarmMessage01": {
+        "dataType": "String",
+        "value": "Fuel to Boiler 1 Comms Cyclone Rotary Valve on Boiler Failed to Run Fault"
+      },
+      "AlarmMessage02": {
+        "dataType": "String",
+        "value": "Boiler 1 Secondary Damper Position Tx Fault"
+      },
+      "AlarmMessage03": {
+        "dataType": "String",
+        "value": "Boiler 1 Stack Temperature Tx Fault"
+      },
+      "AlarmMessage04": {
+        "dataType": "String",
+        "value": "Boiler 1 Feed Pump 2 VSD Comms Fault"
+      },
+      "AlarmMessage05": {
+        "dataType": "String",
+        "value": "Boiler 1 Fuel Hopper Temperature Tx Fault"
+      },
+      "AlarmMessage06": {
+        "dataType": "String",
+        "value": "Boiler 1 Feed Tank Gestra Level 1st Warning Low Level"
+      },
+      "AlarmMessage07": {
+        "dataType": "String",
+        "value": "Boiler 1 Fuel Screw VSD Comms Fault"
+      },
+      "AlarmMessage08": {
+        "dataType": "String",
+        "value": "Boiler 1 ID Fan Pressure Tx Fault"
+      },
+      "AlarmMessage09": {
+        "dataType": "String",
+        "value": "Boiler 1 Feed Tank Level Tx Fault"
+      },
+      "AlarmMessage10": {
+        "dataType": "String",
+        "value": "Boiler 1 Low Steam Pressure Alarm"
+      },
+      "AlarmMessage11": {
+        "dataType": "String",
+        "value": "Boiler 1 Under Fire Damper Position Error"
+      },
+      "AlarmMessage12": {
+        "dataType": "String",
+        "value": "Boiler 1 High Opacity Reading Fault"
+      },
+      "AlarmMessage13": {
+        "dataType": "String",
+        "value": "Boiler 1 Opacity Meter Fault"
+      },
+      "AlarmMessage14": {
+        "dataType": "String",
+        "value": "Boiler 1 Fuel Feeder Fan Start Fault"
+      },
+      "AlarmMessage15": {
+        "dataType": "String",
+        "value": ""
+      },
+      "Description": {
+        "dataType": "String",
+        "value": "Alarm Word 04"
+      },
+      "MaxAlarmPriority": {
+        "dataType": "Integer",
+        "value": 4
+      },
+      "cfgTagPath": {
+        "dataType": "String",
+        "value": "N20:14"
+      }
+    },
+    "tagType": "UdtInstance",
+    "typeId": "Batching/DerivedUDTs/AlarmWord16",
+    "tags": [
+      {
+        "name": "Tag",
+        "tagType": "AtomicTag",
+        "value": 0
+      }
+    ]
+  },
+  {
+    "name": "AlarmWord05",
+    "parameters": {
+      "AlarmMessage00": {
+        "dataType": "String",
+        "value": "Boiler 1 Secondary Fan Low Combustion Air Pressure Fault"
+      },
+      "AlarmMessage01": {
+        "dataType": "String",
+        "value": "Boiler 1 Secondary Fan High Combustion Air Pressure Fault"
+      },
+      "AlarmMessage02": {
+        "dataType": "String",
+        "value": "Boiler 1 High Fuel Auger Temperature Fault"
+      },
+      "AlarmMessage03": {
+        "dataType": "String",
+        "value": "Boiler 1 High Fuel Auger Temperature Warning"
+      },
+      "AlarmMessage04": {
+        "dataType": "String",
+        "value": "Boiler 1 High Fuel AugerTemperature Fault Water Fire Solenoid On"
+      },
+      "AlarmMessage05": {
+        "dataType": "String",
+        "value": "Boiler 1 Baghouse Fan Run Confirm Start Fault"
+      },
+      "AlarmMessage06": {
+        "dataType": "String",
+        "value": "Boiler 1 Baghouse RV Start fault"
+      },
+      "AlarmMessage07": {
+        "dataType": "String",
+        "value": "Boiler 1 Opacity Blower Start Fault"
+      },
+      "AlarmMessage08": {
+        "dataType": "String",
+        "value": "Boiler 1 Ash System Motor 3 Motion Prox Fault"
+      },
+      "AlarmMessage09": {
+        "dataType": "String",
+        "value": "Boiler 1 Grit Vibrator Start Fault"
+      },
+      "AlarmMessage10": {
+        "dataType": "String",
+        "value": "Boiler 1 Ash System Motor 4 Motion Prox Fault"
+      },
+      "AlarmMessage11": {
+        "dataType": "String",
+        "value": "Boiler 1 Secondary Fan Feedback Tx Fault"
+      },
+      "AlarmMessage12": {
+        "dataType": "String",
+        "value": "Boiler 1 Secondary Air Damper Position Fault"
+      },
+      "AlarmMessage13": {
+        "dataType": "String",
+        "value": "Boiler 1 Secondary Fan VSD Comms Fault"
+      },
+      "AlarmMessage14": {
+        "dataType": "String",
+        "value": "Boiler 1 Secondary Fan VSD Speed Feedback Fault"
+      },
+      "AlarmMessage15": {
+        "dataType": "String",
+        "value": "Boiler 1 Fuel Screw Motion Prox Fault"
+      },
+      "Description": {
+        "dataType": "String",
+        "value": "Alarm Word 05"
+      },
+      "MaxAlarmPriority": {
+        "dataType": "Integer",
+        "value": 4
+      },
+      "cfgTagPath": {
+        "dataType": "String",
+        "value": "N20:15"
+      }
+    },
+    "tagType": "UdtInstance",
+    "typeId": "Batching/DerivedUDTs/AlarmWord16",
+    "tags": [
+      {
+        "name": "Tag",
+        "tagType": "AtomicTag",
+        "value": 0
+      }
+    ]
+  },
+  {
+    "name": "AlarmWord06",
+    "parameters": {
+      "AlarmMessage00": {
+        "dataType": "String",
+        "value": "Boiler 1 Fuel System PLC Watchdog Fault"
+      },
+      "AlarmMessage01": {
+        "dataType": "String",
+        "value": "Boiler 1 Compressed Air Pressure Switch Input Fault"
+      },
+      "AlarmMessage02": {
+        "dataType": "String",
+        "value": "Boiler 1 ID Fan Damper Posiiton Fault"
+      },
+      "AlarmMessage03": {
+        "dataType": "String",
+        "value": "Boiler 1 Fuel Screw Over Current Alarm"
+      },
+      "AlarmMessage04": {
+        "dataType": "String",
+        "value": "Boiler 1 Grit Arrestor Ash Screw Start Fault"
+      },
+      "AlarmMessage05": {
+        "dataType": "String",
+        "value": "Boiler 1 Steam Dump Water Valve Pump Flow Switch Alarm"
+      },
+      "AlarmMessage06": {
+        "dataType": "String",
+        "value": "Boiler 1 FD Fan Pressure Tx Fault"
+      },
+      "AlarmMessage07": {
+        "dataType": "String",
+        "value": "Boiler 1 Opacity Meter Tx Fault"
+      },
+      "AlarmMessage08": {
+        "dataType": "String",
+        "value": "Boiler 1 Hotwell High Temperature Alarm"
+      },
+      "AlarmMessage09": {
+        "dataType": "String",
+        "value": "Boiler 1 Steam Limiting Valve Fully Open Travel Fault"
+      },
+      "AlarmMessage10": {
+        "dataType": "String",
+        "value": "Boiler 1 Steam Limiting Valve Fully Closed Travel Fault"
+      },
+      "AlarmMessage11": {
+        "dataType": "String",
+        "value": ""
+      },
+      "AlarmMessage12": {
+        "dataType": "String",
+        "value": ""
+      },
+      "AlarmMessage13": {
+        "dataType": "String",
+        "value": ""
+      },
+      "AlarmMessage14": {
+        "dataType": "String",
+        "value": ""
+      },
+      "AlarmMessage15": {
+        "dataType": "String",
+        "value": ""
+      },
+      "Description": {
+        "dataType": "String",
+        "value": "Alarm Word 06"
+      },
+      "MaxAlarmPriority": {
+        "dataType": "Integer",
+        "value": 4
+      },
+      "cfgTagPath": {
+        "dataType": "String",
+        "value": "N20:16"
+      }
+    },
+    "tagType": "UdtInstance",
+    "typeId": "Batching/DerivedUDTs/AlarmWord16"
+  }
+]

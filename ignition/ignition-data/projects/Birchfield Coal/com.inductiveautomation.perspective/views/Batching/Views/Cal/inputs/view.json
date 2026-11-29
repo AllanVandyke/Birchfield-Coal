@@ -1,0 +1,228 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {
+    "defaultSize": {
+      "height": 1015,
+      "width": 1920
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Title"
+        },
+        "position": {
+          "basis": "6%",
+          "shrink": 0
+        },
+        "props": {
+          "params": {
+            "icon": "build",
+            "text": "Analogue Inputs"
+          },
+          "path": "prolec-global-v1/Navigation/Page/Embedded/Title",
+          "style": {
+            "classes": "prolec-styles-v1/Labels/title-bar-background"
+          }
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "FlexContainerLeft"
+            },
+            "position": {
+              "basis": "4%"
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "FlexContainer-spacer-top"
+                },
+                "position": {
+                  "basis": "5%"
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "meta": {
+                  "name": "Heading"
+                },
+                "position": {
+                  "basis": "5%"
+                },
+                "propConfig": {
+                  "props.instances[1].UDT": {
+                    "binding": {
+                      "config": {
+                        "fallbackDelay": 2.5,
+                        "mode": "direct",
+                        "tagPath": "[edge]Boiler/Devices/Inputs/DrumLevelInput"
+                      },
+                      "type": "tag"
+                    }
+                  }
+                },
+                "props": {
+                  "direction": "column",
+                  "elementPosition": {
+                    "basis": "auto"
+                  },
+                  "instances": [
+                    {
+                      "instancePosition": {},
+                      "instanceStyle": {
+                        "classes": ""
+                      },
+                      "isContent": false,
+                      "isHeading": true
+                    }
+                  ],
+                  "path": "prolec-global-v1/BaseUDTs/AnalogueScaling/analogue-input-scaling",
+                  "useDefaultViewHeight": false,
+                  "useDefaultViewWidth": false
+                },
+                "type": "ia.display.flex-repeater"
+              },
+              {
+                "meta": {
+                  "name": "Inputs"
+                },
+                "position": {
+                  "basis": "100%"
+                },
+                "propConfig": {
+                  "props.instances[0].UDT": {
+                    "binding": {
+                      "config": {
+                        "fallbackDelay": 2.5,
+                        "mode": "direct",
+                        "tagPath": "[edge]Batching/Devices/Conveyors/Conveyor1Weight"
+                      },
+                      "type": "tag"
+                    }
+                  },
+                  "props.instances[1].UDT": {
+                    "binding": {
+                      "config": {
+                        "fallbackDelay": 2.5,
+                        "mode": "direct",
+                        "tagPath": "[edge]Batching/Devices/Conveyors/Conveyor2Weight"
+                      },
+                      "type": "tag"
+                    }
+                  },
+                  "props.instances[2].UDT": {
+                    "binding": {
+                      "config": {
+                        "fallbackDelay": 2.5,
+                        "mode": "direct",
+                        "tagPath": "[edge]Batching/Devices/Conveyors/Conveyor4Weight"
+                      },
+                      "type": "tag"
+                    }
+                  },
+                  "props.instances[3].UDT": {
+                    "binding": {
+                      "config": {
+                        "fallbackDelay": 2.5,
+                        "mode": "direct",
+                        "tagPath": "[edge]Batching/Devices/Conveyors/Conveyor5Weight"
+                      },
+                      "type": "tag"
+                    }
+                  }
+                },
+                "props": {
+                  "direction": "column",
+                  "elementPosition": {
+                    "basis": "auto"
+                  },
+                  "instances": [
+                    {
+                      "instancePosition": {},
+                      "instanceStyle": {
+                        "classes": ""
+                      },
+                      "isHeading": false
+                    },
+                    {
+                      "instancePosition": {},
+                      "instanceStyle": {
+                        "classes": ""
+                      },
+                      "isHeading": false
+                    },
+                    {
+                      "instancePosition": {},
+                      "instanceStyle": {
+                        "classes": ""
+                      },
+                      "isHeading": false
+                    },
+                    {
+                      "instancePosition": {},
+                      "instanceStyle": {
+                        "classes": ""
+                      },
+                      "isHeading": false
+                    }
+                  ],
+                  "path": "prolec-global-v1/BaseUDTs/AnalogueScaling/analogue-input-scaling",
+                  "useDefaultViewWidth": false
+                },
+                "type": "ia.display.flex-repeater"
+              }
+            ],
+            "meta": {
+              "name": "Content"
+            },
+            "position": {
+              "basis": "91%"
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "classes": "prolec-styles-v1/Views/background"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "meta": {
+              "name": "FlexContainerRight"
+            },
+            "position": {
+              "basis": "5%"
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "FlexContainerMain"
+        },
+        "position": {
+          "basis": "93%"
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "classes": "prolec-styles-v1/Views/background"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

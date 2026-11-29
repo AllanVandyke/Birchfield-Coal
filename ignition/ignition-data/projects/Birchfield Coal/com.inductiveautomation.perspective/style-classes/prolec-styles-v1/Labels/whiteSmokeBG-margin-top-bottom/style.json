@@ -1,0 +1,9 @@
+{
+  "base": {
+    "style": {
+      "backgroundColor": "var(--bg-titlebar-label)",
+      "marginBottom": "1%",
+      "marginTop": "1%"
+    }
+  }
+}

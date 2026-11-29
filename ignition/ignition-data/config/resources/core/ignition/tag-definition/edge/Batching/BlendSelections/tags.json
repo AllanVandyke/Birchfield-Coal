@@ -1,0 +1,38 @@
+[
+  {
+    "defaultValue": 0,
+    "name": "Silo1Selection",
+    "tagType": "AtomicTag",
+    "valueSource": "memory"
+  },
+  {
+    "defaultValue": 0,
+    "name": "Silo2Selection",
+    "tagType": "AtomicTag",
+    "valueSource": "memory"
+  },
+  {
+    "defaultValue": 0,
+    "name": "Silo3Selection",
+    "tagType": "AtomicTag",
+    "valueSource": "memory"
+  },
+  {
+    "defaultValue": 0,
+    "name": "Silo4Selection",
+    "tagType": "AtomicTag",
+    "valueSource": "memory"
+  },
+  {
+    "defaultValue": 0,
+    "name": "SiloGroup1Selection",
+    "tagType": "AtomicTag",
+    "valueSource": "memory"
+  },
+  {
+    "defaultValue": 0,
+    "name": "SiloGroup2Selection",
+    "tagType": "AtomicTag",
+    "valueSource": "memory"
+  }
+]

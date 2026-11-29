@@ -1,0 +1,247 @@
+{
+  "custom": {},
+  "params": {
+    "UDT": {
+      "Alarming": {
+        "CriticalAlarm": false,
+        "LowAlarm": false,
+        "UnacknowledgedAlarm": false,
+        "WarningAlarm": false
+      },
+      "Config": {
+        "EngMax": 0,
+        "EngMin": 0,
+        "HighDelay": 0,
+        "HighEnable": false,
+        "HighHighDelay": 0,
+        "HighHighEnable": false,
+        "HighHighValue": 0,
+        "HighValue": 0,
+        "LowDelay": 0,
+        "LowEnable": false,
+        "LowLowDelay": 0,
+        "LowLowEnable": false,
+        "LowLowValue": 0,
+        "LowValue": 0,
+        "Offset": null,
+        "RawMax": 0,
+        "RawMin": 0
+      },
+      "Eng": 22,
+      "Faulted": false,
+      "HighAlarm": false,
+      "HighHighAlarm": false,
+      "LowAlarm": false,
+      "LowLowAlarm": false,
+      "Raw": 0,
+      "Reset": false,
+      "Setpoint": 0,
+      "_EngMax": 100,
+      "_EngMin": 0,
+      "_EngUnits": "%",
+      "_Meta": {
+        "_Description": "Analogue Input",
+        "_Role": null,
+        "_ignTagPath": "_Prolec/Testing/UDT/AnalogueInput/_Meta",
+        "_plcTagPath": null
+      }
+    },
+    "decimalPlaces": 2,
+    "displayAlign": "right",
+    "showText": false,
+    "textAlign": "left",
+    "transparent": false,
+    "useShowTags": true
+  },
+  "propConfig": {
+    "params.UDT": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.decimalPlaces": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.displayAlign": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.showText": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.textAlign": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.transparent": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.useShowTags": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 35,
+      "width": 200
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Analogue"
+        },
+        "position": {
+          "basis": "50%",
+          "grow": 1,
+          "shrink": 0
+        },
+        "propConfig": {
+          "props.params.UDT": {
+            "binding": {
+              "config": {
+                "path": "view.params.UDT"
+              },
+              "type": "property"
+            }
+          },
+          "props.params.decimalPlaces": {
+            "binding": {
+              "config": {
+                "path": "view.params.decimalPlaces"
+              },
+              "type": "property"
+            }
+          },
+          "props.params.displayAlign": {
+            "binding": {
+              "config": {
+                "path": "view.params.displayAlign"
+              },
+              "type": "property"
+            }
+          },
+          "props.params.transparent": {
+            "binding": {
+              "config": {
+                "path": "view.params.transparent"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "path": "prolec-global-v1/BaseUDTs/AnalogueInput/analogue-input-base"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "Label"
+        },
+        "position": {
+          "basis": "50%"
+        },
+        "propConfig": {
+          "meta.visible": {
+            "binding": {
+              "config": {
+                "expression": "if({view.params.useShowTags},\r\n\tif({session.custom.showTags},True,False),\r\n\t\t(if({view.params.showText},True,False)))\r\n\r\n"
+              },
+              "type": "expr"
+            }
+          },
+          "props.params.align": {
+            "binding": {
+              "config": {
+                "path": "view.params.textAlign"
+              },
+              "type": "property"
+            }
+          },
+          "props.params.text": {
+            "binding": {
+              "config": {
+                "path": "view.params.UDT._Meta._Description"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "params": {
+            "style": "prolec-styles-v1/Labels/bold-black-20px"
+          },
+          "path": "prolec-global-v1/Labels/label",
+          "style": {
+            "paddingLeft": 5
+          }
+        },
+        "type": "ia.display.view"
+      }
+    ],
+    "events": {
+      "dom": {
+        "onClick": {
+          "config": {
+            "script": "\tif self.custom.isAuthorizedPopup:\n\t\tsystem.perspective.openPopup(\n\t\t\tid\u003d\u0027popup-analogue-input\u0027,\n\t\t\tview\u003d\u0027prolec-global-v1/Popups/popup-analogue-input\u0027,\n\t\t\tparams\u003d{\n\t\t\t\t\"tagPath\": self.custom.pathToParentFolder\n\t\t\t},\n\t\t\ttitle\u003d\u0027\u0027,\n\t\t\tdraggable\u003dFalse,\n\t\t\tresizable\u003dFalse,\n\t\t\tmodal\u003dFalse,\n\t\t\tshowCloseIcon\u003dFalse,\n\t\t)\t"
+          },
+          "scope": "G",
+          "type": "script"
+        }
+      }
+    },
+    "meta": {
+      "name": "root",
+      "tooltip": {
+        "enabled": true
+      }
+    },
+    "propConfig": {
+      "custom.isAuthorizedPopup": {
+        "binding": {
+          "config": {
+            "expression": "isAuthorized(true,{this.custom.popupRole})"
+          },
+          "type": "expr"
+        }
+      },
+      "custom.pathToParentFolder": {
+        "binding": {
+          "config": {
+            "expression": "replace({view.params.UDT._Meta._ignTagPath},\u0027/_Meta\u0027,\u0027\u0027)"
+          },
+          "type": "expr"
+        }
+      },
+      "custom.popupRole": {
+        "binding": {
+          "config": {
+            "fallbackDelay": 2.5,
+            "mode": "direct",
+            "tagPath": "[edge]_Prolec/Settings/PopupRole"
+          },
+          "type": "tag"
+        }
+      },
+      "meta.tooltip.text": {
+        "binding": {
+          "config": {
+            "expression": "{this.custom.pathToParentFolder} + \"\\n\" + \r\n{view.params.UDT._Meta._plcTagPath}\r\n"
+          },
+          "type": "expr"
+        }
+      }
+    },
+    "props": {
+      "style": {
+        "overflow": "hidden"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

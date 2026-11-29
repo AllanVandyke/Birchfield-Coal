@@ -1,0 +1,22 @@
+[
+  {
+    "dataType": "String",
+    "defaultValue": "\u0027\u0027",
+    "name": "EmptySelectPath",
+    "tagType": "AtomicTag",
+    "valueSource": "memory"
+  },
+  {
+    "dataType": "Boolean",
+    "defaultValue": "\u0027\u0027",
+    "eventScripts": [
+      {
+        "eventid": "valueChanged",
+        "script": "\tsystem.tag.writeBlocking([\"[.]FakeCancelPath\"], 1)"
+      }
+    ],
+    "name": "FakeCancelPath",
+    "tagType": "AtomicTag",
+    "valueSource": "memory"
+  }
+]

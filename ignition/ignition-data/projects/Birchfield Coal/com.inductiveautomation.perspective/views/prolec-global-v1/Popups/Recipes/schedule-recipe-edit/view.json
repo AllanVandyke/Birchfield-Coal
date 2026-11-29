@@ -1,0 +1,1058 @@
+{
+  "custom": {
+    "BlendsRDC": "/BlendsRDC",
+    "EmptyGroup": "/EmptyGroup",
+    "Kaiata": "/Kaiata",
+    "KeyValue": [
+      {
+        "ACTUAL-PAYLOAD-WEIGHT": {
+          "_EngMax": 10000,
+          "_EngMin": 0,
+          "_EngUnits": "kg",
+          "_Meta": {
+            "Description": "Actual Payload Weight",
+            "Role": null,
+            "ignTagPath": "Batching/Recipes/EmptyGroup/Empty/ACTUAL-PAYLOAD-WEIGHT/_Meta",
+            "plcTagPath": null
+          },
+          "value": 0
+        },
+        "BLEND": "",
+        "CUSTOMER": "",
+        "MANMODE": false,
+        "PAUSE": false,
+        "PAYLOAD-ENTRY-WEIGHT": {
+          "_Description": null,
+          "_EngMax": 10000,
+          "_EngMin": 0,
+          "_EngUnits": "Kg",
+          "_Role": "Authenticated/Roles/Prolec_Ignition_Boiler_Operator",
+          "_ignTagPath": "Batching/Recipes/EmptyGroup/Empty/PAYLOAD-ENTRY-WEIGHT",
+          "_plcTagPath": null,
+          "value": 0
+        },
+        "PAYLOAD-TIME-REMAINING": 10,
+        "PROCESSRUNNING": false,
+        "PRODUCT-1": "",
+        "PRODUCT-1-PERCENT": "",
+        "PRODUCT-2": "",
+        "PRODUCT-2-PERCENT": "",
+        "RecipeObject": {
+          "BLEND": "",
+          "CUSTOMER": "",
+          "PRODUCT-1": "",
+          "PRODUCT-1-PERCENT": "",
+          "PRODUCT-2": "",
+          "PRODUCT-2-PERCENT": ""
+        },
+        "START": false,
+        "VISIBILITY": false
+      }
+    ],
+    "SelectedOption": {
+      "ACTUAL-PAYLOAD-WEIGHT": {
+        "_EngMax": 10000,
+        "_EngMin": 0,
+        "_EngUnits": "kg",
+        "_Meta": {
+          "Description": "Actual Payload Weight",
+          "Role": null,
+          "ignTagPath": "Batching/Recipes/EmptyGroup/Empty/ACTUAL-PAYLOAD-WEIGHT/_Meta",
+          "plcTagPath": null
+        },
+        "value": 0
+      },
+      "BLEND": "",
+      "CUSTOMER": "",
+      "MANMODE": false,
+      "PAUSE": false,
+      "PAYLOAD-ENTRY-WEIGHT": {
+        "_Description": null,
+        "_EngMax": 10000,
+        "_EngMin": 0,
+        "_EngUnits": "Kg",
+        "_Role": "Authenticated/Roles/Prolec_Ignition_Boiler_Operator",
+        "_ignTagPath": "Batching/Recipes/EmptyGroup/Empty/PAYLOAD-ENTRY-WEIGHT",
+        "_plcTagPath": null,
+        "value": 0
+      },
+      "PAYLOAD-TIME-REMAINING": 10,
+      "PROCESSRUNNING": false,
+      "PRODUCT-1": "",
+      "PRODUCT-1-PERCENT": "",
+      "PRODUCT-2": "",
+      "PRODUCT-2-PERCENT": "",
+      "RecipeObject": {
+        "BLEND": "",
+        "CUSTOMER": "",
+        "PRODUCT-1": "",
+        "PRODUCT-1-PERCENT": "",
+        "PRODUCT-2": "",
+        "PRODUCT-2-PERCENT": ""
+      },
+      "START": false,
+      "VISIBILITY": false
+    },
+    "Sheet1": "/Sheet1",
+    "valLength": 1
+  },
+  "params": {
+    "parentFolderPath": "[edge]Batching/Recipes"
+  },
+  "propConfig": {
+    "custom.BlendsRDC": {
+      "persistent": true
+    },
+    "custom.EmptyGroup": {
+      "persistent": true
+    },
+    "custom.Kaiata": {
+      "persistent": true
+    },
+    "custom.KeyValue": {
+      "binding": {
+        "config": {
+          "expression": "now(5000)"
+        },
+        "transforms": [
+          {
+            "expression": "case(\r\n{/root/FlexContainer-body/FlexContainer-group/FlexContainer-left/Dropdown-select-group.props.value},\r\n1, concat({view.params.parentFolderPath},{view.custom.BlendsRDC}),\r\n2, concat({view.params.parentFolderPath},{view.custom.Kaiata}),\r\n3, concat({view.params.parentFolderPath},{view.custom.Sheet1}),\r\nconcat({view.params.parentFolderPath},{view.custom.EmptyGroup})\r\n)",
+            "type": "expression"
+          },
+          {
+            "code": "\tresults \u003d system.tag.browse(value, {\"recursive\": False})\n\tpaths \u003d [str(tag[\u0027fullPath\u0027]) for tag in results]\n\tvalues \u003d system.tag.readBlocking(paths)\n\t# output \u003d []\n\t# output.extend(zip(paths, values))\n\treturn values\n\t",
+            "type": "script"
+          }
+        ],
+        "type": "expr"
+      },
+      "persistent": true
+    },
+    "custom.SelectedOption": {
+      "binding": {
+        "config": {
+          "struct": {
+            "defaultValue": "{/root/FlexContainer-body/FlexContainer-group/FlexContainer-left/Dropdown-select-group.props.value}",
+            "keyValue": "{view.custom.KeyValue}",
+            "selectedValue": "{/root/FlexContainer-body/FlexContainer-group/FlexContainer-left/Dropdown-select-batch.props.value}",
+            "valLength": "{view.custom.valLength}"
+          },
+          "waitOnAll": true
+        },
+        "transforms": [
+          {
+            "code": "\tval \u003d value[\u0027keyValue\u0027]\n\tsel \u003d value[\u0027selectedValue\u0027]\n\tdefault \u003d value[\u0027defaultValue\u0027]\n\tarrLength \u003d value[\u0027valLength\u0027]\n\tif default \u003d\u003d 0:\n\t\treturn val[0]\n\telif sel \u003e arrLength:\n\t\treturn val[0]\n\telse:\n\t\treturn val[sel]\n\t\t\n\t",
+            "type": "script"
+          }
+        ],
+        "type": "expr-struct"
+      },
+      "persistent": true
+    },
+    "custom.Sheet1": {
+      "persistent": true
+    },
+    "custom.valLength": {
+      "binding": {
+        "config": {
+          "path": "view.custom.KeyValue"
+        },
+        "transforms": [
+          {
+            "expression": "len({value})",
+            "type": "expression"
+          }
+        ],
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "params.parentFolderPath": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 350,
+      "width": 850
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "Dropdown-select-group"
+                    },
+                    "position": {
+                      "basis": "50%"
+                    },
+                    "props": {
+                      "options": [
+                        {
+                          "label": "Select Batch Group",
+                          "value": 0
+                        },
+                        {
+                          "label": "Blends RDC",
+                          "value": 1
+                        },
+                        {
+                          "label": "Kaiata",
+                          "value": 2
+                        },
+                        {
+                          "label": "Sheet 1",
+                          "value": 3
+                        }
+                      ],
+                      "placeholder": {
+                        "text": "Select Batch Group"
+                      },
+                      "style": {
+                        "classes": "prolec-styles-v1/Dropdown/Dropdown prolec-styles-v1/Margin/margin1-all-sides"
+                      },
+                      "value": 0
+                    },
+                    "type": "ia.input.dropdown"
+                  },
+                  {
+                    "meta": {
+                      "name": "Dropdown-select-batch"
+                    },
+                    "position": {
+                      "basis": "50%"
+                    },
+                    "propConfig": {
+                      "props.options": {
+                        "binding": {
+                          "config": {
+                            "path": "view.custom.KeyValue"
+                          },
+                          "transforms": [
+                            {
+                              "code": "\tdropdown_options \u003d [{\"value\": index, \"label\": label[\u0027CUSTOMER\u0027]} for index, label in enumerate(value)]\n\treturn dropdown_options\t\n\t",
+                              "type": "script"
+                            }
+                          ],
+                          "type": "property"
+                        }
+                      }
+                    },
+                    "props": {
+                      "placeholder": {
+                        "text": ""
+                      },
+                      "style": {
+                        "classes": "prolec-styles-v1/Dropdown/Dropdown\nprolec-styles-v1/Margin/margin1-all-sides\n"
+                      },
+                      "value": 0
+                    },
+                    "type": "ia.input.dropdown"
+                  }
+                ],
+                "meta": {
+                  "name": "FlexContainer-left"
+                },
+                "position": {
+                  "basis": "50%"
+                },
+                "props": {
+                  "direction": "column"
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "FlexContainer-left"
+                    },
+                    "position": {
+                      "basis": "5%"
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "TextField"
+                        },
+                        "position": {
+                          "basis": "50%"
+                        },
+                        "props": {
+                          "placeholder": "New Name",
+                          "style": {
+                            "classes": "prolec-styles-v1/Margin/margin2-top\nprolec-styles-v1/Margin/margin2-bottom"
+                          }
+                        },
+                        "type": "ia.input.text-field"
+                      },
+                      {
+                        "meta": {
+                          "name": "Dropdown-select-blend"
+                        },
+                        "position": {
+                          "basis": "50%"
+                        },
+                        "props": {
+                          "options": [
+                            {
+                              "label": "Blend 01",
+                              "value": 0
+                            },
+                            {
+                              "label": "Blend 02",
+                              "value": 1
+                            },
+                            {
+                              "label": "Blend 03",
+                              "value": 2
+                            },
+                            {
+                              "label": "Blend 04",
+                              "value": 3
+                            },
+                            {
+                              "label": "Blend 05",
+                              "value": 4
+                            },
+                            {
+                              "label": "Blend 06",
+                              "value": 5
+                            },
+                            {
+                              "label": "Blend 07",
+                              "value": 6
+                            },
+                            {
+                              "label": "Blend 09",
+                              "value": 7
+                            },
+                            {
+                              "label": "Blend 11",
+                              "value": 8
+                            },
+                            {
+                              "label": "Blend 12",
+                              "value": 9
+                            },
+                            {
+                              "label": "Blend 13",
+                              "value": 10
+                            },
+                            {
+                              "label": "Blend 14",
+                              "value": 11
+                            },
+                            {
+                              "label": "Blend 31",
+                              "value": 12
+                            },
+                            {
+                              "label": "Blend 32",
+                              "value": 13
+                            },
+                            {
+                              "label": "Blend 33",
+                              "value": 14
+                            },
+                            {
+                              "label": "Blend 37",
+                              "value": 15
+                            },
+                            {
+                              "label": "Blend 38",
+                              "value": 16
+                            },
+                            {
+                              "label": "Blend 39",
+                              "value": 17
+                            },
+                            {
+                              "label": "Blend 39-1",
+                              "value": 18
+                            },
+                            {
+                              "label": "Blend 52",
+                              "value": 19
+                            },
+                            {
+                              "label": "Giles Peas",
+                              "value": 20
+                            },
+                            {
+                              "label": "Giles Nuts",
+                              "value": 21
+                            },
+                            {
+                              "label": "Strongman Nuts",
+                              "value": 22
+                            }
+                          ],
+                          "placeholder": {
+                            "text": "Select New Blend"
+                          },
+                          "style": {
+                            "classes": "prolec-styles-v1/Dropdown/Dropdown\nprolec-styles-v1/Margin/margin2-top\nprolec-styles-v1/Margin/margin2-bottom\n"
+                          }
+                        },
+                        "type": "ia.input.dropdown"
+                      }
+                    ],
+                    "meta": {
+                      "name": "FlexContainerbody"
+                    },
+                    "position": {
+                      "basis": "50%"
+                    },
+                    "props": {
+                      "direction": "column"
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "children": [
+                      {
+                        "children": [
+                          {
+                            "meta": {
+                              "name": "Label"
+                            },
+                            "position": {
+                              "basis": "100%"
+                            },
+                            "props": {
+                              "style": {
+                                "paddingLeft": "5%"
+                              },
+                              "text": "Rename Customer"
+                            },
+                            "type": "ia.display.label"
+                          }
+                        ],
+                        "meta": {
+                          "name": "FlexContainer"
+                        },
+                        "position": {
+                          "basis": "50%"
+                        },
+                        "type": "ia.container.flex"
+                      },
+                      {
+                        "children": [
+                          {
+                            "meta": {
+                              "name": "Label"
+                            },
+                            "position": {
+                              "basis": "100%"
+                            },
+                            "props": {
+                              "style": {
+                                "paddingLeft": "5%"
+                              },
+                              "text": "New Blend"
+                            },
+                            "type": "ia.display.label"
+                          }
+                        ],
+                        "meta": {
+                          "name": "FlexContainer_0"
+                        },
+                        "position": {
+                          "basis": "50%"
+                        },
+                        "type": "ia.container.flex"
+                      }
+                    ],
+                    "meta": {
+                      "name": "FlexContainer-right"
+                    },
+                    "position": {
+                      "basis": "50%"
+                    },
+                    "props": {
+                      "direction": "column"
+                    },
+                    "type": "ia.container.flex"
+                  }
+                ],
+                "meta": {
+                  "name": "FlexContainer-right"
+                },
+                "position": {
+                  "basis": "50%"
+                },
+                "type": "ia.container.flex"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer-group"
+            },
+            "position": {
+              "basis": "33%"
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "FlexContainer-spacer-left"
+                        },
+                        "position": {
+                          "basis": "2.5%"
+                        },
+                        "type": "ia.container.flex"
+                      },
+                      {
+                        "children": [
+                          {
+                            "children": [
+                              {
+                                "meta": {
+                                  "name": "Label"
+                                },
+                                "position": {
+                                  "basis": "40%"
+                                },
+                                "props": {
+                                  "text": "Customer Name"
+                                },
+                                "type": "ia.display.label"
+                              },
+                              {
+                                "meta": {
+                                  "name": "Label-selected-customer"
+                                },
+                                "position": {
+                                  "basis": "60%"
+                                },
+                                "propConfig": {
+                                  "props.text": {
+                                    "binding": {
+                                      "config": {
+                                        "path": "view.custom.SelectedOption.CUSTOMER"
+                                      },
+                                      "type": "property"
+                                    }
+                                  }
+                                },
+                                "props": {
+                                  "style": {
+                                    "classes": "prolec-styles-v1/Labels/Label-edit\nprolec-styles-v1/Margin/margin1-bottom\nprolec-styles-v1/Margin/margin1-top"
+                                  }
+                                },
+                                "type": "ia.display.label"
+                              }
+                            ],
+                            "meta": {
+                              "name": "FlexContainer-top"
+                            },
+                            "position": {
+                              "basis": "30%"
+                            },
+                            "type": "ia.container.flex"
+                          },
+                          {
+                            "meta": {
+                              "name": "FlexContainer-spacer"
+                            },
+                            "position": {
+                              "basis": "5%"
+                            },
+                            "type": "ia.container.flex"
+                          },
+                          {
+                            "children": [
+                              {
+                                "meta": {
+                                  "name": "Label"
+                                },
+                                "position": {
+                                  "basis": "100%"
+                                },
+                                "props": {
+                                  "text": "Blend 1 Product"
+                                },
+                                "type": "ia.display.label"
+                              },
+                              {
+                                "meta": {
+                                  "name": "Label_0"
+                                },
+                                "position": {
+                                  "basis": "100%"
+                                },
+                                "propConfig": {
+                                  "props.text": {
+                                    "binding": {
+                                      "config": {
+                                        "path": "view.custom.SelectedOption.PRODUCT-1"
+                                      },
+                                      "type": "property"
+                                    }
+                                  }
+                                },
+                                "props": {
+                                  "style": {
+                                    "classes": "prolec-styles-v1/Labels/Label-edit\nprolec-styles-v1/Margin/margin1-bottom\nprolec-styles-v1/Margin/margin1-top"
+                                  }
+                                },
+                                "type": "ia.display.label"
+                              }
+                            ],
+                            "meta": {
+                              "name": "FlexContainer-middle"
+                            },
+                            "position": {
+                              "basis": "30%"
+                            },
+                            "type": "ia.container.flex"
+                          },
+                          {
+                            "meta": {
+                              "name": "FlexContainer-spacer-1"
+                            },
+                            "position": {
+                              "basis": "5%"
+                            },
+                            "type": "ia.container.flex"
+                          },
+                          {
+                            "children": [
+                              {
+                                "meta": {
+                                  "name": "Label_0"
+                                },
+                                "position": {
+                                  "basis": "50%"
+                                },
+                                "props": {
+                                  "text": "Blend 1 Percentage"
+                                },
+                                "type": "ia.display.label"
+                              },
+                              {
+                                "meta": {
+                                  "name": "Label"
+                                },
+                                "position": {
+                                  "basis": "50%"
+                                },
+                                "propConfig": {
+                                  "props.text": {
+                                    "binding": {
+                                      "config": {
+                                        "path": "view.custom.SelectedOption.PRODUCT-1-PERCENT"
+                                      },
+                                      "type": "property"
+                                    }
+                                  }
+                                },
+                                "props": {
+                                  "style": {
+                                    "classes": "prolec-styles-v1/Labels/Label-edit\nprolec-styles-v1/Margin/margin1-bottom\nprolec-styles-v1/Margin/margin1-top"
+                                  }
+                                },
+                                "type": "ia.display.label"
+                              }
+                            ],
+                            "meta": {
+                              "name": "FlexContainer-bottom"
+                            },
+                            "position": {
+                              "basis": "30%"
+                            },
+                            "type": "ia.container.flex"
+                          }
+                        ],
+                        "meta": {
+                          "name": "FlexContainer-body"
+                        },
+                        "position": {
+                          "basis": "94%"
+                        },
+                        "props": {
+                          "direction": "column"
+                        },
+                        "type": "ia.container.flex"
+                      },
+                      {
+                        "meta": {
+                          "name": "FlexContainer-spacer-right"
+                        },
+                        "position": {
+                          "basis": "1%"
+                        },
+                        "type": "ia.container.flex"
+                      }
+                    ],
+                    "meta": {
+                      "name": "FlexContainer-left"
+                    },
+                    "position": {
+                      "basis": "50%"
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "FlexContainer-spacer-left"
+                        },
+                        "position": {
+                          "basis": "2.5%"
+                        },
+                        "type": "ia.container.flex"
+                      },
+                      {
+                        "children": [
+                          {
+                            "children": [
+                              {
+                                "meta": {
+                                  "name": "Label"
+                                },
+                                "position": {
+                                  "basis": "50%"
+                                },
+                                "props": {
+                                  "text": "Current Blend"
+                                },
+                                "type": "ia.display.label"
+                              },
+                              {
+                                "meta": {
+                                  "name": "TextField-customer-edit"
+                                },
+                                "position": {
+                                  "basis": "50%"
+                                },
+                                "propConfig": {
+                                  "props.text": {
+                                    "binding": {
+                                      "config": {
+                                        "path": "view.custom.SelectedOption.BLEND"
+                                      },
+                                      "type": "property"
+                                    }
+                                  }
+                                },
+                                "props": {
+                                  "style": {
+                                    "classes": "prolec-styles-v1/Labels/Label\nprolec-styles-v1/Margin/margin1-bottom\nprolec-styles-v1/Margin/margin1-top"
+                                  }
+                                },
+                                "type": "ia.input.text-field"
+                              }
+                            ],
+                            "meta": {
+                              "name": "FlexContainer-top"
+                            },
+                            "position": {
+                              "basis": "30%"
+                            },
+                            "type": "ia.container.flex"
+                          },
+                          {
+                            "meta": {
+                              "name": "FlexContainer-spacer"
+                            },
+                            "position": {
+                              "basis": "5%"
+                            },
+                            "type": "ia.container.flex"
+                          },
+                          {
+                            "children": [
+                              {
+                                "meta": {
+                                  "name": "Label"
+                                },
+                                "position": {
+                                  "basis": "100%"
+                                },
+                                "props": {
+                                  "text": "Blend 2 Product"
+                                },
+                                "type": "ia.display.label"
+                              },
+                              {
+                                "meta": {
+                                  "name": "Label_0"
+                                },
+                                "position": {
+                                  "basis": "100%"
+                                },
+                                "propConfig": {
+                                  "props.text": {
+                                    "binding": {
+                                      "config": {
+                                        "path": "view.custom.SelectedOption.PRODUCT-2"
+                                      },
+                                      "type": "property"
+                                    }
+                                  }
+                                },
+                                "props": {
+                                  "style": {
+                                    "classes": "prolec-styles-v1/Labels/Label-edit\nprolec-styles-v1/Margin/margin1-bottom\nprolec-styles-v1/Margin/margin1-top"
+                                  }
+                                },
+                                "type": "ia.display.label"
+                              }
+                            ],
+                            "meta": {
+                              "name": "FlexContainer-middle"
+                            },
+                            "position": {
+                              "basis": "30%"
+                            },
+                            "type": "ia.container.flex"
+                          },
+                          {
+                            "meta": {
+                              "name": "FlexContainer-spacer-1"
+                            },
+                            "position": {
+                              "basis": "5%"
+                            },
+                            "type": "ia.container.flex"
+                          },
+                          {
+                            "children": [
+                              {
+                                "meta": {
+                                  "name": "Label_0"
+                                },
+                                "position": {
+                                  "basis": "50%"
+                                },
+                                "props": {
+                                  "text": "Blend 2 Percentage"
+                                },
+                                "type": "ia.display.label"
+                              },
+                              {
+                                "meta": {
+                                  "name": "Label"
+                                },
+                                "position": {
+                                  "basis": "50%"
+                                },
+                                "propConfig": {
+                                  "props.text": {
+                                    "binding": {
+                                      "config": {
+                                        "path": "view.custom.SelectedOption.PRODUCT-2-PERCENT"
+                                      },
+                                      "type": "property"
+                                    }
+                                  }
+                                },
+                                "props": {
+                                  "style": {
+                                    "classes": "prolec-styles-v1/Labels/Label-edit\nprolec-styles-v1/Margin/margin1-bottom\nprolec-styles-v1/Margin/margin1-top"
+                                  }
+                                },
+                                "type": "ia.display.label"
+                              }
+                            ],
+                            "meta": {
+                              "name": "FlexContainer-bottom"
+                            },
+                            "position": {
+                              "basis": "30%"
+                            },
+                            "type": "ia.container.flex"
+                          }
+                        ],
+                        "meta": {
+                          "name": "FlexContainer-body"
+                        },
+                        "position": {
+                          "basis": "94%"
+                        },
+                        "props": {
+                          "direction": "column"
+                        },
+                        "type": "ia.container.flex"
+                      },
+                      {
+                        "meta": {
+                          "name": "FlexContainer-spacer-right"
+                        },
+                        "position": {
+                          "basis": "1%"
+                        },
+                        "type": "ia.container.flex"
+                      }
+                    ],
+                    "meta": {
+                      "name": "FlexContainer-right"
+                    },
+                    "position": {
+                      "basis": "50%"
+                    },
+                    "type": "ia.container.flex"
+                  }
+                ],
+                "meta": {
+                  "name": "FlexContainer-selected"
+                },
+                "position": {
+                  "basis": "100%"
+                },
+                "type": "ia.container.flex"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer-selected"
+            },
+            "position": {
+              "basis": "67%"
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "classes": "prolec-styles-v1/Margin/margin1-top\nprolec-styles-v1/Margin/margin1-bottom"
+              }
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "FlexContainer-body"
+        },
+        "position": {
+          "basis": "75%"
+        },
+        "props": {
+          "direction": "column",
+          "style": {
+            "marginTop": "1.5%"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "FlexContainer-left"
+            },
+            "position": {
+              "basis": "42.5%"
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "FlexContainer-spacer-top"
+                },
+                "position": {
+                  "basis": "12%"
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "events": {
+                  "dom": {
+                    "onClick": {
+                      "config": {
+                        "script": "\tlogger \u003d system.util.getLogger(\u0027allan\u0027)\n\tparentTagPath \u003d \u0027\u0027\n\tparentPath \u003d self.view.params.parentFolderPath\n\tblendsRDCPath \u003d self.view.custom.BlendsRDC\n\tkaiataPath \u003d self.view.custom.Kaiata\n\tsheet1Path \u003d self.view.custom.Sheet1\n\tgroupNumber \u003d self.parent.parent.parent.getChild(\"FlexContainer-body\").getChild(\"FlexContainer-group\").getChild(\"FlexContainer-left\").getChild(\"Dropdown-select-group\").props.value\n\tselectedCustomer \u003d self.parent.parent.parent.getChild(\"FlexContainer-body\").getChild(\"FlexContainer-selected\").getChild(\"FlexContainer-selected\").getChild(\"FlexContainer-left\").getChild(\"FlexContainer-body\").getChild(\"FlexContainer-top\").getChild(\"Label-selected-customer\").props.text\n\tnewBlendVal \u003d self.parent.parent.parent.getChild(\"FlexContainer-body\").getChild(\"FlexContainer-group\").getChild(\"FlexContainer-right\").getChild(\"FlexContainerbody\").getChild(\"Dropdown-select-blend\").props.value\n\tnewName \u003d self.parent.parent.parent.getChild(\"FlexContainer-body\").getChild(\"FlexContainer-group\").getChild(\"FlexContainer-right\").getChild(\"FlexContainerbody\").getChild(\"TextField\").props.text\n\tcurrentBlend \u003d self.view.custom.SelectedOption.BLEND\n\t# logger.info(\"Current Blend: %s.  New Blend: %d. Group Number %d\" %(currentBlend, newBlendVal, groupNumber))\n\t# logger.info(selectedCustomer)\n\t# logger.info(newName)\n\t\n\t\n\tif groupNumber \u003d\u003d 1:\n\t\tparentTagPath \u003d parentPath + blendsRDCPath\n\telif groupNumber \u003d\u003d 2:\n\t\tparentTagPath \u003d parentPath + kaiataPath\n\telse:\n\t\tparentTagPath \u003d parentPath + sheet1Path\n\t\t\n\tv1.utils.Blends.select_blend(parentTagPath, selectedCustomer, newBlendVal, newName)"
+                      },
+                      "scope": "G",
+                      "type": "script"
+                    }
+                  }
+                },
+                "meta": {
+                  "name": "btn-momentary"
+                },
+                "position": {
+                  "basis": "75%"
+                },
+                "props": {
+                  "params": {
+                    "changeColour": true,
+                    "delayMs": 3000,
+                    "offValue": 0,
+                    "onValue": 1,
+                    "role": "Prolec_Ignition_Boiler_Operator",
+                    "tagPath": "[edge]_Prolec/Testing/Memory/RecipeFakePath1",
+                    "text": "Confirm"
+                  },
+                  "path": "prolec-global-v1/Buttons/btn-momentary"
+                },
+                "type": "ia.display.view"
+              },
+              {
+                "meta": {
+                  "name": "FlexContainer-spacer-bottom"
+                },
+                "position": {
+                  "basis": "5%"
+                },
+                "type": "ia.container.flex"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer-center"
+            },
+            "position": {
+              "basis": "15%"
+            },
+            "props": {
+              "direction": "column"
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "meta": {
+              "name": "FlexContainerright"
+            },
+            "position": {
+              "basis": "42.5%"
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "FlexContainer-confirm"
+        },
+        "position": {
+          "basis": "18%"
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "classes": "prolec-styles-v1/Popups/background"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

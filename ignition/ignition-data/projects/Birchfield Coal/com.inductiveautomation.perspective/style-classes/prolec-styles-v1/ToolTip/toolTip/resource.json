@@ -1,0 +1,16 @@
+{
+  "scope": "G",
+  "version": 1,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "style.json"
+  ],
+  "attributes": {
+    "lastModification": {
+      "actor": "josh.jar",
+      "timestamp": "2026-03-31T19:54:58Z"
+    },
+    "lastModificationSignature": "f8d26c81430957ea7817074f889342ce16aa900bebbdd1993b3e775f1026bf33"
+  }
+}

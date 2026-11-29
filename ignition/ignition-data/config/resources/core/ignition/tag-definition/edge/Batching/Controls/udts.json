@@ -1,0 +1,94 @@
+[
+  {
+    "name": "G1Cancel",
+    "parameters": {
+      "Description": {
+        "dataType": "String",
+        "value": "Reset The Start Button"
+      },
+      "cfgTagPath": {
+        "dataType": "String",
+        "value": "B32:6/2"
+      }
+    },
+    "tagType": "UdtInstance",
+    "typeId": "Batching/DerivedUDTs/DigitalPoint",
+    "tags": [
+      {
+        "alarmEvalEnabled": false,
+        "name": "value",
+        "tagType": "AtomicTag",
+        "value": false
+      }
+    ]
+  },
+  {
+    "name": "G1Confirm",
+    "parameters": {
+      "Description": {
+        "dataType": "String",
+        "value": "Will Reset Payload Weight Back To Zero"
+      },
+      "cfgTagPath": {
+        "dataType": "String",
+        "value": "B32:6/1"
+      }
+    },
+    "tagType": "UdtInstance",
+    "typeId": "Batching/DerivedUDTs/DigitalPoint",
+    "tags": [
+      {
+        "alarmEvalEnabled": false,
+        "name": "value",
+        "tagType": "AtomicTag",
+        "value": false
+      }
+    ]
+  },
+  {
+    "name": "G2Cancel",
+    "parameters": {
+      "Description": {
+        "dataType": "String",
+        "value": "Reset The Start Button"
+      },
+      "cfgTagPath": {
+        "dataType": "String",
+        "value": "B32:7/2"
+      }
+    },
+    "tagType": "UdtInstance",
+    "typeId": "Batching/DerivedUDTs/DigitalPoint",
+    "tags": [
+      {
+        "alarmEvalEnabled": false,
+        "name": "value",
+        "tagType": "AtomicTag",
+        "value": false
+      }
+    ]
+  },
+  {
+    "name": "G2Confirm",
+    "parameters": {
+      "Description": {
+        "dataType": "String",
+        "value": "Will Reset Payload Weight Back To Zero"
+      },
+      "cfgTagPath": {
+        "dataType": "String",
+        "value": "B32:7/1"
+      }
+    },
+    "tagType": "UdtInstance",
+    "typeId": "Batching/DerivedUDTs/DigitalPoint",
+    "tags": [
+      {
+        "alarmEvalEnabled": false,
+        "name": "value",
+        "tagType": "AtomicTag",
+        "value": false
+      }
+    ]
+  }
+]

@@ -1,0 +1,213 @@
+{
+  "custom": {},
+  "params": {
+    "visibilityTagPath": "[edge]_Prolec/Testing/Memory/Boolean"
+  },
+  "propConfig": {
+    "params.visibilityTagPath": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 200,
+      "width": 200
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "AugerRunIndicator"
+        },
+        "position": {
+          "basis": "300px"
+        },
+        "props": {
+          "elements": [
+            {
+              "elements": [
+                {
+                  "elements": [
+                    {
+                      "id": "stop9",
+                      "name": "stop9",
+                      "offset": "0",
+                      "stopColor": "#f2f2f2",
+                      "stopOpacity": "1",
+                      "style": {
+                        "stopColor": "#f2f2f2",
+                        "stopOpacity": "1"
+                      },
+                      "type": "stop"
+                    }
+                  ],
+                  "id": "swatch9",
+                  "name": "swatch9",
+                  "type": "linearGradient"
+                },
+                {
+                  "clipPathUnits": "userSpaceOnUse",
+                  "elements": [
+                    {
+                      "d": "m -880.82767,-187.29769 h 1640.84 v 73.28155 h -1640.84 z",
+                      "id": "path52",
+                      "name": "path52",
+                      "stroke": {
+                        "linecap": "square",
+                        "width": "0.1"
+                      },
+                      "style": {
+                        "paintOrder": "markers fill stroke",
+                        "stopColor": "#000000"
+                      },
+                      "type": "path"
+                    }
+                  ],
+                  "id": "clipPath52",
+                  "name": "clipPath52",
+                  "type": "clipPath"
+                }
+              ],
+              "id": "defs1",
+              "name": "defs1",
+              "type": "defs"
+            },
+            {
+              "elements": [
+                {
+                  "elements": [
+                    {
+                      "elements": [
+                        {
+                          "elements": [
+                            {
+                              "cx": "-89.646515",
+                              "cy": "129.90146",
+                              "fill": {
+                                "opacity": "1",
+                                "paint": "#ececec"
+                              },
+                              "id": "path3",
+                              "name": "path3",
+                              "r": "16.053595",
+                              "stroke": {
+                                "dasharray": "none",
+                                "opacity": "1",
+                                "paint": "transparent",
+                                "width": "3.32795"
+                              },
+                              "type": "circle"
+                            },
+                            {
+                              "elements": [
+                                {
+                                  "d": "m -114.31487,253.83171 v -7.92429 h 7.91365 7.913648 l -0.0024,0.59197 c -0.0062,1.4805 -0.496357,3.67967 -1.199899,5.38325 -2.004009,4.85258 -6.371129,8.45326 -11.480209,9.46539 -0.66718,0.13217 -1.64768,0.27803 -2.17889,0.32414 l -0.96584,0.0838 z",
+                                  "fill": {
+                                    "paint": "#999999"
+                                  },
+                                  "id": "path35-2",
+                                  "name": "path35-2",
+                                  "stroke": {
+                                    "dasharray": "none",
+                                    "opacity": "1",
+                                    "paint": "transparent",
+                                    "width": "0.529167"
+                                  },
+                                  "type": "path"
+                                },
+                                {
+                                  "d": "m -114.23652,238.02665 v 7.92429 h -7.91365 -7.91365 l 0.002,-0.59197 c 0.006,-1.4805 0.49635,-3.67967 1.1999,-5.38325 2.00401,-4.85258 6.37113,-8.45326 11.4802,-9.46539 0.66719,-0.13217 1.64768,-0.27803 2.17889,-0.32414 l 0.96585,-0.0838 z",
+                                  "fill": {
+                                    "paint": "#999999"
+                                  },
+                                  "id": "path35-3-4",
+                                  "name": "path35-3-4",
+                                  "stroke": {
+                                    "dasharray": "none",
+                                    "opacity": "1",
+                                    "paint": "transparent",
+                                    "width": "0.529167"
+                                  },
+                                  "type": "path"
+                                },
+                                {
+                                  "d": "m -98.447453,245.90742 a 15.789071,15.789071 0 0 1 -15.789067,15.78908 15.789071,15.789071 0 0 1 -15.78907,-15.78908 15.789071,15.789071 0 0 1 15.78907,-15.78908 15.789071,15.789071 0 0 1 15.789067,15.78908 z",
+                                  "fill": {
+                                    "paint": "transparent"
+                                  },
+                                  "id": "path22-5",
+                                  "name": "path22-5",
+                                  "stroke": {
+                                    "dasharray": "none",
+                                    "paint": "#000000",
+                                    "width": "0.529167"
+                                  },
+                                  "type": "path"
+                                }
+                              ],
+                              "id": "g35-8",
+                              "name": "g35-8",
+                              "stroke": {
+                                "dasharray": "none",
+                                "width": "0.529167"
+                              },
+                              "transform": "matrix(1,0,0,0.99999565,24.590003,-116.0049)",
+                              "type": "group"
+                            }
+                          ],
+                          "id": "g3",
+                          "name": "g3",
+                          "transform": "matrix(1.6481177,0,0,1.648125,124.6888,12.508603)",
+                          "type": "group"
+                        }
+                      ],
+                      "id": "g4",
+                      "name": "g4",
+                      "type": "group"
+                    }
+                  ],
+                  "id": "Auger",
+                  "name": "Auger",
+                  "type": "group"
+                }
+              ],
+              "id": "layer1",
+              "name": "layer1",
+              "transform": "translate(49.517522,-200.1441)",
+              "type": "group"
+            }
+          ],
+          "style": {
+            "classes": "rotate-fan",
+            "key": "value",
+            "overflow": "hidden"
+          },
+          "viewBox": "0 0 52.916617 52.916674"
+        },
+        "type": "ia.shapes.svg"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "propConfig": {
+      "meta.visible": {
+        "binding": {
+          "config": {
+            "expression": "if(tag({view.params.visibilityTagPath}), True, False)"
+          },
+          "type": "expr"
+        }
+      }
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "overflow": "hidden"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

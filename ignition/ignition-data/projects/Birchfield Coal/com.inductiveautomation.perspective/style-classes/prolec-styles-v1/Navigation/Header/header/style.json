@@ -1,0 +1,11 @@
+{
+  "base": {
+    "style": {
+      "backgroundColor": "#808080",
+      "color": "#E7F5FF",
+      "fontSize": "14px",
+      "lineHeight": "17px",
+      "fill": "#FFFFFF"
+    }
+  }
+}

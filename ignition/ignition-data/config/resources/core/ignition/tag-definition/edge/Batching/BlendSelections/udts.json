@@ -1,0 +1,280 @@
+[
+  {
+    "name": "Group1",
+    "tagType": "UdtInstance",
+    "typeId": "_v1/Recipe",
+    "tags": [
+      {
+        "name": "ACTUAL-PAYLOAD-WEIGHT",
+        "parameters": {
+          "cfgTagPath": {
+            "dataType": "String",
+            "value": "F31:80"
+          }
+        },
+        "tagType": "AtomicTag",
+        "tags": [
+          {
+            "name": "value",
+            "tagType": "AtomicTag",
+            "value": 33.3
+          }
+        ]
+      },
+      {
+        "name": "MANMODE",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCPath}[{cfgPLC}]B32:6/0"
+        },
+        "tagType": "AtomicTag",
+        "value": true
+      },
+      {
+        "name": "PAUSE",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCPath}[{cfgPLC}]B32:2/1"
+        },
+        "tagType": "AtomicTag",
+        "value": false
+      },
+      {
+        "name": "PAYLOAD-ENTRY-WEIGHT",
+        "parameters": {
+          "Description": {
+            "dataType": "String",
+            "value": "Hello World"
+          },
+          "cfgTagPath": {
+            "dataType": "String",
+            "value": "F30:0"
+          }
+        },
+        "tagType": "AtomicTag",
+        "tags": [
+          {
+            "name": "value",
+            "tagType": "AtomicTag",
+            "value": 22.0
+          }
+        ]
+      },
+      {
+        "name": "PAYLOAD-TIME-REMAINING",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCPath}[{cfgPLC}]F31:82"
+        },
+        "tagType": "AtomicTag",
+        "value": 5
+      },
+      {
+        "name": "PROCESSRUNNING",
+        "tagType": "AtomicTag",
+        "value": false
+      },
+      {
+        "eventScripts": [
+          {
+            "eventid": "valueChanged",
+            "script": "\tnewVal \u003d float(currentValue.value)\n\ttagPath \u003d \"[edge]Batching/BlendSelections/Group1Prod1PercentTagPath/value\"\n\tif system.tag.exists(tagPath): \n\t\tqv \u003d system.tag.readBlocking([tagPath])[0]\n\t\tif qv.quality.isGood():\n\t\t\tsystem.tag.writeBlocking([tagPath], [newVal])"
+          }
+        ],
+        "name": "PRODUCT-1-PERCENT",
+        "tagType": "AtomicTag"
+      },
+      {
+        "eventScripts": [
+          {
+            "eventid": "valueChanged",
+            "script": "\tnewVal \u003d float(currentValue.value)\n\ttagPath \u003d \"[edge]Batching/BlendSelections/Group1Prod2PercentTagPath/value\"\n\tif system.tag.exists(tagPath): \n\t\tqv \u003d system.tag.readBlocking([tagPath])[0]\n\t\tif qv.quality.isGood():\n\t\t\tsystem.tag.writeBlocking([tagPath], [newVal])"
+          }
+        ],
+        "name": "PRODUCT-2-PERCENT",
+        "tagType": "AtomicTag"
+      },
+      {
+        "name": "START",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCPath}[{cfgPLC}]B32:2/4"
+        },
+        "tagType": "AtomicTag",
+        "value": true
+      }
+    ]
+  },
+  {
+    "name": "Group1Prod1PercentTagPath",
+    "parameters": {
+      "cfgTagPath": {
+        "dataType": "String",
+        "value": "F30:1"
+      }
+    },
+    "tagType": "UdtInstance",
+    "typeId": "Batching/DerivedUDTs/AnaloguePoint",
+    "tags": [
+      {
+        "alarmEvalEnabled": false,
+        "name": "value",
+        "tagType": "AtomicTag"
+      }
+    ]
+  },
+  {
+    "name": "Group1Prod2PercentTagPath",
+    "parameters": {
+      "cfgTagPath": {
+        "dataType": "String",
+        "value": "F30:25"
+      }
+    },
+    "tagType": "UdtInstance",
+    "typeId": "Batching/DerivedUDTs/AnaloguePoint",
+    "tags": [
+      {
+        "alarmEvalEnabled": false,
+        "name": "value",
+        "tagType": "AtomicTag"
+      }
+    ]
+  },
+  {
+    "name": "Group2",
+    "tagType": "UdtInstance",
+    "typeId": "_v1/Recipe",
+    "tags": [
+      {
+        "name": "ACTUAL-PAYLOAD-WEIGHT",
+        "parameters": {
+          "cfgTagPath": {
+            "dataType": "String",
+            "value": "F31:81"
+          }
+        },
+        "tagType": "AtomicTag"
+      },
+      {
+        "name": "MANMODE",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCPath}[{cfgPLC}]B32:7/0"
+        },
+        "tagType": "AtomicTag",
+        "value": false
+      },
+      {
+        "name": "PAUSE",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCPath}[{cfgPLC}]B32:5/1"
+        },
+        "tagType": "AtomicTag",
+        "value": false
+      },
+      {
+        "name": "PAYLOAD-ENTRY-WEIGHT",
+        "parameters": {
+          "cfgTagPath": {
+            "dataType": "String",
+            "value": "F30:50"
+          }
+        },
+        "tagType": "AtomicTag",
+        "tags": [
+          {
+            "name": "value",
+            "tagType": "AtomicTag",
+            "value": 66.0
+          }
+        ]
+      },
+      {
+        "name": "PAYLOAD-TIME-REMAINING",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCPath}[{cfgPLC}]F32:83"
+        },
+        "tagType": "AtomicTag",
+        "value": 50
+      },
+      {
+        "name": "PROCESSRUNNING",
+        "tagType": "AtomicTag",
+        "value": false
+      },
+      {
+        "eventScripts": [
+          {
+            "eventid": "valueChanged",
+            "script": "\tnewVal \u003d float(currentValue.value)\n\ttagPath \u003d \"[edge]Batching/BlendSelections/Group2Prod1PercentTagPath/value\"\n\tif system.tag.exists(tagPath): \n\t\tqv \u003d system.tag.readBlocking([tagPath])[0]\n\t\tif qv.quality.isGood():\n\t\t\tsystem.tag.writeBlocking([tagPath], [newVal])"
+          }
+        ],
+        "name": "PRODUCT-1-PERCENT",
+        "tagType": "AtomicTag"
+      },
+      {
+        "eventScripts": [
+          {
+            "eventid": "valueChanged",
+            "script": "\tnewVal \u003d float(currentValue.value)\n\ttagPath \u003d \"[edge]Batching/BlendSelections/Group2Prod2PercentTagPath/value\"\n\tif system.tag.exists(tagPath): \n\t\tqv \u003d system.tag.readBlocking([tagPath])[0]\n\t\tif qv.quality.isGood():\n\t\t\tsystem.tag.writeBlocking([tagPath], [newVal])"
+          }
+        ],
+        "name": "PRODUCT-2-PERCENT",
+        "tagType": "AtomicTag"
+      },
+      {
+        "name": "START",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "{cfgOPCPath}[{cfgPLC}]B32:5/4"
+        },
+        "tagType": "AtomicTag",
+        "value": true
+      }
+    ]
+  },
+  {
+    "name": "Group2Prod1PercentTagPath",
+    "parameters": {
+      "cfgTagPath": {
+        "dataType": "String",
+        "value": "F30:51"
+      }
+    },
+    "tagType": "UdtInstance",
+    "typeId": "Batching/DerivedUDTs/AnaloguePoint",
+    "tags": [
+      {
+        "alarmEvalEnabled": false,
+        "name": "value",
+        "tagType": "AtomicTag"
+      }
+    ]
+  },
+  {
+    "name": "Group2Prod2PercentTagPath",
+    "parameters": {
+      "cfgTagPath": {
+        "dataType": "String",
+        "value": "F30:52"
+      }
+    },
+    "tagType": "UdtInstance",
+    "typeId": "Batching/DerivedUDTs/AnaloguePoint",
+    "tags": [
+      {
+        "alarmEvalEnabled": false,
+        "name": "value",
+        "tagType": "AtomicTag"
+      }
+    ]
+  },
+  {
+    "name": "GroupPaths",
+    "tagType": "UdtInstance",
+    "typeId": "_v1/GroupPaths"
+  }
+]

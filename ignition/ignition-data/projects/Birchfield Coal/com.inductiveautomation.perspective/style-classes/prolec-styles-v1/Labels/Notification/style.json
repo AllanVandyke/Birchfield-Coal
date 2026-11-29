@@ -1,0 +1,11 @@
+{
+  "base": {
+    "style": {
+      "color": "var(--notification)",
+      "fontFamily": "var(--font-label)",
+      "fontSize": "30px",
+      "fontWeight": "normal",
+      "textAlign": "center"
+    }
+  }
+}

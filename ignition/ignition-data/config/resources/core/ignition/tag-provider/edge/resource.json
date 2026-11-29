@@ -1,0 +1,19 @@
+{
+  "scope": "A",
+  "description": "Tag provider created for Edge",
+  "version": 1,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "config.json"
+  ],
+  "attributes": {
+    "lastModification": {
+      "actor": "8.3-migration",
+      "timestamp": "2026-03-30T23:45:25Z"
+    },
+    "uuid": "43830527-88e1-494e-98c7-0815ec0a39ea",
+    "lastModificationSignature": "04f4a5886a76f17f5fd68e496ca58fd3ae35156026d14a7c2b07a1ff1b1f3f47",
+    "enabled": true
+  }
+}

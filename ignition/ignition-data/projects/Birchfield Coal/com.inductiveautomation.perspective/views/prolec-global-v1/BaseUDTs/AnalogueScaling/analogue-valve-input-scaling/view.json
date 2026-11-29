@@ -1,0 +1,503 @@
+{
+  "custom": {},
+  "params": {
+    "UDT": {
+      "Alarming": {
+        "CriticalAlarm": false,
+        "LowAlarm": false,
+        "UnacknowledgedAlarm": false,
+        "WarningAlarm": false
+      },
+      "Config": {
+        "InEngMax": 0,
+        "InEngMin": 0,
+        "InRawMax": 0,
+        "InRawMin": 0,
+        "OutEngMax": 0,
+        "OutEngMin": 0,
+        "OutRawMax": 0,
+        "OutRawMin": 0
+      },
+      "Faulted": false,
+      "InRaw": 0,
+      "Interlocked": false,
+      "Manual": false,
+      "OutRaw": 0,
+      "Position": 100,
+      "PositionAuto": 0,
+      "PositionManual": 0,
+      "RampRate": 0,
+      "Reset": false,
+      "State": null,
+      "_Meta": {
+        "Description": "Valve Control",
+        "Role": null,
+        "ignTagPath": "_Prolec/Testing/UDT/ValveControl/_Meta",
+        "plcTagPath": null
+      }
+    },
+    "isContent": true,
+    "isHeading": false
+  },
+  "propConfig": {
+    "params.UDT": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.isContent": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.isHeading": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 125,
+      "width": 1100
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Description"
+            },
+            "position": {
+              "basis": "350px"
+            },
+            "props": {
+              "params": {
+                "align": "left",
+                "style": "prolec-styles-v1/Labels/bold-black-20px",
+                "text": "Sensor Description"
+              },
+              "path": "prolec-global-v1/Labels/label",
+              "style": {
+                "paddingLeft": 5
+              }
+            },
+            "type": "ia.display.view"
+          },
+          {
+            "meta": {
+              "name": "Raw"
+            },
+            "position": {
+              "basis": "100px",
+              "grow": 1
+            },
+            "props": {
+              "params": {
+                "align": "center",
+                "style": "prolec-styles-v1/Labels/bold-black-20px",
+                "text": "Raw"
+              },
+              "path": "prolec-global-v1/Labels/label"
+            },
+            "type": "ia.display.view"
+          },
+          {
+            "meta": {
+              "name": "RawMin"
+            },
+            "position": {
+              "basis": "100px",
+              "grow": 1
+            },
+            "props": {
+              "params": {
+                "align": "center",
+                "style": "prolec-styles-v1/Labels/bold-black-20px",
+                "text": "Raw Min"
+              },
+              "path": "prolec-global-v1/Labels/label"
+            },
+            "type": "ia.display.view"
+          },
+          {
+            "meta": {
+              "name": "RawMax"
+            },
+            "position": {
+              "basis": "100px",
+              "grow": 1
+            },
+            "props": {
+              "params": {
+                "align": "center",
+                "style": "prolec-styles-v1/Labels/bold-black-20px",
+                "text": "Raw Max"
+              },
+              "path": "prolec-global-v1/Labels/label"
+            },
+            "type": "ia.display.view"
+          },
+          {
+            "meta": {
+              "name": "EngMin"
+            },
+            "position": {
+              "basis": "100px",
+              "grow": 1
+            },
+            "props": {
+              "params": {
+                "align": "center",
+                "style": "prolec-styles-v1/Labels/bold-black-20px",
+                "text": "Eng Min"
+              },
+              "path": "prolec-global-v1/Labels/label"
+            },
+            "type": "ia.display.view"
+          },
+          {
+            "meta": {
+              "name": "EngMax"
+            },
+            "position": {
+              "basis": "100px",
+              "grow": 1
+            },
+            "props": {
+              "params": {
+                "align": "center",
+                "style": "prolec-styles-v1/Labels/bold-black-20px",
+                "text": "Eng Max"
+              },
+              "path": "prolec-global-v1/Labels/label"
+            },
+            "type": "ia.display.view"
+          },
+          {
+            "meta": {
+              "name": "Eng"
+            },
+            "position": {
+              "basis": "100px",
+              "grow": 1
+            },
+            "props": {
+              "params": {
+                "align": "center",
+                "style": "prolec-styles-v1/Labels/bold-black-20px",
+                "text": "Eng"
+              },
+              "path": "prolec-global-v1/Labels/label"
+            },
+            "type": "ia.display.view"
+          }
+        ],
+        "meta": {
+          "name": "Heading"
+        },
+        "position": {
+          "grow": 1
+        },
+        "propConfig": {
+          "position.display": {
+            "binding": {
+              "config": {
+                "path": "view.params.isHeading"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "paddingBottom": 5,
+            "paddingLeft": 5,
+            "paddingRight": 5,
+            "paddingTop": 5
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Description"
+            },
+            "position": {
+              "basis": "350px"
+            },
+            "propConfig": {
+              "props.params.text": {
+                "binding": {
+                  "config": {
+                    "expression": "concat({view.params.UDT._Meta.Description},\" Input\")"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "params": {
+                "align": "left",
+                "style": "prolec-styles-v1/Labels/bold-black-20px"
+              },
+              "path": "prolec-global-v1/Labels/label",
+              "style": {
+                "paddingBottom": 5,
+                "paddingLeft": 5,
+                "paddingRight": 5,
+                "paddingTop": 5
+              }
+            },
+            "type": "ia.display.view"
+          },
+          {
+            "meta": {
+              "name": "Raw"
+            },
+            "position": {
+              "basis": "100px",
+              "grow": 1
+            },
+            "propConfig": {
+              "props.params.tagPath": {
+                "binding": {
+                  "config": {
+                    "expression": "concat(replace({view.params.UDT._Meta.ignTagPath},\"/_Meta\",\"\"),\"/InRaw\")"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "params": {
+                "enable": true
+              },
+              "path": "prolec-global-v1/Analogues/analogue-display-base",
+              "style": {
+                "paddingBottom": 5,
+                "paddingLeft": 5,
+                "paddingRight": 5,
+                "paddingTop": 5
+              }
+            },
+            "type": "ia.display.view"
+          },
+          {
+            "meta": {
+              "name": "RawMin"
+            },
+            "position": {
+              "basis": "100px",
+              "grow": 1
+            },
+            "propConfig": {
+              "props.params.enable": {
+                "binding": {
+                  "config": {
+                    "expression": "isAuthorized(true,{view.params.UDT._Meta.Role})"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.params.tagPath": {
+                "binding": {
+                  "config": {
+                    "expression": "concat(replace({view.params.UDT._Meta.ignTagPath},\"/_Meta\",\"\"),\"/Config/InRawMin\")"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "path": "prolec-global-v1/Analogues/analogue-entry-base",
+              "style": {
+                "paddingBottom": 5,
+                "paddingLeft": 5,
+                "paddingRight": 5,
+                "paddingTop": 5
+              }
+            },
+            "type": "ia.display.view"
+          },
+          {
+            "meta": {
+              "name": "RawMax"
+            },
+            "position": {
+              "basis": "100px",
+              "grow": 1
+            },
+            "propConfig": {
+              "props.params.enable": {
+                "binding": {
+                  "config": {
+                    "expression": "isAuthorized(true,{view.params.UDT._Meta.Role})"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.params.tagPath": {
+                "binding": {
+                  "config": {
+                    "expression": "concat(replace({view.params.UDT._Meta.ignTagPath},\"/_Meta\",\"\"),\"/Config/InRawMax\")"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "path": "prolec-global-v1/Analogues/analogue-entry-base",
+              "style": {
+                "paddingBottom": 5,
+                "paddingLeft": 5,
+                "paddingRight": 5,
+                "paddingTop": 5
+              }
+            },
+            "type": "ia.display.view"
+          },
+          {
+            "meta": {
+              "name": "EngMin"
+            },
+            "position": {
+              "basis": "100px",
+              "grow": 1
+            },
+            "propConfig": {
+              "props.params.enable": {
+                "binding": {
+                  "config": {
+                    "expression": "isAuthorized(true,{view.params.UDT._Meta.Role})"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.params.tagPath": {
+                "binding": {
+                  "config": {
+                    "expression": "concat(replace({view.params.UDT._Meta.ignTagPath},\"/_Meta\",\"\"),\"/Config/InEngMin\")"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "path": "prolec-global-v1/Analogues/analogue-entry-base",
+              "style": {
+                "paddingBottom": 5,
+                "paddingLeft": 5,
+                "paddingRight": 5,
+                "paddingTop": 5
+              }
+            },
+            "type": "ia.display.view"
+          },
+          {
+            "meta": {
+              "name": "EngMax"
+            },
+            "position": {
+              "basis": "100px",
+              "grow": 1
+            },
+            "propConfig": {
+              "props.params.enable": {
+                "binding": {
+                  "config": {
+                    "expression": "isAuthorized(true,{view.params.UDT._Meta.Role})"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.params.tagPath": {
+                "binding": {
+                  "config": {
+                    "expression": "concat(replace({view.params.UDT._Meta.ignTagPath},\"/_Meta\",\"\"),\"/Config/InEngMax\")"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "path": "prolec-global-v1/Analogues/analogue-entry-base",
+              "style": {
+                "paddingBottom": 5,
+                "paddingLeft": 5,
+                "paddingRight": 5,
+                "paddingTop": 5
+              }
+            },
+            "type": "ia.display.view"
+          },
+          {
+            "meta": {
+              "name": "Eng"
+            },
+            "position": {
+              "basis": "100px",
+              "grow": 1
+            },
+            "propConfig": {
+              "props.params.tagPath": {
+                "binding": {
+                  "config": {
+                    "expression": "concat(replace({view.params.UDT._Meta.ignTagPath},\"/_Meta\",\"\"),\"/Position\")"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "params": {
+                "enable": true
+              },
+              "path": "prolec-global-v1/Analogues/analogue-display-base",
+              "style": {
+                "paddingBottom": 5,
+                "paddingLeft": 5,
+                "paddingRight": 5,
+                "paddingTop": 5
+              }
+            },
+            "type": "ia.display.view"
+          }
+        ],
+        "meta": {
+          "name": "Input"
+        },
+        "position": {
+          "grow": 1
+        },
+        "propConfig": {
+          "position.display": {
+            "binding": {
+              "config": {
+                "path": "view.params.isContent"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "paddingBottom": 5,
+            "paddingLeft": 5,
+            "paddingRight": 5,
+            "paddingTop": 5
+          }
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column"
+    },
+    "type": "ia.container.flex"
+  }
+}

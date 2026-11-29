@@ -1,0 +1,182 @@
+[
+  {
+    "name": "DigOut00",
+    "parameters": {
+      "Description": {
+        "dataType": "String",
+        "value": "Conveyor 1 VSD Run"
+      },
+      "cfgTagPath": {
+        "dataType": "String",
+        "value": "B101:0/0"
+      }
+    },
+    "tagType": "UdtInstance",
+    "typeId": "Batching/DerivedUDTs/DigitalOutput"
+  },
+  {
+    "name": "DigOut01",
+    "parameters": {
+      "Description": {
+        "dataType": "String",
+        "value": "Conveyor 2 VSD Run"
+      },
+      "cfgTagPath": {
+        "dataType": "String",
+        "value": "B101:0/1"
+      }
+    },
+    "tagType": "UdtInstance",
+    "typeId": "Batching/DerivedUDTs/DigitalOutput"
+  },
+  {
+    "name": "DigOut02",
+    "parameters": {
+      "Description": {
+        "dataType": "String",
+        "value": "Conveyor 3 VSD Run"
+      },
+      "cfgTagPath": {
+        "dataType": "String",
+        "value": "B101:0/2"
+      }
+    },
+    "tagType": "UdtInstance",
+    "typeId": "Batching/DerivedUDTs/DigitalOutput"
+  },
+  {
+    "name": "DigOut03",
+    "parameters": {
+      "Description": {
+        "dataType": "String",
+        "value": "Conveyor 4 VSD Run"
+      },
+      "cfgTagPath": {
+        "dataType": "String",
+        "value": "B101:0/3"
+      }
+    },
+    "tagType": "UdtInstance",
+    "typeId": "Batching/DerivedUDTs/DigitalOutput"
+  },
+  {
+    "name": "DigOut04",
+    "parameters": {
+      "Description": {
+        "dataType": "String",
+        "value": "Conveyor 5 VSD Run"
+      },
+      "cfgTagPath": {
+        "dataType": "String",
+        "value": "B101:0/4"
+      }
+    },
+    "tagType": "UdtInstance",
+    "typeId": "Batching/DerivedUDTs/DigitalOutput"
+  },
+  {
+    "name": "DigOut05",
+    "parameters": {
+      "Description": {
+        "dataType": "String",
+        "value": "Conveyor 6 VSD Run"
+      },
+      "cfgTagPath": {
+        "dataType": "String",
+        "value": "B101:0/5"
+      }
+    },
+    "tagType": "UdtInstance",
+    "typeId": "Batching/DerivedUDTs/DigitalOutput"
+  },
+  {
+    "name": "DigOut06",
+    "parameters": {
+      "Description": {
+        "dataType": "String",
+        "value": "Spare"
+      },
+      "cfgTagPath": {
+        "dataType": "String",
+        "value": "B101:0/6"
+      }
+    },
+    "tagType": "UdtInstance",
+    "typeId": "Batching/DerivedUDTs/DigitalOutput"
+  },
+  {
+    "name": "DigOut07",
+    "parameters": {
+      "Description": {
+        "dataType": "String",
+        "value": "Spare"
+      },
+      "cfgTagPath": {
+        "dataType": "String",
+        "value": "B101:0/7"
+      }
+    },
+    "tagType": "UdtInstance",
+    "typeId": "Batching/DerivedUDTs/DigitalOutput"
+  },
+  {
+    "name": "DigOut08",
+    "parameters": {
+      "Description": {
+        "dataType": "String",
+        "value": "Spare"
+      },
+      "cfgTagPath": {
+        "dataType": "String",
+        "value": "B101:0/8"
+      }
+    },
+    "tagType": "UdtInstance",
+    "typeId": "Batching/DerivedUDTs/DigitalOutput"
+  },
+  {
+    "name": "DigOut09",
+    "parameters": {
+      "Description": {
+        "dataType": "String",
+        "value": "Spare"
+      },
+      "cfgTagPath": {
+        "dataType": "String",
+        "value": "B101:0/9"
+      }
+    },
+    "tagType": "UdtInstance",
+    "typeId": "Batching/DerivedUDTs/DigitalOutput"
+  },
+  {
+    "name": "DigOut10",
+    "parameters": {
+      "Description": {
+        "dataType": "String",
+        "value": "Spare"
+      },
+      "cfgTagPath": {
+        "dataType": "String",
+        "value": "B101:0/10"
+      }
+    },
+    "tagType": "UdtInstance",
+    "typeId": "Batching/DerivedUDTs/DigitalOutput"
+  },
+  {
+    "name": "DigOut11",
+    "parameters": {
+      "Description": {
+        "dataType": "String",
+        "value": "Spare"
+      },
+      "cfgTagPath": {
+        "dataType": "String",
+        "value": "B101:0/11"
+      }
+    },
+    "tagType": "UdtInstance",
+    "typeId": "Batching/DerivedUDTs/DigitalOutput"
+  }
+]

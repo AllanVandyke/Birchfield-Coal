@@ -63,8 +63,6 @@ volumes:
   ignition-logs:
   ignition-restore:
   ignition-data:
-  ignition-projects:
-  ignition-resources:
 
 networks:
   ignition-net:

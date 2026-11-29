@@ -1,0 +1,449 @@
+{
+  "custom": {
+    "numberFormat": "0.#",
+    "valid": true,
+    "value": ""
+  },
+  "params": {
+    "decimals": -1,
+    "max": null,
+    "min": null,
+    "oldValue": "",
+    "owner": "",
+    "units": null
+  },
+  "propConfig": {
+    "custom.numberFormat": {
+      "binding": {
+        "config": {
+          "expression": "if({view.params.decimals} \u003e\u003d 0,\r\n\tif({view.params.decimals}\u003d0,\r\n\t\t\u00270\u0027,\r\n\t\t\u00270.\u0027 + repeat(\u00270\u0027, {view.params.decimals})\r\n\t),\r\n\t\u00270.#\u0027\r\n)\r\n\t"
+        },
+        "type": "expr"
+      },
+      "persistent": true
+    },
+    "custom.valid": {
+      "binding": {
+        "config": {
+          "expression": "{view.custom.value}"
+        },
+        "transforms": [
+          {
+            "code": "\ttry:\n\t\tminBlank \u003d self.view.params.min is None\n\t\tmaxBlank \u003d self.view.params.max is None\n\t\t\n\t\tif minBlank and maxBlank:\n\t\t\treturn True\n\t\telse:\n\t\t\tminVal \u003d 0 if minBlank else self.view.params.min\n\t\t\tmaxVal \u003d 32767 if maxBlank else self.view.params.max\n\t\t\tnewVal \u003d float(value)\n\t\t\treturn (newVal \u003c\u003d maxVal and newVal \u003e\u003d minVal)\n\texcept:\n\t\treturn False",
+            "type": "script"
+          }
+        ],
+        "type": "expr"
+      },
+      "persistent": true
+    },
+    "custom.value": {
+      "persistent": true
+    },
+    "params.decimals": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.max": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.min": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.oldValue": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.owner": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.units": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 500,
+      "width": 400
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "events": {
+          "dom": {
+            "onClick": {
+              "config": {
+                "draggable": true,
+                "modal": false,
+                "overlayDismiss": false,
+                "resizable": true,
+                "showCloseIcon": true,
+                "type": "close",
+                "viewPath": "prolec-global-v1/Keypad/Numeric Popup",
+                "viewportBound": false
+              },
+              "scope": "C",
+              "type": "popup"
+            }
+          }
+        },
+        "meta": {
+          "name": "Label"
+        },
+        "position": {
+          "basis": "20px"
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Range"
+                },
+                "position": {
+                  "basis": "32px"
+                },
+                "props": {
+                  "style": {
+                    "fontSize": "0.8rem",
+                    "fontWeight": "bold",
+                    "textAlign": "right"
+                  },
+                  "text": "Range:"
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "OldValue"
+                },
+                "position": {
+                  "basis": "32px"
+                },
+                "props": {
+                  "style": {
+                    "fontSize": "0.8rem",
+                    "fontWeight": "bold",
+                    "textAlign": "right"
+                  },
+                  "text": "Current:"
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "Units"
+                },
+                "position": {
+                  "basis": "32px"
+                },
+                "props": {
+                  "style": {
+                    "fontSize": "0.8rem",
+                    "fontWeight": "bold",
+                    "textAlign": "right"
+                  },
+                  "text": "Units:"
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "Labels"
+            },
+            "position": {
+              "basis": "65px",
+              "shrink": 0
+            },
+            "props": {
+              "direction": "column"
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Range"
+                },
+                "position": {
+                  "basis": "32px"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "struct": {
+                          "max": "{..../TextField.custom.max}",
+                          "min": "{..../TextField.custom.min}"
+                        },
+                        "waitOnAll": true
+                      },
+                      "transforms": [
+                        {
+                          "code": "\ttry:\n\t\tminBlank \u003d value[\u0027min\u0027] is None\n\t\tmaxBlank \u003d value[\u0027max\u0027] is None\n\t\t\n\t\tif minBlank and maxBlank:\n\t\t\treturn \u0027Unlimited\u0027\n\t\telse:\n\t\t\treturn (str(value[\u0027min\u0027]) + \u0027 to \u0027 + str(value[\u0027max\u0027]))\n\texcept:\n\t\treturn \u0027Error\u0027",
+                          "type": "script"
+                        }
+                      ],
+                      "type": "expr-struct"
+                    }
+                  }
+                },
+                "props": {
+                  "style": {
+                    "fontSize": "0.8rem",
+                    "textAlign": "left"
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "OldValue"
+                },
+                "position": {
+                  "basis": "32px"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "expression": "numberFormat({view.params.oldValue},{view.custom.numberFormat})"
+                      },
+                      "type": "expr"
+                    }
+                  }
+                },
+                "props": {
+                  "style": {
+                    "fontSize": "0.8rem",
+                    "textAlign": "left"
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "Units"
+                },
+                "position": {
+                  "basis": "32px"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "path": "view.params.units"
+                      },
+                      "transforms": [
+                        {
+                          "expression": "if(isNull({value}),\u0027\u0027,{value})",
+                          "type": "expression"
+                        }
+                      ],
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "style": {
+                    "fontSize": "0.8rem",
+                    "textAlign": "left"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "Values"
+            },
+            "position": {
+              "grow": 1
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "paddingLeft": "5px"
+              }
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "InputParameters"
+        },
+        "position": {
+          "grow": 1,
+          "shrink": 0
+        },
+        "props": {
+          "alignContent": "flex-end",
+          "alignItems": "flex-end",
+          "justify": "flex-end"
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "meta": {
+          "name": "TextField"
+        },
+        "position": {
+          "basis": "60px"
+        },
+        "propConfig": {
+          "custom.max": {
+            "binding": {
+              "config": {
+                "struct": {
+                  "max": "{view.params.max}",
+                  "min": "{view.params.min}"
+                },
+                "waitOnAll": true
+              },
+              "transforms": [
+                {
+                  "code": "\ttry:\n\t\tminBlank \u003d value[\u0027min\u0027] is None\n\t\tmaxBlank \u003d value[\u0027max\u0027] is None\n\t\t\n\t\tif minBlank and maxBlank:\n\t\t\treturn None\n\t\telse:\n\t\t\treturn 32767 if maxBlank else value[\u0027max\u0027]\n\texcept:\n\t\treturn None",
+                  "type": "script"
+                }
+              ],
+              "type": "expr-struct"
+            }
+          },
+          "custom.min": {
+            "binding": {
+              "config": {
+                "struct": {
+                  "max": "{view.params.max}",
+                  "min": "{view.params.min}"
+                },
+                "waitOnAll": true
+              },
+              "transforms": [
+                {
+                  "code": "\ttry:\n\t\tminBlank \u003d value[\u0027min\u0027] is None\n\t\tmaxBlank \u003d value[\u0027max\u0027] is None\n\t\t\n\t\tif minBlank and maxBlank:\n\t\t\treturn None\n\t\telse:\n\t\t\treturn 0 if minBlank else value[\u0027min\u0027]\n\texcept:\n\t\treturn None",
+                  "type": "script"
+                }
+              ],
+              "type": "expr-struct"
+            }
+          },
+          "props.placeholder": {
+            "binding": {
+              "config": {
+                "expression": "numberFormat({view.params.oldValue},{view.custom.numberFormat})"
+              },
+              "type": "expr"
+            }
+          },
+          "props.style.color": {
+            "binding": {
+              "config": {
+                "path": "view.custom.valid"
+              },
+              "transforms": [
+                {
+                  "fallback": "var(--error)",
+                  "inputType": "scalar",
+                  "mappings": [
+                    {
+                      "input": true,
+                      "output": "var(--neutral-100)"
+                    }
+                  ],
+                  "outputType": "scalar",
+                  "type": "map"
+                }
+              ],
+              "type": "property"
+            }
+          },
+          "props.text": {
+            "binding": {
+              "config": {
+                "path": "view.custom.value"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "deferUpdates": false,
+          "style": {
+            "fontSize": "1.5rem",
+            "fontWeight": "bold",
+            "textAlign": "right"
+          }
+        },
+        "type": "ia.input.text-field"
+      },
+      {
+        "meta": {
+          "name": "Keypad"
+        },
+        "position": {
+          "basis": "350px"
+        },
+        "propConfig": {
+          "props.params.decimals": {
+            "binding": {
+              "config": {
+                "path": "view.params.decimals"
+              },
+              "type": "property"
+            }
+          },
+          "props.params.valid": {
+            "binding": {
+              "config": {
+                "path": "view.custom.valid"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "params": {
+            "backspaceKey": "⌫",
+            "clearKey": "Clear",
+            "plusMinusKey": "⁺⁄₋",
+            "returnKey": "⏎"
+          },
+          "path": "prolec-global-v1/Keypad/Numeric",
+          "style": {
+            "padding": "10px",
+            "paddingTop": "5px"
+          }
+        },
+        "type": "ia.display.view"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column"
+    },
+    "scripts": {
+      "customMethods": [],
+      "extensionFunctions": null,
+      "messageHandlers": [
+        {
+          "messageType": "buttonPressed",
+          "pageScope": true,
+          "script": "\t\u0027\u0027\u0027\n\t\tProcess the buttonPressed message handler event to handle button/key presses\n\t\u0027\u0027\u0027\n\t\n\t# Get the characters used for the special keys so we can easily identify them\n\tbackspaceKey \u003d self.getChild(\"Keypad\").props.params.backspaceKey\n\tclearKey \u003d self.getChild(\"Keypad\").props.params.clearKey\n\treturnKey \u003d self.getChild(\"Keypad\").props.params.returnKey\n\tplusMinusKey \u003d self.getChild(\"Keypad\").props.params.plusMinusKey\n\t\n\ttry:\n\t\tnewValue \u003d str(self.view.custom.value)\n\texcept:\n\t\tnewValue \u003d \u0027\u0027\n\t\n\ttry:\n\t\tdecimals \u003d int(self.view.params.decimals)\n\texcept:\n\t\tdecimals \u003d -1\n\t\n\tisValid \u003d self.view.custom.valid\n\tisNegative \u003d \u0027-\u0027 in newValue\n\t\n\tif payload[\u0027value\u0027] \u003d\u003d returnKey:\n\t\tif isValid:\n\t\t\t# Send a message to the owning page with the value entered on the keypad\n\t\t\towner \u003d self.view.params.owner\n\t\t\tsystem.perspective.sendMessage(\u0027keypadReturn\u0027, {\u0027value\u0027: newValue, \u0027owner\u0027: owner}, scope \u003d \u0027page\u0027)\n\t\t\tsystem.perspective.closePopup(\u0027keypadPopup-\u0027 + owner)\n\t\t\n\telif payload[\u0027value\u0027] \u003d\u003d backspaceKey:\n\t\tif len(newValue) \u003e 1:\n\t\t\t# Remove the last character from the currently entered value\n\t\t\tnewValue \u003d newValue[0:len(newValue)-1]\n\t\telse:\n\t\t\t# No more characters to remove, so blank out our value\n\t\t\tnewValue \u003d \u0027\u0027\n\t\n\telif payload[\u0027value\u0027] \u003d\u003d clearKey:\n\t\t# Forcefully blank out our value\n\t\tnewValue \u003d \u0027\u0027\n\t\t\n\telif payload[\u0027value\u0027] \u003d\u003d plusMinusKey:\n\t\tif isNegative:\n\t\t\tif len(newValue) \u003e 1:\n\t\t\t\t# Strip off the negative sign from our value\n\t\t\t\tnewValue \u003d newValue[1:]\n\t\t\telse:\n\t\t\t\t# Blank out our value since the only thing there was the negative sign\n\t\t\t\tnewValue \u003d \u0027\u0027\n\t\telse:\n\t\t\t# Prepend a negative sign in front of our value\n\t\t\tnewValue \u003d \u0027-\u0027 + newValue\n\t\t\t\n\telif payload[\u0027value\u0027] \u003d\u003d \u0027.\u0027:\n\t\tif decimals !\u003d 0:\n\t\t\tif len(newValue) \u003d\u003d 0 or (len(newValue) \u003d\u003d 1 and isNegative):\n\t\t\t\t# We don\u0027t have a number yet, so prepend a 0 before the decimal\n\t\t\t\tnewValue \u003d \u0027-0.\u0027 if isNegative else \u00270.\u0027\n\t\t\telif \u0027.\u0027 not in newValue:\n\t\t\t\t# Append a decimal after our value\n\t\t\t\tnewValue \u003d newValue + \u0027.\u0027\n\t\t\t\n\telse:\n\t\tif len(newValue) \u003d\u003d 0 or (len(newValue) \u003d\u003d 1 and newValue \u003d\u003d \u00270\u0027):\n\t\t\t# Our value is currently 0/blank, so just set our value to the digit pressed\n\t\t\tnewValue \u003d str(payload[\u0027value\u0027])\n\t\telse:\n\t\t\t# Append our digit to the existing value\n\t\t\tnewValue \u003d newValue + str(payload[\u0027value\u0027])\n\t\t\t\n\t# Truncate to fixed number of decimals if decimals is specified 0 or more\n\ttry:\n\t\tvalueDecimals \u003d len(newValue.split(\u0027.\u0027)[1])\n\texcept:\n\t\tvalueDecimals \u003d 0\n\t\t\n\tif decimals \u003e 0 and valueDecimals \u003e decimals: # and len(newValue) \u003e 0 and newValue !\u003d \u0027-\u0027:\n\t\ttempValue \u003d float(newValue)\n\t\ttempValue \u003d float(int(tempValue*10**decimals))/10**decimals\n\t\tnewValue \u003d str(tempValue)\n\telif decimals \u003d\u003d 0 and len(newValue) \u003e 0 and newValue !\u003d \u0027-\u0027:\n\t\tnewValue \u003d str(int(newValue))\n\t\n\t# Pass final result back to our custom property\t\t\n\tself.view.custom.value \u003d newValue",
+          "sessionScope": false,
+          "viewScope": false
+        }
+      ]
+    },
+    "type": "ia.container.flex"
+  }
+}

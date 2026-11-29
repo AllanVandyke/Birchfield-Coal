@@ -1,0 +1,10 @@
+{
+  "base": {
+    "style": {
+      "backgroundColor": "var(--bg-colour-recessed-label)",
+      "borderColor": "var(--bg-colour-recessed-label)",
+      "borderStyle": "inset",
+      "borderWidth": "var(--border-width-recessed-label)"
+    }
+  }
+}

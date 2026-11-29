@@ -1,0 +1,921 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {
+    "defaultSize": {
+      "height": 1015,
+      "width": 1920
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Title"
+        },
+        "position": {
+          "basis": "6%",
+          "shrink": 0
+        },
+        "props": {
+          "params": {
+            "icon": "build",
+            "text": "Calibration"
+          },
+          "path": "prolec-global-v1/Navigation/Page/Embedded/Title",
+          "style": {
+            "classes": "prolec-styles-v1/Labels/title-bar-background"
+          }
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "Label"
+                    },
+                    "position": {
+                      "basis": "32px"
+                    },
+                    "props": {
+                      "style": {
+                        "marginBottom": "5px"
+                      },
+                      "text": "Group 1"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "analogue-entry-label-right"
+                    },
+                    "props": {
+                      "params": {
+                        "align": "left",
+                        "enable": true,
+                        "tagPath": "[edge]Batching/Calibration/Group1/TargetMassflow/value",
+                        "text": "Target Massflow"
+                      },
+                      "path": "prolec-global-v1/Analogues/analogue-entry-label-left",
+                      "style": {
+                        "marginBottom": "5px"
+                      },
+                      "useDefaultViewHeight": true
+                    },
+                    "type": "ia.display.view"
+                  },
+                  {
+                    "meta": {
+                      "name": "analogue-entry-label-right_0"
+                    },
+                    "props": {
+                      "params": {
+                        "align": "left",
+                        "enable": true,
+                        "tagPath": "[edge]Batching/Calibration/Group1/Conveyor3Speed/value\n",
+                        "text": "Conveyor 3 Speed"
+                      },
+                      "path": "prolec-global-v1/Analogues/analogue-entry-label-left",
+                      "style": {
+                        "marginBottom": "5px"
+                      },
+                      "useDefaultViewHeight": true
+                    },
+                    "type": "ia.display.view"
+                  },
+                  {
+                    "meta": {
+                      "name": "analogue-entry-label-right_1"
+                    },
+                    "props": {
+                      "params": {
+                        "align": "left",
+                        "enable": true,
+                        "tagPath": "[edge]Batching/Calibration/Group1/Conveyor3MaxHz/value",
+                        "text": "Conveyor 3 VSD Max Hz"
+                      },
+                      "path": "prolec-global-v1/Analogues/analogue-entry-label-left",
+                      "style": {
+                        "marginBottom": "5px"
+                      },
+                      "useDefaultViewHeight": true
+                    },
+                    "type": "ia.display.view"
+                  },
+                  {
+                    "meta": {
+                      "name": "analogue-entry-label-right_2"
+                    },
+                    "props": {
+                      "params": {
+                        "align": "left",
+                        "enable": true,
+                        "tagPath": "[edge]Batching/Calibration/Group1/Conveyor3RunOnTime/value",
+                        "text": "Conveyor 3 Run on Time"
+                      },
+                      "path": "prolec-global-v1/Analogues/analogue-entry-label-left",
+                      "style": {
+                        "marginBottom": "5px"
+                      },
+                      "useDefaultViewHeight": true
+                    },
+                    "type": "ia.display.view"
+                  }
+                ],
+                "meta": {
+                  "name": "Common"
+                },
+                "position": {
+                  "basis": "50%",
+                  "grow": 1
+                },
+                "props": {
+                  "direction": "column",
+                  "style": {
+                    "marginLeft": "20%",
+                    "marginRight": "20%"
+                  }
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "Label"
+                        },
+                        "props": {
+                          "style": {
+                            "marginBottom": "5px"
+                          },
+                          "text": "Silo 1"
+                        },
+                        "type": "ia.display.label"
+                      },
+                      {
+                        "meta": {
+                          "name": "analogue-entry-label-right"
+                        },
+                        "props": {
+                          "params": {
+                            "align": "left",
+                            "enable": true,
+                            "tagPath": "[edge]Batching/Calibration/Group1/Conveyor1SpeedPerHz/value\n",
+                            "text": "Speed per Hz"
+                          },
+                          "path": "prolec-global-v1/Analogues/analogue-entry-label-left",
+                          "style": {
+                            "marginBottom": "5px"
+                          },
+                          "useDefaultViewHeight": true
+                        },
+                        "type": "ia.display.view"
+                      },
+                      {
+                        "meta": {
+                          "name": "analogue-entry-label-right_0"
+                        },
+                        "props": {
+                          "params": {
+                            "align": "left",
+                            "enable": true,
+                            "tagPath": "[edge]Batching/Calibration/Group1/Conveyor1WeightScaler/value\n",
+                            "text": "Weight Scaler"
+                          },
+                          "path": "prolec-global-v1/Analogues/analogue-entry-label-left",
+                          "style": {
+                            "marginBottom": "5px"
+                          },
+                          "useDefaultViewHeight": true
+                        },
+                        "type": "ia.display.view"
+                      },
+                      {
+                        "meta": {
+                          "name": "analogue-entry-label-right_1"
+                        },
+                        "props": {
+                          "params": {
+                            "align": "left",
+                            "enable": true,
+                            "tagPath": "[edge]Batching/Calibration/Group1/Conveyor1MaxMassflow/value",
+                            "text": "Maximum Massflow"
+                          },
+                          "path": "prolec-global-v1/Analogues/analogue-entry-label-left",
+                          "style": {
+                            "marginBottom": "5px"
+                          },
+                          "useDefaultViewHeight": true
+                        },
+                        "type": "ia.display.view"
+                      },
+                      {
+                        "meta": {
+                          "name": "analogue-entry-label-right_2"
+                        },
+                        "props": {
+                          "params": {
+                            "align": "left",
+                            "enable": true,
+                            "tagPath": "[edge]Batching/Calibration/Group1/Conveyor1MaxHz/value",
+                            "text": "Maximum Hz"
+                          },
+                          "path": "prolec-global-v1/Analogues/analogue-entry-label-left",
+                          "style": {
+                            "marginBottom": "5px"
+                          },
+                          "useDefaultViewHeight": true
+                        },
+                        "type": "ia.display.view"
+                      },
+                      {
+                        "meta": {
+                          "name": "analogue-entry-label-right_3"
+                        },
+                        "props": {
+                          "params": {
+                            "align": "left",
+                            "enable": true,
+                            "tagPath": "[edge]Batching/Calibration/Group1/Conveyor1SlowdownWeight/value",
+                            "text": "Slowdown Weight"
+                          },
+                          "path": "prolec-global-v1/Analogues/analogue-entry-label-left",
+                          "style": {
+                            "marginBottom": "5px"
+                          },
+                          "useDefaultViewHeight": true
+                        },
+                        "type": "ia.display.view"
+                      },
+                      {
+                        "meta": {
+                          "name": "analogue-entry-label-right_4"
+                        },
+                        "props": {
+                          "params": {
+                            "align": "left",
+                            "enable": true,
+                            "tagPath": "[edge]Batching/Calibration/Group1/Conveyor1SlowdownHz/value",
+                            "text": "Slowdown Hz"
+                          },
+                          "path": "prolec-global-v1/Analogues/analogue-entry-label-left",
+                          "style": {
+                            "marginBottom": "5px"
+                          },
+                          "useDefaultViewHeight": true
+                        },
+                        "type": "ia.display.view"
+                      }
+                    ],
+                    "meta": {
+                      "name": "Silo1"
+                    },
+                    "position": {
+                      "grow": 1
+                    },
+                    "props": {
+                      "direction": "column",
+                      "style": {
+                        "marginLeft": "10px",
+                        "marginRight": "10px"
+                      }
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "Label"
+                        },
+                        "props": {
+                          "style": {
+                            "marginBottom": "5px"
+                          },
+                          "text": "Silo 2"
+                        },
+                        "type": "ia.display.label"
+                      },
+                      {
+                        "meta": {
+                          "name": "analogue-entry-label-right"
+                        },
+                        "props": {
+                          "params": {
+                            "align": "left",
+                            "enable": true,
+                            "tagPath": "[edge]Batching/Calibration/Group1/Conveyor2SpeedPerHz/value\n",
+                            "text": "Speed per Hz"
+                          },
+                          "path": "prolec-global-v1/Analogues/analogue-entry-label-left",
+                          "style": {
+                            "marginBottom": "5px"
+                          },
+                          "useDefaultViewHeight": true
+                        },
+                        "type": "ia.display.view"
+                      },
+                      {
+                        "meta": {
+                          "name": "analogue-entry-label-right_0"
+                        },
+                        "props": {
+                          "params": {
+                            "align": "left",
+                            "enable": true,
+                            "tagPath": "[edge]Batching/Calibration/Group1/Conveyor2WeightScaler/value\n",
+                            "text": "Weight Scaler"
+                          },
+                          "path": "prolec-global-v1/Analogues/analogue-entry-label-left",
+                          "style": {
+                            "marginBottom": "5px"
+                          },
+                          "useDefaultViewHeight": true
+                        },
+                        "type": "ia.display.view"
+                      },
+                      {
+                        "meta": {
+                          "name": "analogue-entry-label-right_1"
+                        },
+                        "props": {
+                          "params": {
+                            "align": "left",
+                            "enable": true,
+                            "tagPath": "[edge]Batching/Calibration/Group1/Conveyor2MaxMassflow/value",
+                            "text": "Maximum Massflow"
+                          },
+                          "path": "prolec-global-v1/Analogues/analogue-entry-label-left",
+                          "style": {
+                            "marginBottom": "5px"
+                          },
+                          "useDefaultViewHeight": true
+                        },
+                        "type": "ia.display.view"
+                      },
+                      {
+                        "meta": {
+                          "name": "analogue-entry-label-right_2"
+                        },
+                        "props": {
+                          "params": {
+                            "align": "left",
+                            "enable": true,
+                            "tagPath": "[edge]Batching/Calibration/Group1/Conveyor2MaxHz/value",
+                            "text": "Maximum Hz"
+                          },
+                          "path": "prolec-global-v1/Analogues/analogue-entry-label-left",
+                          "style": {
+                            "marginBottom": "5px"
+                          },
+                          "useDefaultViewHeight": true
+                        },
+                        "type": "ia.display.view"
+                      },
+                      {
+                        "meta": {
+                          "name": "analogue-entry-label-right_3"
+                        },
+                        "props": {
+                          "params": {
+                            "align": "left",
+                            "enable": true,
+                            "tagPath": "[edge]Batching/Calibration/Group1/Conveyor2SlowdownWeight/value",
+                            "text": "Slowdown Weight"
+                          },
+                          "path": "prolec-global-v1/Analogues/analogue-entry-label-left",
+                          "style": {
+                            "marginBottom": "5px"
+                          },
+                          "useDefaultViewHeight": true
+                        },
+                        "type": "ia.display.view"
+                      },
+                      {
+                        "meta": {
+                          "name": "analogue-entry-label-right_4"
+                        },
+                        "props": {
+                          "params": {
+                            "align": "left",
+                            "enable": true,
+                            "tagPath": "[edge]Batching/Calibration/Group1/Conveyor2SlowdownHz/value",
+                            "text": "Slowdown Hz"
+                          },
+                          "path": "prolec-global-v1/Analogues/analogue-entry-label-left",
+                          "style": {
+                            "marginBottom": "5px"
+                          },
+                          "useDefaultViewHeight": true
+                        },
+                        "type": "ia.display.view"
+                      }
+                    ],
+                    "meta": {
+                      "name": "Silo2"
+                    },
+                    "position": {
+                      "grow": 1
+                    },
+                    "props": {
+                      "direction": "column",
+                      "style": {
+                        "marginLeft": "10px",
+                        "marginRight": "10px"
+                      }
+                    },
+                    "type": "ia.container.flex"
+                  }
+                ],
+                "meta": {
+                  "name": "Silos"
+                },
+                "position": {
+                  "basis": "50%",
+                  "grow": 1
+                },
+                "type": "ia.container.flex"
+              }
+            ],
+            "meta": {
+              "name": "Group1"
+            },
+            "position": {
+              "basis": "50%",
+              "grow": 1
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "classes": "prolec-styles-v1/Labels/bold-black-title prolec-styles-v1/Labels/rounded-border-dark",
+                "marginLeft": "20px",
+                "marginRight": "10px"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "Label"
+                    },
+                    "position": {
+                      "basis": "32px"
+                    },
+                    "props": {
+                      "style": {
+                        "marginBottom": "5px"
+                      },
+                      "text": "Group 2"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "analogue-entry-label-right"
+                    },
+                    "props": {
+                      "params": {
+                        "align": "left",
+                        "enable": true,
+                        "tagPath": "[edge]Batching/Calibration/Group2/TargetMassflow/value",
+                        "text": "Target Massflow"
+                      },
+                      "path": "prolec-global-v1/Analogues/analogue-entry-label-left",
+                      "style": {
+                        "marginBottom": "5px"
+                      },
+                      "useDefaultViewHeight": true
+                    },
+                    "type": "ia.display.view"
+                  },
+                  {
+                    "meta": {
+                      "name": "analogue-entry-label-right_0"
+                    },
+                    "props": {
+                      "params": {
+                        "align": "left",
+                        "enable": true,
+                        "tagPath": "[edge]Batching/Calibration/Group2/Conveyor6Speed/value\n",
+                        "text": "Conveyor 6 Speed"
+                      },
+                      "path": "prolec-global-v1/Analogues/analogue-entry-label-left",
+                      "style": {
+                        "marginBottom": "5px"
+                      },
+                      "useDefaultViewHeight": true
+                    },
+                    "type": "ia.display.view"
+                  },
+                  {
+                    "meta": {
+                      "name": "analogue-entry-label-right_1"
+                    },
+                    "props": {
+                      "params": {
+                        "align": "left",
+                        "enable": true,
+                        "tagPath": "[edge]Batching/Calibration/Group2/Conveyor6MaxHz/value",
+                        "text": "Conveyor 6 VSD Max Hz"
+                      },
+                      "path": "prolec-global-v1/Analogues/analogue-entry-label-left",
+                      "style": {
+                        "marginBottom": "5px"
+                      },
+                      "useDefaultViewHeight": true
+                    },
+                    "type": "ia.display.view"
+                  },
+                  {
+                    "meta": {
+                      "name": "analogue-entry-label-right_2"
+                    },
+                    "props": {
+                      "params": {
+                        "align": "left",
+                        "enable": true,
+                        "tagPath": "[edge]Batching/Calibration/Group2/Conveyor6RunOnTime/value",
+                        "text": "Conveyor 6 Run on Time"
+                      },
+                      "path": "prolec-global-v1/Analogues/analogue-entry-label-left",
+                      "style": {
+                        "marginBottom": "5px"
+                      },
+                      "useDefaultViewHeight": true
+                    },
+                    "type": "ia.display.view"
+                  }
+                ],
+                "meta": {
+                  "name": "Common"
+                },
+                "position": {
+                  "basis": "50%",
+                  "grow": 1
+                },
+                "props": {
+                  "direction": "column",
+                  "style": {
+                    "marginLeft": "20%",
+                    "marginRight": "20%"
+                  }
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "Label"
+                        },
+                        "props": {
+                          "style": {
+                            "marginBottom": "5px"
+                          },
+                          "text": "Silo 3"
+                        },
+                        "type": "ia.display.label"
+                      },
+                      {
+                        "meta": {
+                          "name": "analogue-entry-label-right"
+                        },
+                        "props": {
+                          "params": {
+                            "align": "left",
+                            "enable": true,
+                            "tagPath": "[edge]Batching/Calibration/Group2/Conveyor4SpeedPerHz/value\n",
+                            "text": "Speed per Hz"
+                          },
+                          "path": "prolec-global-v1/Analogues/analogue-entry-label-left",
+                          "style": {
+                            "marginBottom": "5px"
+                          },
+                          "useDefaultViewHeight": true
+                        },
+                        "type": "ia.display.view"
+                      },
+                      {
+                        "meta": {
+                          "name": "analogue-entry-label-right_0"
+                        },
+                        "props": {
+                          "params": {
+                            "align": "left",
+                            "enable": true,
+                            "tagPath": "[edge]Batching/Calibration/Group2/Conveyor4WeightScaler/value\n",
+                            "text": "Weight Scaler"
+                          },
+                          "path": "prolec-global-v1/Analogues/analogue-entry-label-left",
+                          "style": {
+                            "marginBottom": "5px"
+                          },
+                          "useDefaultViewHeight": true
+                        },
+                        "type": "ia.display.view"
+                      },
+                      {
+                        "meta": {
+                          "name": "analogue-entry-label-right_1"
+                        },
+                        "props": {
+                          "params": {
+                            "align": "left",
+                            "enable": true,
+                            "tagPath": "[edge]Batching/Calibration/Group2/Conveyor4MaxMassflow/value",
+                            "text": "Maximum Massflow"
+                          },
+                          "path": "prolec-global-v1/Analogues/analogue-entry-label-left",
+                          "style": {
+                            "marginBottom": "5px"
+                          },
+                          "useDefaultViewHeight": true
+                        },
+                        "type": "ia.display.view"
+                      },
+                      {
+                        "meta": {
+                          "name": "analogue-entry-label-right_2"
+                        },
+                        "props": {
+                          "params": {
+                            "align": "left",
+                            "enable": true,
+                            "tagPath": "[edge]Batching/Calibration/Group2/Conveyor4MaxHz/value",
+                            "text": "Maximum Hz"
+                          },
+                          "path": "prolec-global-v1/Analogues/analogue-entry-label-left",
+                          "style": {
+                            "marginBottom": "5px"
+                          },
+                          "useDefaultViewHeight": true
+                        },
+                        "type": "ia.display.view"
+                      },
+                      {
+                        "meta": {
+                          "name": "analogue-entry-label-right_3"
+                        },
+                        "props": {
+                          "params": {
+                            "align": "left",
+                            "enable": true,
+                            "tagPath": "[edge]Batching/Calibration/Group2/Conveyor4SlowdownWeight/value",
+                            "text": "Slowdown Weight"
+                          },
+                          "path": "prolec-global-v1/Analogues/analogue-entry-label-left",
+                          "style": {
+                            "marginBottom": "5px"
+                          },
+                          "useDefaultViewHeight": true
+                        },
+                        "type": "ia.display.view"
+                      },
+                      {
+                        "meta": {
+                          "name": "analogue-entry-label-right_4"
+                        },
+                        "props": {
+                          "params": {
+                            "align": "left",
+                            "enable": true,
+                            "tagPath": "[edge]Batching/Calibration/Group2/Conveyor4SlowdownHz/value",
+                            "text": "Slowdown Hz"
+                          },
+                          "path": "prolec-global-v1/Analogues/analogue-entry-label-left",
+                          "style": {
+                            "marginBottom": "5px"
+                          },
+                          "useDefaultViewHeight": true
+                        },
+                        "type": "ia.display.view"
+                      }
+                    ],
+                    "meta": {
+                      "name": "Silo1"
+                    },
+                    "position": {
+                      "grow": 1
+                    },
+                    "props": {
+                      "direction": "column",
+                      "style": {
+                        "marginLeft": "10px",
+                        "marginRight": "10px"
+                      }
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "Label"
+                        },
+                        "props": {
+                          "style": {
+                            "marginBottom": "5px"
+                          },
+                          "text": "Silo 4"
+                        },
+                        "type": "ia.display.label"
+                      },
+                      {
+                        "meta": {
+                          "name": "analogue-entry-label-right"
+                        },
+                        "props": {
+                          "params": {
+                            "align": "left",
+                            "enable": true,
+                            "tagPath": "[edge]Batching/Calibration/Group2/Conveyor5SpeedPerHz/value\n",
+                            "text": "Speed per Hz"
+                          },
+                          "path": "prolec-global-v1/Analogues/analogue-entry-label-left",
+                          "style": {
+                            "marginBottom": "5px"
+                          },
+                          "useDefaultViewHeight": true
+                        },
+                        "type": "ia.display.view"
+                      },
+                      {
+                        "meta": {
+                          "name": "analogue-entry-label-right_0"
+                        },
+                        "props": {
+                          "params": {
+                            "align": "left",
+                            "enable": true,
+                            "tagPath": "[edge]Batching/Calibration/Group2/Conveyor5WeightScaler/value\n",
+                            "text": "Weight Scaler"
+                          },
+                          "path": "prolec-global-v1/Analogues/analogue-entry-label-left",
+                          "style": {
+                            "marginBottom": "5px"
+                          },
+                          "useDefaultViewHeight": true
+                        },
+                        "type": "ia.display.view"
+                      },
+                      {
+                        "meta": {
+                          "name": "analogue-entry-label-right_1"
+                        },
+                        "props": {
+                          "params": {
+                            "align": "left",
+                            "enable": true,
+                            "tagPath": "[edge]Batching/Calibration/Group2/Conveyor5MaxMassflow/value",
+                            "text": "Maximum Massflow"
+                          },
+                          "path": "prolec-global-v1/Analogues/analogue-entry-label-left",
+                          "style": {
+                            "marginBottom": "5px"
+                          },
+                          "useDefaultViewHeight": true
+                        },
+                        "type": "ia.display.view"
+                      },
+                      {
+                        "meta": {
+                          "name": "analogue-entry-label-right_2"
+                        },
+                        "props": {
+                          "params": {
+                            "align": "left",
+                            "enable": true,
+                            "tagPath": "[edge]Batching/Calibration/Group2/Conveyor5MaxHz/value",
+                            "text": "Maximum Hz"
+                          },
+                          "path": "prolec-global-v1/Analogues/analogue-entry-label-left",
+                          "style": {
+                            "marginBottom": "5px"
+                          },
+                          "useDefaultViewHeight": true
+                        },
+                        "type": "ia.display.view"
+                      },
+                      {
+                        "meta": {
+                          "name": "analogue-entry-label-right_3"
+                        },
+                        "props": {
+                          "params": {
+                            "align": "left",
+                            "enable": true,
+                            "tagPath": "[edge]Batching/Calibration/Group2/Conveyor5SlowdownWeight/value",
+                            "text": "Slowdown Weight"
+                          },
+                          "path": "prolec-global-v1/Analogues/analogue-entry-label-left",
+                          "style": {
+                            "marginBottom": "5px"
+                          },
+                          "useDefaultViewHeight": true
+                        },
+                        "type": "ia.display.view"
+                      },
+                      {
+                        "meta": {
+                          "name": "analogue-entry-label-right_4"
+                        },
+                        "props": {
+                          "params": {
+                            "align": "left",
+                            "enable": true,
+                            "tagPath": "[edge]Batching/Calibration/Group2/Conveyor5SlowdownHz/value",
+                            "text": "Slowdown Hz"
+                          },
+                          "path": "prolec-global-v1/Analogues/analogue-entry-label-left",
+                          "style": {
+                            "marginBottom": "5px"
+                          },
+                          "useDefaultViewHeight": true
+                        },
+                        "type": "ia.display.view"
+                      }
+                    ],
+                    "meta": {
+                      "name": "Silo2"
+                    },
+                    "position": {
+                      "grow": 1
+                    },
+                    "props": {
+                      "direction": "column",
+                      "style": {
+                        "marginLeft": "10px",
+                        "marginRight": "10px"
+                      }
+                    },
+                    "type": "ia.container.flex"
+                  }
+                ],
+                "meta": {
+                  "name": "Silos"
+                },
+                "position": {
+                  "basis": "50%",
+                  "grow": 1
+                },
+                "type": "ia.container.flex"
+              }
+            ],
+            "meta": {
+              "name": "Group2"
+            },
+            "position": {
+              "basis": "50%",
+              "grow": 1
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "classes": "prolec-styles-v1/Labels/bold-black-title prolec-styles-v1/Labels/rounded-border-dark",
+                "marginLeft": "20px",
+                "marginRight": "10px"
+              }
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "Fields"
+        },
+        "position": {
+          "grow": 1
+        },
+        "props": {
+          "style": {
+            "marginBottom": "10px",
+            "marginTop": "10px"
+          }
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "classes": "prolec-styles-v1/Views/background"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

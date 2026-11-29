@@ -1,0 +1,424 @@
+{
+  "custom": {
+    "KeyValue": [
+      {
+        "CONTENTS": "Strongman Nuts",
+        "ContentsObject": {
+          "CONTENTS": "Strongman Nuts",
+          "SILO": "Silo 1"
+        }
+      },
+      {
+        "CONTENTS": "Heaphy Peas",
+        "ContentsObject": {
+          "CONTENTS": "Heaphy Peas",
+          "SILO": "Silo 2"
+        }
+      },
+      {
+        "CONTENTS": "Empty",
+        "ContentsObject": {
+          "CONTENTS": "Empty",
+          "SILO": "Silo 3"
+        }
+      },
+      {
+        "CONTENTS": "WMG",
+        "ContentsObject": {
+          "CONTENTS": "WMG",
+          "SILO": "Silo 4"
+        }
+      }
+    ],
+    "SelectedOption": {
+      "CONTENTS": ""
+    },
+    "selectedValue": 0
+  },
+  "params": {
+    "parentFolderPath": "[edge]Batching/SiloContents"
+  },
+  "propConfig": {
+    "custom.KeyValue": {
+      "binding": {
+        "config": {
+          "expression": "now(5000)"
+        },
+        "transforms": [
+          {
+            "code": "\tfolderPath \u003d self.params.parentFolderPath\n\tresults \u003d system.tag.browse(folderPath, {\"recursive\": False})\n\tpaths \u003d [str(tag[\u0027fullPath\u0027]) for tag in results]\n\tvalues \u003d system.tag.readBlocking(paths)\n\treturn values",
+            "type": "script"
+          }
+        ],
+        "type": "expr"
+      },
+      "persistent": true
+    },
+    "custom.SelectedOption": {
+      "binding": {
+        "config": {
+          "struct": {
+            "keyValue": "{view.custom.KeyValue}",
+            "selectedValue": "{/root/FlexContainer-body/FlexContainer-group-top/FlexContainer-left-silo/Dropdown-select-silo.props.value}"
+          },
+          "waitOnAll": true
+        },
+        "transforms": [
+          {
+            "code": "\tval \u003d value[\u0027keyValue\u0027]\n\tsel \u003d value[\u0027selectedValue\u0027]\n\t\n\tif sel \u003d\u003d \u0027\u0027:\n\t\treturn {\u0027CONTENTS\u0027: \u0027\u0027}\n\telse:\n\t\treturn val[sel]\n\t\n\t\t\n\t\t\n\t",
+            "type": "script"
+          }
+        ],
+        "type": "expr-struct"
+      },
+      "persistent": true
+    },
+    "custom.selectedValue": {
+      "persistent": true
+    },
+    "params.parentFolderPath": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 150,
+      "width": 600
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "FlexContainer-spacer-left"
+                },
+                "position": {
+                  "basis": "2%"
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "Dropdown-select-silo"
+                    },
+                    "position": {
+                      "basis": "100%"
+                    },
+                    "propConfig": {
+                      "props.options": {
+                        "binding": {
+                          "config": {
+                            "path": "view.custom.KeyValue"
+                          },
+                          "transforms": [
+                            {
+                              "code": "\tdropdown_options \u003d [{\"value\": index, \"label\": label[\u0027ContentsObject\u0027][\u0027SILO\u0027]} for index, label in enumerate(value)]\n\treturn dropdown_options\t\n\t\n\t",
+                              "type": "script"
+                            }
+                          ],
+                          "type": "property"
+                        }
+                      }
+                    },
+                    "props": {
+                      "placeholder": {
+                        "text": "Select Silo"
+                      },
+                      "style": {
+                        "classes": "prolec-styles-v1/Dropdown/Dropdown\n\n",
+                        "marginBottom": "2.5%",
+                        "marginTop": "2.5%"
+                      }
+                    },
+                    "type": "ia.input.dropdown"
+                  }
+                ],
+                "meta": {
+                  "name": "FlexContainer-left-silo"
+                },
+                "position": {
+                  "basis": "33%"
+                },
+                "props": {
+                  "direction": "column"
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "FlexContainer-left"
+                    },
+                    "position": {
+                      "basis": "5%"
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "TextField-contents"
+                        },
+                        "position": {
+                          "basis": "100%"
+                        },
+                        "props": {
+                          "placeholder": "New Contents",
+                          "style": {
+                            "classes": "prolec-styles-v1/Margin/margin2-top\nprolec-styles-v1/Margin/margin2-bottom"
+                          }
+                        },
+                        "type": "ia.input.text-field"
+                      }
+                    ],
+                    "meta": {
+                      "name": "FlexContainerbody"
+                    },
+                    "position": {
+                      "basis": "55%"
+                    },
+                    "props": {
+                      "direction": "column"
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "children": [
+                      {
+                        "children": [
+                          {
+                            "meta": {
+                              "name": "Label"
+                            },
+                            "position": {
+                              "basis": "100%"
+                            },
+                            "props": {
+                              "style": {
+                                "paddingLeft": "5%"
+                              },
+                              "text": "Rename Contents"
+                            },
+                            "type": "ia.display.label"
+                          }
+                        ],
+                        "meta": {
+                          "name": "FlexContainer"
+                        },
+                        "position": {
+                          "basis": "100%"
+                        },
+                        "type": "ia.container.flex"
+                      }
+                    ],
+                    "meta": {
+                      "name": "FlexContainer-right"
+                    },
+                    "position": {
+                      "basis": "45%"
+                    },
+                    "props": {
+                      "direction": "column"
+                    },
+                    "type": "ia.container.flex"
+                  }
+                ],
+                "meta": {
+                  "name": "FlexContainer-right"
+                },
+                "position": {
+                  "basis": "65%"
+                },
+                "type": "ia.container.flex"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer-group-top"
+            },
+            "position": {
+              "basis": "50%"
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "FlexContainer-spacer-left"
+                },
+                "position": {
+                  "basis": "2.5%"
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "meta": {
+                  "name": "Label"
+                },
+                "position": {
+                  "basis": "19%"
+                },
+                "props": {
+                  "text": "Silo Contents"
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "Label-selected-customer"
+                },
+                "position": {
+                  "basis": "50.5%"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.SelectedOption.CONTENTS"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "style": {
+                    "classes": "prolec-styles-v1/Labels/Label-edit\nprolec-styles-v1/Margin/margin1-bottom\nprolec-styles-v1/Margin/margin1-top"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer-selected"
+            },
+            "position": {
+              "basis": "50%"
+            },
+            "props": {
+              "style": {
+                "classes": "prolec-styles-v1/Margin/margin1-top\nprolec-styles-v1/Margin/margin1-bottom"
+              }
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "FlexContainer-body"
+        },
+        "position": {
+          "basis": "75%"
+        },
+        "props": {
+          "direction": "column",
+          "style": {
+            "marginTop": "1.5%"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "FlexContainer-left"
+            },
+            "position": {
+              "basis": "42.5%"
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "events": {
+                  "dom": {
+                    "onClick": {
+                      "config": {
+                        "script": "\tlogger \u003d system.util.getLogger(\u0027allan\u0027)\n\tparentPath \u003d self.view.params.parentFolderPath\n\tselectedValue \u003d self.parent.parent.parent.getChild(\"FlexContainer-body\").getChild(\"FlexContainer-group-top\").getChild(\"FlexContainer-left-silo\").getChild(\"Dropdown-select-silo\").props.value\n\tnewContents \u003d self.parent.parent.parent.getChild(\"FlexContainer-body\").getChild(\"FlexContainer-group-top\").getChild(\"FlexContainer-right\").getChild(\"FlexContainerbody\").getChild(\"TextField-contents\").props.text\n\t\n\t\n\tif selectedValue !\u003d \u0027\u0027:\n\t\tsiloNumber \u003d selectedValue + 1\n\t\tchildPath \u003d \u0027/Silo\u0027 + str(siloNumber) + \u0027/CONTENTS\u0027\n\t\ttagPath \u003d parentPath + childPath\n\t\tsystem.tag.writeBlocking([tagPath], [newContents])\n\t\n\t\n\t\n\t\n\t\n\t\n\t"
+                      },
+                      "scope": "G",
+                      "type": "script"
+                    }
+                  }
+                },
+                "meta": {
+                  "name": "btn-momentary"
+                },
+                "position": {
+                  "basis": "90%"
+                },
+                "props": {
+                  "params": {
+                    "changeColour": true,
+                    "delayMs": 3000,
+                    "offValue": 0,
+                    "onValue": 1,
+                    "role": "Prolec_Ignition_Boiler_Operator",
+                    "tagPath": "[edge]_Prolec/Testing/Memory/RecipeFakePath1",
+                    "text": "Confirm"
+                  },
+                  "path": "prolec-global-v1/Buttons/btn-momentary"
+                },
+                "type": "ia.display.view"
+              },
+              {
+                "meta": {
+                  "name": "FlexContainer-spacer-bottom"
+                },
+                "position": {
+                  "basis": "5%"
+                },
+                "type": "ia.container.flex"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer-center"
+            },
+            "position": {
+              "basis": "15%"
+            },
+            "props": {
+              "direction": "column"
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "meta": {
+              "name": "FlexContainerright"
+            },
+            "position": {
+              "basis": "42.5%"
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "FlexContainer-confirm"
+        },
+        "position": {
+          "basis": "20%"
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "classes": "prolec-styles-v1/Popups/background"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}
