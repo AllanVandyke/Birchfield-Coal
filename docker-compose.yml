@@ -41,8 +41,6 @@ services:
       - ./ignition/ignition-backup:/usr/local/bin/ignition/data/backups
       - ./ignition/ignition-logs:/usr/local/bin/ignition/logs
       - ./ignition/ignition-restore/backup.gwbk:/restore.gwbk:ro
-    networks:
-      - ignition-net
     command: >
       -n Birchfield-Coal
       -r /restore.gwbk
@@ -55,6 +53,8 @@ services:
       - IGNITION_UID=(UID 2003) # Match host or container UID needed for write access
       - IGNITION_GID=(GID 2003) # Match host or container GID needed for write access
     restart: ${RESTART}
+    networks:
+      - ignition-net
     
 
 volumes:

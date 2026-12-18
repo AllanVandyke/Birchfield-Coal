@@ -1,3 +1,5 @@
+ignition/ignition-logs/
+ignition/ignition-backup/
 .env
 __pycache__/
 .vscode/
